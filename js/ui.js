@@ -402,17 +402,18 @@
   const rpeField = (v) => field('Wie anstrengend war es insgesamt?', scale('rpe', 1, 10, v || null, { ends: ['sehr leicht', 'maximal'] }));
   const fingerField = (v) => field('Finger am Ende', scale('fingerEnd', 0, 10, v == null ? 0 : v, { ends: ['ruhig', 'schmerzhaft'] }));
   // Einzelne Blöcke bewerten (optional): RPE für die Kletter-Hauptblöcke, Gewicht + RPE für alles mit Gewichts-Log.
-  const rpeSel = (name) => `<select name="${name}" data-num aria-label="Anstrengung 1 bis 10"><option value="">RPE –</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<option value="${v}">RPE ${v}</option>`).join('')}</select>`;
+  const rpeSel = (name, val) => `<select name="${name}" data-num aria-label="Anstrengung 1 bis 10"><option value="">RPE –</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<option value="${v}"${val === v ? ' selected' : ''}>RPE ${v}</option>`).join('')}</select>`;
   const rated = (c) => (c.t === 'board' || c.t === 'cap') && !/^Leichtes Klettern/.test(c.title);
   const brpe = (c) => rated(c) ? `<label class="brpe"><span>Wie anstrengend war dieser Block? (optional)</span>${rpeSel('brpe_' + c.i)}</label>` : '';
-  function hangRows(s, d, date) {
+  function hangRows(s, d, date, pre) {
     const rows = s.blocks.map((b, i) => {
       if (b.log !== 'hang' || !b.hang) return '';
       const h = b.hang, plain = !!h.label && !/Zusatz/.test(h.label), sign = (v) => (v >= 0 && !plain ? '+' : '') + String(v).replace('.', ',');
       const done = d ? (d.hangs || []).filter(x => x.block === i) : [];
       if (done.length) return `<p class="logged">${e(b.title)}: ${done.map(x => `${sign(x.kg)} kg · RPE ${x.rpe}`).join(', ')}</p>`;
       const sug = window.Loads ? Loads.next(h, date) : null;
-      return field(b.title, `<div class="grid2"><input type="number" name="bkg_${i}" step="0.25" placeholder="${sug ? 'Vorschlag ' + sign(sug.kg) : 'kg'}" inputmode="decimal" aria-label="Gewicht in kg">${rpeSel('bhr_' + i)}</div>`, (h.label || 'Zusatzlast in kg') + (h.target ? ` · Ziel-RPE ${h.target - 1}–${h.target}` : ''));
+      const pv = pre && pre[i];
+      return field(b.title, `<div class="grid2"><input type="number" name="bkg_${i}" step="0.25" value="${pv ? pv.kg : ''}" placeholder="${pre ? 'kg' : sug ? 'Vorschlag ' + sign(sug.kg) : 'kg'}" inputmode="decimal" aria-label="Gewicht in kg">${rpeSel('bhr_' + i, pv ? pv.rpe : null)}</div>`, (h.label || 'Zusatzlast in kg') + (h.target ? ` · Ziel-RPE ${h.target - 1}–${h.target}` : ''));
     }).filter(Boolean);
     return rows.length ? `<details class="more"${rows.some(r => r.indexOf('bkg_') >= 0) ? ' open' : ''}><summary>Gewichte und Anstrengung (optional)</summary><p class="hint">Gewicht und RPE der Sätze. Daraus rechnet die App dein Ziel fürs nächste Mal – ohne Eintrag bleibt es beim alten Wert.</p>${rows.join('')}</details>` : '';
   }
@@ -451,13 +452,16 @@
     return a.length ? `<p class="hint"><b>Einzeln bewertet:</b> ${e(a.join(' · '))}</p>` : '';
   }
   function postEdit(v) {
-    return `<div class="form" id="post" data-mode="edit">
+    const pl = v.planId ? Plan.findPlan(v.planId) : null, pre = {};
+    (v.hangs || []).forEach(h => { if (h.block != null) pre[h.block] = h; });
+    const blocks = pl ? Plan.counts(pl).filter(rated).map(c => field(c.title, `<label class="brpe"><span>Wie anstrengend war dieser Block?</span>${rpeSel('brpe_' + c.i, (v.blockRpe || {})[c.i])}</label>`)).join('') + hangRows(pl, null, v.date, pre) : blockNotes(v);
+    return `<div class="form" id="post" data-mode="edit"${pl ? ` data-plan="${e(v.planId)}"` : ''}>
       ${v.planId ? '' : `${field('Titel', `<input type="text" name="title" value="${e(v.title || '')}">`)}${field('Datum', `<input type="date" name="date" value="${v.date}" max="${D.today()}">`)}`}
       <div class="grid2">${field('Climbs', `<input type="number" name="climbs" min="0" max="300" value="${v.climbs == null ? '' : v.climbs}" inputmode="numeric">`)}${field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minutes || ''}" inputmode="numeric">`)}</div>
       ${rpeField(v.rpe)}<p class="load-preview" id="load-preview"></p>${fingerField(v.fingerEnd)}
       ${field('Green-Day-Farbe', `<select name="color"><option value="">Offen</option>${GD.map(g => `<option value="${g.k}"${v.color === g.k ? ' selected' : ''}>${g.label} – ${e(g.sub)}</option>`).join('')}</select>`)}
       ${window.Grades ? Grades.formHTML(v, v.date, Grades.has(v.grades, v.tries)) : ''}
-      ${blockNotes(v)}
+      ${blocks}
       ${moreFields(v, { noMin: true })}
       <button class="btn btn-primary btn-block" data-act="log-update" data-id="${v.id}">Speichern</button>
       <button class="btn btn-danger btn-block" data-act="log-delete" data-id="${v.id}">Einheit löschen</button></div>`;
@@ -481,7 +485,7 @@
     } else if (mode === 'free') {
       r.minutes = f.minutes || Adapt.freeMinutes(f.kind, f.climbs); r.src = f.minutes ? 'u' : 'e'; r.climbs = f.climbs || 0;
     } else { r.minutes = f.minutes; r.src = null; r.climbs = f.climbs; }
-    if (mode === 'plan' || mode === 'late') {
+    if (mode === 'plan' || mode === 'late' || (mode === 'edit' && post.dataset.plan)) {
       const s = mode === 'plan' ? curS() : Plan.findPlan(post.dataset.plan);
       r.brpe = {}; r.hangsNew = [];
       Object.keys(f).forEach(k => { if (k.indexOf('brpe_') === 0 && f[k]) r.brpe[k.slice(5)] = f[k]; });
@@ -646,6 +650,18 @@
       const old = S().sessions.find(x => x.id === el.dataset.id);
       const patch = { minutes: f.minutes, minSrc: old && old.minutes !== f.minutes ? 'u' : old && old.minSrc, climbs: f.climbs || 0, rpe: f.rpe, pump: f.pump, fingerEnd: f.fingerEnd, board: f.board, improved: f.improved, learned: f.learned, why: f.why, color: f.color || null };
       if (f.title != null) { patch.title = f.title || old.title; patch.date = f.date || old.date; }
+      if (old.planId && r.hangsNew) {
+        // Gewichte je Block: leer = entfernen, unverändert = alles lassen (auch mehrere Einträge), sonst durch den neuen Eintrag ersetzen
+        const pl = Plan.findPlan(old.planId); let hs = (old.hangs || []).slice();
+        if (pl) pl.blocks.forEach((b, i) => {
+          if (b.log !== 'hang' || !b.hang) return;
+          const ex = hs.filter(h => h.block === i), last = ex[ex.length - 1], nw = r.hangsNew.find(h => h.block === i);
+          if (!nw) { hs = hs.filter(h => h.block !== i); return; }
+          if (last && last.kg === nw.kg && last.rpe === nw.rpe) return;
+          hs = hs.filter(h => h.block !== i).concat([Object.assign({}, nw, { sets: last && last.sets ? last.sets : nw.sets })]);
+        });
+        patch.hangs = hs; patch.blockRpe = r.brpe;
+      }
       if (window.Grades && (Grades.has(r.grades, r.tries) || Grades.has(old.grades, old.tries))) { patch.grades = r.grades; patch.tries = r.tries; if (Grades.has(r.grades, r.tries)) { patch.hi = Grades.hiOf(r.grades, r.tries, patch.date || old.date) + Loads.hiFromHangs(old.hangs); Grades.learn(r.grades, patch.date || old.date); } }
       Store.updateSession(el.dataset.id, patch); $$('.sheet-wrap').forEach(closeSheet); render(); toast('Aktualisiert.');
     },
