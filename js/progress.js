@@ -288,11 +288,14 @@
     const PUMP = 4, minF = (v) => num(v, 0) + ' min', rndF = (v) => num(v, 0) + ' Runden';
     S().sessions.forEach(x => {
       if (x.kind === 'mobility' || !x.capMin) return;
-      const pl = x.planId && Plan.findPlan(x.planId); let rounds = 0;
-      if (pl && x.counts) pl.blocks.forEach((b, i) => { if (b.count && b.count.unit === 'Runden' && x.counts[i] != null) rounds += +x.counts[i] || 0; });
-      const k = PUMP / Math.max(2, Math.min(8, x.pump == null ? PUMP : x.pump)), long = Math.max(0, x.capMin - rounds * 40 / 60);
-      if (long >= 3) put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: 'min', fmt: minF, pad: 3, note: 'Geschätzt aus deinen Sessions: Minuten in Long Circuits und ARC, umgerechnet auf Pump 4 von 10 (Minuten × 4 ÷ dein Pump). Mehr Minuten bei gleichem Pump heißt mehr Kapazität. Das ist ein Trend, kein Test.' }, x.date, Math.round(long * k));
-      if (rounds > 0) put('se', 'Kraftausdauer (geschätzt)', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Geschätzt aus deinen Sessions: Runden der 40-s-Circuits, umgerechnet auf Pump 4 von 10. Mehr Runden bei gleichem Pump heißt, du kannst Kraft öfter abrufen. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(rounds * k));
+      const pl = x.planId && Plan.findPlan(x.planId); let rounds = 0, ri = null;
+      if (pl && x.counts) pl.blocks.forEach((b, i) => { if (b.count && b.count.unit === 'Runden' && x.counts[i] != null) { rounds += +x.counts[i] || 0; ri = i; } });
+      // gleiche Anstrengung: der RPE, den du für den Block eingetragen hast (Bezug 5), sonst dein Pump (Bezug 4)
+      const eff = (i) => { const br = x.blockRpe && i != null && i >= 0 ? x.blockRpe[i] : null; return br ? 5 / Math.max(3, Math.min(9, br)) : PUMP / Math.max(2, Math.min(8, x.pump == null ? PUMP : x.pump)); };
+      const li = pl ? pl.blocks.findIndex(b => b.log === 'cap' && b.count && b.count.unit === 'Sätze') : -1;
+      const long = Math.max(0, x.capMin - rounds * 40 / 60);
+      if (long >= 3) put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: 'min', fmt: minF, pad: 3, note: 'Geschätzt aus deinen Sessions: Minuten in Long Circuits und ARC, umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst (Minuten × 5 ÷ RPE), sonst mit deinem Pump (Minuten × 4 ÷ Pump). Mehr Minuten bei gleicher Anstrengung heißt mehr Kapazität. Das ist ein Trend, kein Test.' }, x.date, Math.round(long * eff(li)));
+      if (rounds > 0) put('se', 'Kraftausdauer (geschätzt)', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Geschätzt aus deinen Sessions: Runden der 40-s-Circuits, umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst, sonst mit deinem Pump. Mehr Runden bei gleicher Anstrengung heißt, du kannst Kraft öfter abrufen. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(rounds * eff(ri)));
     });
     (S().benchmarks || []).forEach(b => { if (b.rounds != null) put('bench', 'Benchmark-Circuit', { short: 'Benchmark', unit: 'Runden', fmt: rndF, pad: 2, note: 'Dein Test: derselbe 40-s-Circuit bei gleichem Winkel, gleichen Griffen, gleichem Tempo. Hier zählt jede Runde direkt.' }, b.date, +b.rounds); });
     const ts = S().profile.trackingStart;

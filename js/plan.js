@@ -186,14 +186,14 @@
   // PHASE 1 — Malta Capacity / Base (8 Wochen, exakt nach deinem Plan)
   // =====================================================================
   const MALTA = [
-    { mo: 15, mi: 10, fr: [3, 6], label: 'Referenz etablieren' },
-    { mo: [16, 18], mi: [11, 12], fr: [3, 6], label: 'Nur steigern, wenn die Erholung gut ist' },
-    { mo: [18, 20], mi: 12, fr: [3, 7], label: 'Moderate Aufbauwoche' },
-    { mo: [19, 21], mi: [12, 13], fr: [3, 7], label: 'Weiter aufbauen – kein fester Deload' },
-    { mo: [20, 22], mi: [13, 14], fr: [3, [7, 8]], label: 'Progression nach Log' },
-    { mo: [21, 23], mi: [14, 15], fr: [3, 8], label: 'Progression nach Log' },
-    { mo: [22, 24], mi: 15, fr: [3, [8, 9]], label: 'Höchstes Volumen, nicht höchste Intensität' },
-    { mo: [12, 15], mi: [8, 10], fr: [2, [5, 6]], label: 'Taper und Benchmark', test: true }
+    { mo: 15, mi: 10, fr: [3, 6], label: 'Referenz etablieren', rpe: [[4, 6], [2, 4], [5, 7]] },
+    { mo: [16, 18], mi: [11, 12], fr: [3, 6], label: 'Nur steigern, wenn die Erholung gut ist', rpe: [[4, 6], [2, 4], [5, 7]] },
+    { mo: [18, 20], mi: 12, fr: [3, 7], label: 'Moderate Aufbauwoche', rpe: [[5, 6], [2, 4], [6, 7]] },
+    { mo: [19, 21], mi: [12, 13], fr: [3, 7], label: 'Weiter aufbauen – kein fester Deload', rpe: [[5, 6], [2, 4], [6, 7]] },
+    { mo: [20, 22], mi: [13, 14], fr: [3, [7, 8]], label: 'Progression nach Log', rpe: [[5, 6], [3, 4], [6, 7]] },
+    { mo: [21, 23], mi: [14, 15], fr: [3, 8], label: 'Progression nach Log', rpe: [[5, 7], [3, 4], [6, 7]] },
+    { mo: [22, 24], mi: 15, fr: [3, [8, 9]], label: 'Höchstes Volumen, nicht höchste Intensität', rpe: [[5, 7], [3, 4], [6, 7]] },
+    { mo: [12, 15], mi: [8, 10], fr: [2, [5, 6]], label: 'Taper und Benchmark', test: true, rpe: [[4, 6], [2, 4], [5, 7]] }
   ];
   // Schnelle Block-Züge: [Sätze Mo, RPE, Sätze Fr] je Woche – Tempo und Last steigen nur, wenn der Finger ruhig bleibt.
   const FAST = [[3, '4–5', 0], [3, '5–6', 0], [4, '5–6', 0], [4, '5–6', 2], [4, '6–7', 2], [4, '6–7', 2], [5, '6–7', 2], [2, '6–7', 0]];
@@ -211,7 +211,7 @@
   function maltaWeek(i) {
     const w = MALTA[Math.min(i, MALTA.length - 1)], fq = FAST[Math.min(i, FAST.length - 1)], rq = REC[Math.min(i, REC.length - 1)], rn = REC_NOTE[Math.min(i, REC_NOTE.length - 1)], sq = SUB[Math.min(i, SUB.length - 1)], bq = BP[Math.min(i, BP.length - 1)];
     const light = w.deload || w.test;
-    const mo = S(0, 'mo', 'submax', 'Max Hangs + Submax Circuits', 'Wiederholbare submaximale Arbeit – Maxkraft nur erhalten', [4, 6], [
+    const mo = S(0, 'mo', 'submax', 'Max Hangs + Submax Circuits', 'Wiederholbare submaximale Arbeit – Maxkraft nur erhalten', w.rpe[0], [
       warm(18, ['Vor den Max Hangs einige progressive, kontrollierte Aufwärmhänge.']),
       hangs(light ? 1 : 2, { target: 7, hold: light, lines: ['Ziel RPE 7, nie über 8. Liegst du darunter (z. B. +30 kg bei RPE 5–6), nimm jede Woche +1,25 bis +2,5 kg – die App schlägt den Schritt aus deinem letzten Eintrag vor.', 'Finger-Regel: Die Hänger bleiben nur drin, solange sie währenddessen und am nächsten Morgen schmerzfrei sind (höchstens 1–2/10). Halbe Leiste, nicht voll aufstellen.', 'Kein Muskelversagen, kein erzwungenes +2,5 kg pro Woche.'].concat(light ? ['Deload/Test: nur 1 Satz bzw. Last halten.'] : []) }),
       fast(fq[0], fq[1], w.test ? 'Check: Wie hoch ist der Schmerz bei schnellen Zügen in halber Leiste? 0–1/10 heißt: bereit für dynamische Züge am Board im nächsten Block.' : w.deload ? 'Deload: leicht und locker.' : FAST_NOTE[Math.min(i, FAST_NOTE.length - 1)] + (i > 0 ? ' Nur weitergehen, wenn die letzte Woche bei höchstens 2/10 lag – sonst die Vorwoche wiederholen.' : ''), !!FAST_HOLD[Math.min(i, 7)]),
@@ -220,7 +220,7 @@
       info('Technik-Cues in den Circuits', ['Fußkraft in die passende Richtung · Hüfte vor der Greifhand vorbereiten', 'Zugrichtung der Haltehand nutzen · unnötige Griffspannung abbauen']),
       cool()
     ], { low: 'Hangs weglassen oder nur 1 Satz, Circuits auf 8–10 Runden kürzen und einen Grad leichter klettern.', bench: !!w.test });
-    const mi = S(2, 'mi', 'arc', 'ARC + Movement Quality', 'Aerobe Basis und Bewegungsökonomie', [2, 4], [
+    const mi = S(2, 'mi', 'arc', 'ARC + Movement Quality', 'Aerobe Basis und Bewegungsökonomie', w.rpe[1], [
       warm(15, ['Sehr leichtes Bouldern, allmählich längere Bewegungsfolgen.']),
       hs(),
       recruit(rq[0], rq[1], rn),
@@ -231,7 +231,7 @@
       cool()
     ], { low: '1 × ARC statt 2, danach nur 10 min lockere Technik.' });
     const frN = w.fr[0], frMin = w.fr[1];
-    const fr = S(4, 'fr', 'long', 'Moderates TB2 + Long Circuits', 'Boardbewegung erhalten, längere Capacity', [5, 7], [
+    const fr = S(4, 'fr', 'long', 'Moderates TB2 + Long Circuits', 'Boardbewegung erhalten, längere Capacity', w.rpe[2], [
       warm(18),
       light ? null : oap(6, 'Zweiter, kurzer Reiz: 2 Sätze pro Seite, bevor du ans Board gehst.'),
       rq[2] ? recruit(rq[2], rq[1], 'Kurze zweite Dosis vor dem Board.') : null,
@@ -278,7 +278,7 @@
       ], { low: 'Test um eine Woche verschieben – ein Test ist nur frisch etwas wert.', hi: 3 });
       fr = S(4, 'fr', 'test', o.board + ' Benchmark-Session', 'Boulder aus den ersten Wochen wiederholen und vergleichen', [7, 8], [
         warm(22),
-        board('Benchmark-Vergleich', 40, ['2–3 Boulder aus Woche 1–3 wiederholen: weniger Versuche? Kontrollierter?', 'Danach 2 neue Boulder am Flash-Level ({g:flash}). Kein Limit-Projektieren.'], { rest: [180, 240, 300], ex: EX.bench, n: 5 }),
+        board('Benchmark-Vergleich', 40, ['2–3 Boulder aus Woche 1–3 wiederholen: weniger Versuche? Kontrollierter?', 'Danach 2 neue Boulder am Flash-Level ({g:flash}). Kein Limit-Projektieren.'], { rest: [180, 240, 300], ex: EX.bench, n: [4, 5] }),
         anta(), cool()
       ], { hi: 8 });
     } else if (p.deload) {
@@ -360,7 +360,7 @@
     const fr = test
       ? S(4, 'fr', 'test', 'Benchmark-Session', 'Boulder aus Woche 1 wiederholen und vergleichen', [7, 8], [
         warm(24),
-        board('Benchmark-Vergleich', 40, ['2–3 Boulder aus den ersten Wochen wiederholen: weniger Versuche? Kontrollierter?', 'Danach 2 neue Boulder am Flash-Level ({g:flash}). Kein Limit-Projektieren.'], { rest: [180, 240, 300], ex: EX.bench, n: 5 }),
+        board('Benchmark-Vergleich', 40, ['2–3 Boulder aus den ersten Wochen wiederholen: weniger Versuche? Kontrollierter?', 'Danach 2 neue Boulder am Flash-Level ({g:flash}). Kein Limit-Projektieren.'], { rest: [180, 240, 300], ex: EX.bench, n: [4, 5] }),
         anta(), cool(6)
       ], { hi: 8 })
       : peFri
@@ -395,7 +395,7 @@
   const perfDay = (title, lines, kind, rpe, focus) => S(5, 'sa', kind || 'perf', title, focus || 'Leistung abrufen – wenige Versuche mit voller Absicht', rpe || [8, 9], [
     info('Vorher festlegen', ['1–2 Prozessziele (z. B. „ruhig durch die Crux atmen“).', 'Versuchs-Limit und Endpunkt: Was beendet die Session?']),
     warm(30, ['Am Fels: Schultern, Hüfte, Finger progressiv – erst große Griffe, dann Einzelzüge des Projekts.']),
-    board('Versuche', 90, lines.concat(['Zielgrad: {g:limit}.']), { rest: [300, 480, 600], n: [5, 8], unit: 'Versuche' }),
+    board('Versuche', 90, lines.concat(['Zielgrad: {g:limit}.', 'Rahmen: {n} ernsthafte Versuche mit vollen Pausen – die Zahl trägst du danach ein.']), { rest: [300, 480, 600], n: [5, 8], unit: 'Versuche' }),
     info('Nachher (5 min)', ['Was hat sich verbessert? Was habe ich gelernt? Warum ist das wichtig?', 'Fehler als Daten: Technik – was löste sich zuerst? Physis – was ermüdete zuerst? Kopf – wo zögerte ich?'])
   ], { low: 'Tag in einen Erkundungstag verwandeln: Züge ausbouldern, Beta filmen, keine Durchstiegsversuche.', hi: 12, movable: true });
 
@@ -500,6 +500,16 @@
   const NO_FILL = { mobility: 1, primer: 1, perf: 1, outdoor: 1, test: 1 };
   const coreB = (min) => ({ t: 'acc', title: 'Rumpf & Körperspannung', min, lines: ['3 Runden: 8–10 × hängendes Bein- oder Knieheben, 20–30 s Hollow Body, 8 × Seitstütz mit Hüftheben pro Seite.', 'Kontrolliert, 2–3 Wiederholungen Reserve. Körperspannung ist an steilen Boards dein Hebel.'] });
   const easyB = (min) => ({ t: 'cap', title: 'Leichtes Klettern zum Schluss', min, count: { n: Math.max(3, Math.round(min / 2.5)), unit: 'Boulder' }, lines: [`Etwa ${Math.max(3, Math.round(min / 2.5))} leichte Boulder, Grad {g:circ}, ohne Pump.`, 'Jeder Boulder mit einer Aufgabe: leise Tritte, Hüfte an die Wand oder der Fokus aus dem Prinzip der Woche.'], re: (f) => easyB(Math.max(6, Math.round(min * Math.min(1, f)))) });
+  const antaShort = () => ({ t: 'acc', title: 'Antagonisten & Schulter', min: 6, ex: EX.antagonist, lines: ['Kurzversion: 2 Sätze Push-ups oder Dips, 2 Sätze Außenrotation mit Band.', 'Locker, 2–3 Wiederholungen in Reserve. Hält Schultern und Ellbogen im Gleichgewicht zum vielen Ziehen.'] });
+  function ensureAnta(sessions) {
+    const ok = sessions.filter(s => !s.optional && !NO_FILL[s.kind]);
+    const lack = ok.filter(s => !s.blocks.some(b => b.t === 'acc')).sort((a, b) => a.min - b.min);
+    for (let need = 2 - (ok.length - lack.length); need > 0 && lack.length; need--) {
+      const s = lack.shift(), m = s.blocks.map(b => b.t === 'mob').lastIndexOf(true), f = s.blocks.findIndex(b => b.t === 'flex');
+      s.blocks.splice(m >= 0 ? m : f >= 0 ? f : s.blocks.length, 0, antaShort());
+      s.min = s.blocks.reduce((a, b) => a + (b.min || 0), 0);
+    }
+  }
   function fillTo(s, target) {
     if (NO_FILL[s.kind] || s.optional) return;
     const total = () => s.blocks.reduce((a, b) => a + (b.min || 0), 0);
@@ -533,7 +543,8 @@
     if (NO_FILL[s.kind] || s.blocks.some(b => b.t === 'flex')) return;
     // Der Cooldown übernimmt nur noch Unterarme und Schultern – die Hüfte kommt im Dehnblock
     const k = s.blocks.map(b => b.t === 'mob' && b.routine === RT.cooldown).lastIndexOf(true);
-    if (k >= 0) s.blocks[k] = { t: 'mob', title: 'Cooldown: Unterarme & Schultern', min: 5, lines: ['Sehnengleiten 45 s, Unterarm-Beuger 2 × 30 s pro Seite, Lat-Dehnung 40 s pro Seite.', 'Die Hüfte kommt gleich im Dehnblock.'] };
+    const cd = { t: 'mob', title: 'Cooldown: Unterarme & Schultern', min: 5, lines: ['Sehnengleiten 45 s, Unterarm-Beuger 2 × 30 s pro Seite, Lat-Dehnung 40 s pro Seite.', 'Die Hüfte kommt gleich im Dehnblock.'] };
+    if (k >= 0) s.blocks[k] = cd; else if (!s.blocks.some(b => b.t === 'mob')) s.blocks.push(cd);
     s.blocks.push(flexB(light ? 'light' : FLEX_MODE[s.key] || 'both'));
     s.min = s.blocks.reduce((a, b) => a + (b.min || 0), 0);
   }
@@ -574,7 +585,10 @@
         s.planId = ph.id + '-w' + (i + 1) + '-' + s.key;
         s.baseDate = D.add(mon, s.dow);
         s.phaseId = ph.id;
+        // Harte Fingerbelastungen, wo die Einheit keine eigene Zahl nennt: schwere Sätze am Griff (Ziel-RPE ab 7), so wie das Log sie zählt
+        if (s.hi == null) s.hi = s.blocks.reduce((a, b) => a + (b.hang && !b.hang.lift && b.hang.grip !== 'Weighted Pull-up' && (b.hang.target || 0) >= 7 ? (b.hang.sets || 1) : 0), 0);
       });
+      if (!w.deload && !w.test) ensureAnta(w.sessions);
       res = { phase: ph, i, n: i + 1, monday: mon, week: w };
     }
     weekCache[mon] = res;

@@ -401,10 +401,25 @@
       ${field('Warum das wichtig ist', `<textarea name="why" rows="2">${e(v.why || '')}</textarea>`)}</details>`;
   const rpeField = (v) => field('Wie anstrengend war es insgesamt?', scale('rpe', 1, 10, v || null, { ends: ['sehr leicht', 'maximal'] }));
   const fingerField = (v) => field('Finger am Ende', scale('fingerEnd', 0, 10, v == null ? 0 : v, { ends: ['ruhig', 'schmerzhaft'] }));
+  // Einzelne Blöcke bewerten (optional): RPE für die Kletter-Hauptblöcke, Gewicht + RPE für alles mit Gewichts-Log.
+  const rpeSel = (name) => `<select name="${name}" data-num aria-label="Anstrengung 1 bis 10"><option value="">RPE –</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<option value="${v}">RPE ${v}</option>`).join('')}</select>`;
+  const rated = (c) => (c.t === 'board' || c.t === 'cap') && !/^Leichtes Klettern/.test(c.title);
+  const brpe = (c) => rated(c) ? `<label class="brpe"><span>Wie anstrengend war dieser Block? (optional)</span>${rpeSel('brpe_' + c.i)}</label>` : '';
+  function hangRows(s, d, date) {
+    const rows = s.blocks.map((b, i) => {
+      if (b.log !== 'hang' || !b.hang) return '';
+      const h = b.hang, plain = !!h.label && !/Zusatz/.test(h.label), sign = (v) => (v >= 0 && !plain ? '+' : '') + String(v).replace('.', ',');
+      const done = d ? (d.hangs || []).filter(x => x.block === i) : [];
+      if (done.length) return `<p class="logged">${e(b.title)}: ${done.map(x => `${sign(x.kg)} kg · RPE ${x.rpe}`).join(', ')}</p>`;
+      const sug = window.Loads ? Loads.next(h, date) : null;
+      return field(b.title, `<div class="grid2"><input type="number" name="bkg_${i}" step="0.25" placeholder="${sug ? 'Vorschlag ' + sign(sug.kg) : 'kg'}" inputmode="decimal" aria-label="Gewicht in kg">${rpeSel('bhr_' + i)}</div>`, (h.label || 'Zusatzlast in kg') + (h.target ? ` · Ziel-RPE ${h.target - 1}–${h.target}` : ''));
+    }).filter(Boolean);
+    return rows.length ? `<details class="more"${rows.some(r => r.indexOf('bkg_') >= 0) ? ' open' : ''}><summary>Gewichte und Anstrengung (optional)</summary><p class="hint">Gewicht und RPE der Sätze. Daraus rechnet die App dein Ziel fürs nächste Mal – ohne Eintrag bleibt es beim alten Wert.</p>${rows.join('')}</details>` : '';
+  }
   function postPlanned(s, d) {
     const cs = Plan.counts(s);
     return `<div class="card form" id="post" data-mode="plan"><span class="eyebrow">Nach der Session</span><h3>Was hast du geschafft?</h3>
-      ${cs.length ? cs.map(c => field(c.title, stepper('cnt_' + c.i, d.done && d.done[c.i] != null ? d.done[c.i] : c.plan, c.unit, 'Plan ' + c.range))).join('') : '<p class="hint">Diese Einheit hat nichts zum Zählen – RPE genügt.</p>'}${gradeForm(cs, {}, d.date)}
+      ${cs.length ? cs.map(c => field(c.title, stepper('cnt_' + c.i, d.done && d.done[c.i] != null ? d.done[c.i] : c.plan, c.unit, 'Plan ' + c.range) + brpe(c))).join('') : '<p class="hint">Diese Einheit hat nichts zum Zählen – RPE genügt.</p>'}${hangRows(s, d, d.date)}${gradeForm(cs, {}, d.date)}
       ${rpeField()}<p class="load-preview" id="load-preview"></p>${fingerField()}${moreFields({})}
       <button class="btn btn-primary btn-block" data-act="post-save">Speichern</button>
       <button class="btn btn-ghost btn-block" data-act="back-run">Zurück zu den Blöcken</button></div>`;
@@ -414,7 +429,7 @@
     const cs = Plan.counts(s), date = Plan.dateOf(s) <= D.today() ? Plan.dateOf(s) : D.today();
     return `<div class="form" id="post" data-mode="late" data-plan="${s.planId}"><p class="hint">Trag ein, was du geschafft hast – die Dauer schätzt die App aus deinen Zahlen.</p>
       ${field('Datum', `<input type="date" name="date" value="${date}" max="${D.today()}">`)}
-      ${cs.map(c => field(c.title, stepper('cnt_' + c.i, c.plan, c.unit, 'Plan ' + c.range))).join('')}${gradeForm(cs, {}, date)}
+      ${cs.map(c => field(c.title, stepper('cnt_' + c.i, c.plan, c.unit, 'Plan ' + c.range) + brpe(c))).join('')}${hangRows(s, null, date)}${gradeForm(cs, {}, date)}
       ${rpeField()}<p class="load-preview" id="load-preview"></p>${fingerField()}${moreFields({})}
       <button class="btn btn-primary btn-block" data-act="late-save" data-plan="${s.planId}">Speichern</button></div>`;
   }
@@ -429,6 +444,12 @@
       ${field('Titel', `<input type="text" name="title" placeholder="z. B. Fels: Projekt ausbouldern">`)}</details>
       <button class="btn btn-primary btn-block" data-act="free-save">Speichern</button></div>`;
   }
+  function blockNotes(v) {
+    const pl = v.planId && Plan.findPlan(v.planId), a = [];
+    Object.keys(v.blockRpe || {}).forEach(i => { if (pl && pl.blocks[i]) a.push(`${pl.blocks[i].title} RPE ${v.blockRpe[i]}`); });
+    (v.hangs || []).forEach(h => a.push(`${h.title || h.grip} ${String(h.kg).replace('.', ',')} kg · RPE ${h.rpe}`));
+    return a.length ? `<p class="hint"><b>Einzeln bewertet:</b> ${e(a.join(' · '))}</p>` : '';
+  }
   function postEdit(v) {
     return `<div class="form" id="post" data-mode="edit">
       ${v.planId ? '' : `${field('Titel', `<input type="text" name="title" value="${e(v.title || '')}">`)}${field('Datum', `<input type="date" name="date" value="${v.date}" max="${D.today()}">`)}`}
@@ -436,6 +457,7 @@
       ${rpeField(v.rpe)}<p class="load-preview" id="load-preview"></p>${fingerField(v.fingerEnd)}
       ${field('Green-Day-Farbe', `<select name="color"><option value="">Offen</option>${GD.map(g => `<option value="${g.k}"${v.color === g.k ? ' selected' : ''}>${g.label} – ${e(g.sub)}</option>`).join('')}</select>`)}
       ${window.Grades ? Grades.formHTML(v, v.date, Grades.has(v.grades, v.tries)) : ''}
+      ${blockNotes(v)}
       ${moreFields(v, { noMin: true })}
       <button class="btn btn-primary btn-block" data-act="log-update" data-id="${v.id}">Speichern</button>
       <button class="btn btn-danger btn-block" data-act="log-delete" data-id="${v.id}">Einheit löschen</button></div>`;
@@ -459,6 +481,17 @@
     } else if (mode === 'free') {
       r.minutes = f.minutes || Adapt.freeMinutes(f.kind, f.climbs); r.src = f.minutes ? 'u' : 'e'; r.climbs = f.climbs || 0;
     } else { r.minutes = f.minutes; r.src = null; r.climbs = f.climbs; }
+    if (mode === 'plan' || mode === 'late') {
+      const s = mode === 'plan' ? curS() : Plan.findPlan(post.dataset.plan);
+      r.brpe = {}; r.hangsNew = [];
+      Object.keys(f).forEach(k => { if (k.indexOf('brpe_') === 0 && f[k]) r.brpe[k.slice(5)] = f[k]; });
+      s.blocks.forEach((b, i) => {
+        const kg = f['bkg_' + i], rp = f['bhr_' + i]; if (!b.hang || (kg == null && !rp)) return;
+        if (kg == null) r.miss = `Bei „${b.title}“ fehlt das Gewicht zur Anstrengung.`;
+        else if (!rp) r.miss = `Bei „${b.title}“ fehlt die Anstrengung (RPE) zum Gewicht.`;
+        else r.hangsNew.push({ block: i, title: b.title, grip: b.hang.grip, edge: b.hang.edge, secs: b.hang.secs, sets: b.hang.sets, reps: b.hang.reps, kg, rpe: rp });
+      });
+    }
     if (window.Grades) {
       const g = Grades.collect(f); r.grades = g.grades; r.tries = g.tries;
       if (mode === 'free' && g.n > 0) { r.climbs = g.n; if (!f.minutes) r.minutes = Adapt.freeMinutes(f.kind, g.n); }
@@ -475,6 +508,7 @@
     const r = calcPost(root);
     if (!r || !r.f.rpe) { toast('Bitte noch die Anstrengung (RPE) wählen.'); return null; }
     if (!r.minutes) { toast('Dauer fehlt.'); return null; }
+    if (r.miss) { toast(r.miss); return null; }
     return r;
   }
   // ---------- Render ----------
@@ -537,8 +571,8 @@
       const w = el.closest('.sheet-wrap'), r = collectPost(w); if (!r) return;
       const s = Plan.findPlan(el.dataset.plan), f = r.f;
       const log = Store.addSession({ date: f.date || Plan.dateOf(s), planId: s.planId, title: s.title, kind: s.kind, minutes: r.minutes, minSrc: r.src, rpe: f.rpe, rpePlan: s.rpe, climbs: r.climbs, counts: r.cnt, pump: f.pump, fingerEnd: f.fingerEnd,
-        hi: hiFor(s, r, null, f.date || Plan.dateOf(s)), grades: r.grades, tries: r.tries, capMin: r.e.capMin, adaptF: 1, adaptT: false, late: true,
-        board: f.board, improved: f.improved, learned: f.learned, why: f.why, hangs: [], color: null });
+        hi: hiFor(s, r, r.hangsNew.length ? r.hangsNew : null, f.date || Plan.dateOf(s)), grades: r.grades, tries: r.tries, capMin: r.e.capMin, adaptF: 1, adaptT: false, late: true,
+        board: f.board, improved: f.improved, learned: f.learned, why: f.why, hangs: r.hangsNew, blockRpe: r.brpe, color: null });
       Adapt.learnFrom(log, r.e); if (window.Grades) Grades.learn(r.grades, log.date); Store.save();
       closeSheet(w); render(); toast(`Nachgetragen für ${D.fmt(log.date, { weekday: 'long' })} · Load ${Store.sessionLoad(log)}.`);
     },
@@ -586,9 +620,10 @@
     'post-save': () => {
       const r = collectPost($('#post')); if (!r) return;
       const d = S().draft, s = curS(), f = r.f;
+      d.hangs = (d.hangs || []).concat(r.hangsNew);
       const log = Store.addSession({ date: d.date, planId: d.planId, title: d.title, kind: d.kind, minutes: r.minutes, minSrc: r.src, rpe: f.rpe, rpePlan: s.rpe, climbs: r.climbs, counts: r.cnt, pump: f.pump, fingerEnd: f.fingerEnd,
         hi: hiFor(s, r, d.hangs, d.date), grades: r.grades, tries: r.tries, capMin: Math.max(r.e.capMin, Math.round((d.capSec || 0) / 60)), adaptF: d.f == null ? 1 : d.f, adaptT: !!(d.adapt && d.adapt.transient),
-        board: f.board, improved: f.improved, learned: f.learned, why: f.why, pre: d.pre, goal: d.goal, hangs: d.hangs, color: null });
+        board: f.board, improved: f.improved, learned: f.learned, why: f.why, pre: d.pre, goal: d.goal, hangs: d.hangs, blockRpe: r.brpe, color: null });
       Adapt.learnFrom(log, r.e); if (window.Grades) Grades.learn(r.grades, log.date);
       S().draft = null; Store.save(); renderSession(); nav('today');
       toast(`Gespeichert · Load ${Store.sessionLoad(log)}. Ob es ein Green Day war, zeigt die nächste Session.`);
