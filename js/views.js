@@ -295,11 +295,13 @@
   A['routine-open'] = (el) => {
     const f = find('routine:' + el.dataset.id); if (!f) { toast('Routine nicht gefunden.'); return; }
     const r = f.item, planAttr = el.dataset.plan ? ` data-plan="${e(el.dataset.plan)}"` : '';
-    const goals = (Plan.ROUTINE_GOALS[r.id] || []).map(id => window.Goals && Goals.cur(id)).filter(Boolean);
-    sheet(r.name_de, `<p class="meta">${e(r.when_de || '')} · ca. ${r.duration_min} min${goals.length ? ' + 8–10 min Ziele' : ''}</p><p class="lead">${e(r.purpose_de || '')}</p>
+    const flexAfter = window.Flex && (Plan.ROUTINE_GOALS[r.id] || []).indexOf('pancake') >= 0;   // Hüft- und Ganzkörper-Routine: danach der leichte Dehnblock
+    const goals = flexAfter ? [] : (Plan.ROUTINE_GOALS[r.id] || []).map(id => window.Goals && Goals.cur(id)).filter(Boolean);
+    sheet(r.name_de, `<p class="meta">${e(r.when_de || '')} · ca. ${r.duration_min} min${goals.length ? ' + 8–10 min Ziele' : flexAfter ? ' + 10 min Dehnblock' : ''}</p><p class="lead">${e(r.purpose_de || '')}</p>
       <h4 class="sec-h">Ablauf</h4>
       ${r.items.map((it, i) => { const x = find(it.exercise_id); return `<div class="rt-item"><button class="lib-card" ${x ? `data-act="lib-open" data-id="${e(it.exercise_id)}"` : ''}><span class="num">${i + 1}</span><span class="lib-main"><b>${e(x ? x.item.name_de : it.exercise_id)}</b><em>${e(it.dose_de || '')}</em></span><span class="lib-side"><span class="vid">›</span></span></button>${x ? clipHTML(x.item, 'clip-sm') : ''}</div>`; }).join('')}
       ${goals.length ? `<h4 class="sec-h">Danach: deine Ziele</h4>${goals.map(c => `<div class="rt-item"><button class="lib-card" data-act="goal-open" data-id="${e(c.goal.id)}"><span class="num">★</span><span class="lib-main"><b>${e(c.goal.name_de)} · Stufe ${c.n}/${c.total}</b><em>${e(c.step.name_de)} – ${e(c.step.dose_de || '')}</em></span><span class="lib-side"><span class="vid">›</span></span></button>${clipHTML(c.step, 'clip-sm')}</div>`).join('')}` : ''}
+      ${flexAfter ? Flex.routineHTML() : ''}
       ${r.follow_along_video ? `<details class="more"><summary>Video zum Mitmachen (ähnliche Session)</summary>${videoHTML(r.follow_along_video)}</details>` : ''}
       <button class="btn btn-ghost btn-block" data-act="rest-timer" data-sec="60">⏱ 60-s-Timer</button>
       <button class="btn btn-primary btn-block" data-act="mob-log" data-id="${e(r.id)}"${planAttr}>Als erledigt eintragen</button>`, { tall: true });
@@ -309,6 +311,7 @@
     const today = pl && Plan.dateOf(pl) < now ? Plan.dateOf(pl) : now;   // vergangene Mobility-Einheit: mit ihrem Datum eintragen
     const plan = el.dataset.plan ? Plan.findPlan(el.dataset.plan) : Plan.plannedOn(today).find(s => s.kind === 'mobility' && s.blocks[0].routine === r.id && !Store.sessionForPlan(s.planId));
     Store.addSession({ date: today, planId: plan && !Store.sessionForPlan(plan.planId) ? plan.planId : null, title: r.name_de, kind: 'mobility', minutes: r.duration_min + (Plan.ROUTINE_GOALS[r.id] ? 8 : 0), minSrc: 'e', rpe: 2, hi: 0, capMin: 0, hangs: [], color: null });
+    if (window.Flex && (Plan.ROUTINE_GOALS[r.id] || []).indexOf('pancake') >= 0) { Flex.onCheck({ t: 'flex' }, true, today); Store.save(); }   // zählt als leichte Dehn-Einheit
     $$('.sheet-wrap').forEach(closeSheet); UI.render(); toast('Mobility eingetragen.');
   };
   A['assess-open'] = (el) => {

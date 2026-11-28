@@ -1,0 +1,336 @@
+{
+ "rules": [
+  {
+   "title_de": "Was dich wirklich bremst",
+   "text_de": "Meist ist kein Muskel zu kurz. Dein Nervensystem gibt eine Position erst frei, wenn es sie kennt und du sie halten kannst. Deshalb besteht jeder Dehnblock aus drei Teilen: lange halten (Position kennenlernen), anspannen und tiefer gehen (Freigabe holen), aktiv halten (Kraft am Ende der Bewegung)."
+  },
+  {
+   "title_de": "Wie stark",
+   "text_de": "Deutliches Ziehen im Muskel, etwa 6–7 von 10, und du kannst dabei ruhig durch die Nase atmen. Stechen, Klemmen im Gelenk, Kribbeln oder ein punktueller Schmerz am Sitzbein oder in der Leiste heißen: sofort ein Stück raus."
+  },
+  {
+   "title_de": "Wie lang",
+   "text_de": "Pro Muskelgruppe etwa 4 Minuten echte Dehnzeit je Einheit und mindestens 10 Minuten pro Woche. Mehr Haltezeit pro Muskel bringt laut einer Auswertung von 189 Studien keinen zusätzlichen Gewinn. Der Block ist deshalb so gebaut, dass jede deiner Baustellen ihre 4 Minuten bekommt, statt eine Position ewig zu halten."
+  },
+  {
+   "title_de": "Anspannen-Entspannen in vier Schritten",
+   "text_de": "1) 30 Sekunden in die Position sinken. 2) 10 Sekunden gegen den Boden anspannen, als wolltest du aus der Position heraus – etwa halbe Kraft, nichts bewegt sich. 3) Ausatmen, loslassen und 1–2 cm tiefer gehen. 4) Das Ganze noch zweimal. Diese Methode und langes Halten bringen in Studien am meisten; Wippen und Schwung deutlich weniger."
+  },
+  {
+   "title_de": "Wann",
+   "text_de": "Nach dem Training, wenn du warm bist. Lange Halte direkt vor harten Zügen kosten kurzzeitig Kraft. An Ruhetagen nur die leichte Version: locker halten und aktiv bewegen, kein Anspannen-Entspannen."
+  },
+  {
+   "title_de": "Was realistisch ist",
+   "text_de": "Rechne mit wenigen Zentimetern pro Monat, am Anfang schneller. Ob ein Jahr für den vollen Pancake reicht, hängt von deinem Startwert ab – die App rechnet es dir nach jeder Messung aus. Beim Mittelspagat entscheidet auch die Form deiner Hüftgelenke: Bei manchen schlägt der Knochen an, bevor der Schritt am Boden ist. Dann ist stabil 5 cm über dem Boden das Ziel. Die App misst alle vier Wochen und zeigt dir, ob das Tempo reicht."
+  }
+ ],
+ "limiters": [
+  {
+   "id": "ham",
+   "name_de": "Hintere Oberschenkel",
+   "what_de": "Die Muskeln an der Rückseite der Oberschenkel halten dein Becken fest. Sobald du dich vorbeugst, wird der Rücken rund, statt dass das Becken nach vorn kippt."
+  },
+  {
+   "id": "add",
+   "name_de": "Innenseite der Oberschenkel (Adduktoren)",
+   "what_de": "Die Beine gehen nicht weit genug auf. Solange die Grätsche eng ist, bleibt die Brust weit über dem Boden und der Schritt weit oben – egal wie gut der Rest ist."
+  },
+  {
+   "id": "tilt",
+   "name_de": "Becken aufrichten",
+   "what_de": "Du kannst im Grätschsitz nicht frei aufrecht sitzen. Dann beugst du dich aus dem Rücken statt aus der Hüfte, und die Dehnung kommt nicht dort an, wo sie hin soll. Das ist der erste Schritt – vorher bringen tiefe Pancake-Dehnungen wenig."
+  },
+  {
+   "id": "act",
+   "name_de": "Kraft am Ende der Bewegung",
+   "what_de": "Du kommst mit Hilfe tiefer, als du aus eigener Kraft halten kannst. Der Körper gibt eine Position erst dauerhaft frei, wenn du sie auch halten kannst."
+  },
+  {
+   "id": "rot",
+   "name_de": "Hüfte öffnen (gebeugte Grätsche)",
+   "what_de": "Schon mit gebeugten Knien gehen die Oberschenkel nicht weit zur Seite. Das sind die kurzen Adduktoren und die Hüftkapsel. Ohne sie geht der Spagat nicht tiefer, auch wenn die langen Muskeln schon nachgeben."
+  }
+ ],
+ "flags": {
+  "pinch": "Klemmen außen oder oben an der Hüfte ist kein Muskel, sondern Knochen an Knochen. Mehr Druck hilft dort nicht. Kippe das Becken nach vorn (Po nach hinten raus) und drehe Zehen und Knie nach oben – dann läuft das Gelenk frei. Geh nur so tief, wie es ohne Klemmen geht.",
+  "knee": "Ziehen an der Innenseite des Knies: Zehen und Knie nach oben drehen, Oberschenkel anspannen und weniger weit gehen. Am Knie soll nie gedehnt werden – das Gefühl gehört in den Oberschenkel."
+ },
+ "tests": [
+  {
+   "id": "fold",
+   "limiter": "ham",
+   "src": "mob:forward-fold-pike",
+   "name_de": "Vorbeuge im Stand",
+   "how_de": "Füße zusammen, Knie ganz gestreckt. Langsam vorbeugen und zwei Sekunden unten bleiben, ohne zu wippen. Wie weit kommst du?",
+   "options": [
+    ["Die Finger erreichen den Boden nicht", 3],
+    ["Fingerspitzen am Boden", 2],
+    ["Fingerknöchel oder Faust am Boden", 1],
+    ["Handflächen flach am Boden", 0]
+   ]
+  },
+  {
+   "id": "angle",
+   "limiter": "add",
+   "src": "goal:pancake:1",
+   "name_de": "Grätsche an der Wand",
+   "how_de": "Setz dich mit dem Rücken an eine Wand, Beine gestreckt, Kniescheiben zeigen nach oben. Öffne die Beine so weit es geht, der Rücken bleibt an der Wand. Wie groß ist der Winkel zwischen den Beinen? Ein rechter Winkel sind 90°, ein Foto von oben hilft.",
+   "options": [
+    ["Weniger als 90°", 3],
+    ["Etwa 90–110°", 2],
+    ["Etwa 110–130°", 1],
+    ["Mehr als 130°", 0]
+   ]
+  },
+  {
+   "id": "sit",
+   "limiter": "tilt",
+   "src": "goal:pancake:1",
+   "name_de": "Frei aufrecht sitzen",
+   "how_de": "Jetzt ohne Wand: Grätschsitz am Boden, Hände weg vom Boden, Rücken lang. Kannst du so 30 Sekunden aufrecht sitzen?",
+   "options": [
+    ["Nein – ich kippe nach hinten oder der Rücken wird rund", 3],
+    ["Nur erhöht auf einem Block oder Kissen", 2],
+    ["Ja, am Boden, aber es ist anstrengend", 1],
+    ["Ja, locker", 0]
+   ]
+  },
+  {
+   "id": "lifts",
+   "limiter": "act",
+   "src": "mob:pancake-leg-lifts",
+   "name_de": "Bein abheben in der Grätsche",
+   "how_de": "Grätschsitz, beide Hände vor den Knien am Boden. Hebe ein gestrecktes Bein ein paar Zentimeter ab, ohne dich zurückzulehnen. Wie viele saubere Wiederholungen schaffst du pro Bein?",
+   "options": [
+    ["Das Bein hebt nicht ab", 3],
+    ["1 bis 4", 2],
+    ["5 bis 7", 1],
+    ["8 oder mehr", 0]
+   ]
+  },
+  {
+   "id": "frog",
+   "limiter": "rot",
+   "src": "mob:frog-stretch",
+   "name_de": "Frosch",
+   "how_de": "Auf alle viere, Knie weit auseinander und etwa 90° gebeugt, Unterarme am Boden. Schieb die Hüfte auf die Höhe der Knie. Wie hoch ist dein Becken über dem Boden?",
+   "options": [
+    ["Mehr als zwei Fäuste hoch", 3],
+    ["Etwa zwei Fäuste", 2],
+    ["Etwa eine Faust", 1],
+    ["Fast am Boden", 0]
+   ]
+  },
+  {
+   "id": "gap",
+   "limiter": "act",
+   "src": "mob:side-split-iso",
+   "name_de": "Grätsche im Stand: mit und ohne Hände",
+   "how_de": "Rutsch im Stand in die Grätsche, so tief du drei Sekunden ohne Hände halten kannst. Stütz dich dann mit den Händen ab und geh so tief wie möglich. Wie viel tiefer kommst du mit Händen?",
+   "options": [
+    ["Deutlich tiefer – mehr als eine Handbreit", 3],
+    ["Etwa eine Handbreit", 2],
+    ["Kaum ein Unterschied", 0]
+   ]
+  },
+  {
+   "id": "where",
+   "limiter": "rot",
+   "src": "goal:middle-split:5",
+   "name_de": "Wo sitzt die Grenze im Spagat?",
+   "how_de": "Bleib in der tiefsten gestützten Grätsche. Wo spürst du, dass es nicht weitergeht?",
+   "options": [
+    ["Dehnung an der Innenseite der Oberschenkel", 0, "muscle"],
+    ["Dehnung in der Leiste, nah am Schambein", 1, "groin"],
+    ["Ziehen an der Innenseite des Knies", 0, "knee"],
+    ["Klemmen oder harter Anschlag außen an der Hüfte", 2, "pinch"]
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "cossack",
+   "src": "mob:cossack-squat",
+   "name_de": "Cossack Squat",
+   "kind_de": "Aktiv",
+   "why_de": "Bringt dich warm in die Grätsche und kräftigt die Adduktoren in gedehnter Stellung.",
+   "steps_de": ["Sehr breiter Stand, Zehen leicht nach außen.", "Setz dich tief auf eine Ferse, das andere Bein bleibt gestreckt, dessen Zehen zeigen nach oben.", "Zwei Sekunden unten bleiben, dann kontrolliert zur anderen Seite wechseln.", "Halt dich anfangs an etwas fest, wenn die Ferse sonst abhebt."],
+   "feel_de": "Innenseite des gestreckten Beins.",
+   "stop_de": "Ziehen im Knie des gebeugten Beins: weniger tief gehen oder festhalten.",
+   "dose_de": "2 × 5 pro Seite, unten 2 s halten",
+   "light_de": "1 × 6 pro Seite, locker",
+   "min": 3
+  },
+  {
+   "id": "pike",
+   "src": "mob:forward-fold-pike",
+   "name_de": "Vorbeuge mit gestreckten Beinen",
+   "kind_de": "Halten",
+   "why_de": "Macht die hinteren Oberschenkel lang – die Voraussetzung dafür, dass dein Becken im Pancake nach vorn kippen kann.",
+   "steps_de": ["Füße zusammen, Knie gestreckt, aus der Hüfte nach vorn klappen.", "Hände auf Blöcke, einen Stuhl oder den Boden – so, dass du ein deutliches Ziehen spürst und noch ruhig atmest.", "Bauch Richtung Oberschenkel schieben, nicht den Kopf zu den Knien ziehen.", "Mit jedem Ausatmen ein kleines Stück tiefer."],
+   "feel_de": "Mittig hinten am Oberschenkel.",
+   "stop_de": "Punktueller Schmerz direkt am Sitzbein oder Ziehen in der Kniekehle: Knie minimal lösen und weniger tief.",
+   "dose_de": "4 × 60 s, 20 s Pause",
+   "light_de": "2 × 45 s, locker",
+   "min": 6,
+   "timer": {"work": 60, "rest": 20, "reps": 4}
+  },
+  {
+   "id": "jefferson",
+   "src": "mob:jefferson-curl",
+   "name_de": "Jefferson Curl (Abrollen mit Gewicht)",
+   "kind_de": "Mit Gewicht",
+   "why_de": "Dehnt die hinteren Oberschenkel unter Last. Belastetes Dehnen macht dort stark, wo du neu beweglich wirst – das hält den Gewinn.",
+   "steps_de": ["Stell dich auf eine Stufe oder Bank, leichtes Gewicht in beiden Händen (Start 5 kg).", "Kinn zur Brust und in 5 Sekunden Wirbel für Wirbel nach unten abrollen, Knie gestreckt.", "Unten 3 Sekunden hängen lassen, das Gewicht zieht dich.", "Langsam wieder aufrollen. Erst mehr Gewicht nehmen, wenn alle Wiederholungen ruhig laufen."],
+   "feel_de": "Hintere Oberschenkel und der ganze Rücken, gleichmäßig.",
+   "stop_de": "Schmerz im unteren Rücken oder Ausstrahlen ins Bein: Gewicht weg und nur die Vorbeuge ohne Last machen.",
+   "dose_de": "3 × 6 mit 5 kg, 5 s runter, 3 s unten; +2,5 kg, sobald alles ruhig läuft",
+   "light_de": "1 × 6 ohne Gewicht",
+   "min": 6
+  },
+  {
+   "id": "hinge",
+   "src": "mob:pancake-tempo-hinge",
+   "name_de": "Pancake-Vorbeuge im Tempo",
+   "kind_de": "Aktiv",
+   "why_de": "Übt genau die Bewegung des Pancakes: Becken kippt nach vorn, Rücken bleibt lang. Trainiert Dehnung und Kraft zugleich.",
+   "steps_de": ["Breite Grätsche im Stand, Knie gestreckt.", "Po nach hinten schieben und in 3 Sekunden mit langem Rücken nach vorn sinken.", "Unten 2 Sekunden bleiben, Brust zieht nach vorn.", "Mit der Kraft der Beine wieder hoch. Später im Sitzen und mit leichtem Gewicht vor der Brust."],
+   "feel_de": "Innenseite und Rückseite der Oberschenkel gleichzeitig.",
+   "stop_de": "Der Rücken wird rund: nicht so tief gehen. Die Tiefe zählt nur mit langem Rücken.",
+   "dose_de": "3 × 8, 3 s runter, 2 s unten",
+   "light_de": "2 × 6, locker",
+   "min": 5
+  },
+  {
+   "id": "sit",
+   "src": "goal:pancake:1",
+   "name_de": "Aufrechter Grätschsitz",
+   "kind_de": "Aktiv",
+   "why_de": "Bringt dir bei, das Becken in der Grätsche aufzurichten. Ohne das beugst du dich im Pancake aus dem Rücken.",
+   "steps_de": ["Setz dich auf einen Block oder ein festes Kissen, Beine weit auf, Kniescheiben nach oben.", "Schieb die Sitzknochen nach hinten und den Bauchnabel nach vorn, bis der Rücken lang ist.", "Hände vom Boden lösen und halten.", "Zwischen den Sätzen 10-mal das Becken langsam vor und zurück kippen. Die Erhöhung Woche für Woche kleiner machen."],
+   "feel_de": "Arbeit vorn in der Hüfte und im unteren Rücken, Dehnung innen und hinten am Oberschenkel.",
+   "stop_de": "Krampf vorn in der Hüfte ist normal und harmlos: kurz lösen, ausschütteln, weiter.",
+   "dose_de": "4 × 45–60 s, dazwischen 10 Beckenkippungen",
+   "light_de": "2 × 45 s",
+   "min": 6,
+   "timer": {"work": 50, "rest": 25, "reps": 4}
+  },
+  {
+   "id": "ppnf",
+   "src": "goal:pancake:3",
+   "name_de": "Pancake im Sitzen: Anspannen-Entspannen",
+   "kind_de": "Anspannen-Entspannen",
+   "why_de": "Die wirksamste Methode, um in der Grätsche tiefer zu kommen: Das Anspannen holt dir die Freigabe für die nächsten Zentimeter.",
+   "steps_de": ["Grätschsitz (wenn nötig erhöht), Hände weit nach vorn wandern lassen, Rücken lang. 30 Sekunden sinken.", "10 Sekunden beide Fersen in den Boden drücken, etwa halbe Kraft. Nichts bewegt sich.", "Ausatmen, loslassen und mit den Händen 1–2 cm weiter nach vorn.", "Noch zweimal anspannen und tiefer gehen. Das ist eine Runde."],
+   "feel_de": "Innenseite der Oberschenkel, nach dem Anspannen deutlich weicher.",
+   "stop_de": "Stechen in der Leiste nah am Schambein: Beine etwas enger und weniger Kraft beim Anspannen.",
+   "dose_de": "3 Runden, 60 s Pause",
+   "light_de": "2 × 60 s locker halten, ohne Anspannen",
+   "min": 7,
+   "timer": {"work": 30, "rest": 10, "reps": 3, "workName": "Sinken", "restName": "Fersen drücken"}
+  },
+  {
+   "id": "lifts",
+   "src": "mob:pancake-leg-lifts",
+   "name_de": "Pancake Leg Lifts",
+   "kind_de": "Aktiv",
+   "why_de": "Kräftigt die Hüftbeuger genau dort, wo sie dich in den Pancake ziehen. Schließt die Lücke zwischen dem, was du passiv erreichst, und dem, was du halten kannst.",
+   "steps_de": ["Grätschsitz, beide Hände vor den Knien am Boden – je weiter vorn, desto schwerer.", "Ein Bein gestreckt ein paar Zentimeter abheben, Fußspitze anziehen.", "Oben 2 Sekunden halten, der Oberkörper bleibt vorn.", "Langsam ablegen, Seite wechseln."],
+   "feel_de": "Vorn in der Hüfte und im Oberschenkel, oft mit leichtem Krampf.",
+   "stop_de": "Du lehnst dich zurück, um das Bein hochzubekommen: Hände näher zum Körper nehmen.",
+   "dose_de": "3 × 6–8 pro Bein, oben 2 s halten",
+   "light_de": "2 × 6 pro Bein",
+   "min": 4
+  },
+  {
+   "id": "pdeep",
+   "src": "goal:pancake:5",
+   "name_de": "Tiefer Pancake mit aktivem Ziehen",
+   "kind_de": "Aktiv",
+   "why_de": "Nutzt die neue Tiefe aktiv: Du ziehst dich mit eigener Kraft nach vorn, statt nur zu hängen.",
+   "steps_de": ["In die tiefste Pancake-Position mit langem Rücken.", "Fünfmal aktiv mit den Händen nach vorn ziehen, als wolltest du den Bauch ablegen.", "Dazwischen ruhig atmen, die Knie bleiben gestreckt.", "Optional ein leichtes Gewicht vor die Brust oder in den Nacken."],
+   "feel_de": "Innenseite und Rückseite der Oberschenkel, dazu Arbeit vorn in der Hüfte.",
+   "stop_de": "Die Knie kippen nach innen oder beugen: ein Stück zurück.",
+   "dose_de": "4 × 45 s mit je 5 aktiven Zügen, 60 s Pause",
+   "light_de": "2 × 45 s, ohne Ziehen",
+   "min": 6,
+   "timer": {"work": 45, "rest": 60, "reps": 4}
+  },
+  {
+   "id": "frog",
+   "src": "mob:frog-stretch",
+   "name_de": "Frosch",
+   "kind_de": "Anspannen-Entspannen",
+   "why_de": "Öffnet die Hüfte mit gebeugten Knien. Das trifft die kurzen Adduktoren und die Hüftkapsel, an die der gestreckte Spagat nicht herankommt.",
+   "steps_de": ["Auf alle viere, Knie weit auseinander auf eine weiche Unterlage, Unterschenkel zeigen gerade nach hinten.", "Unterarme ablegen und den Po langsam nach hinten Richtung Fersen schieben.", "30 Sekunden sinken, dann 5 Sekunden die Knie in den Boden drücken, loslassen und tiefer.", "Zweimal pro Satz anspannen."],
+   "feel_de": "Tief in der Leiste und an der Innenseite der Oberschenkel.",
+   "stop_de": "Hohlkreuz statt Dehnung in der Leiste: Bauch leicht anspannen. Druckschmerz am Knie: dicker polstern.",
+   "dose_de": "3 × 60 s mit je 2-mal Anspannen",
+   "light_de": "2 × 60 s locker, ohne Anspannen",
+   "min": 5,
+   "timer": {"work": 60, "rest": 20, "reps": 3}
+  },
+  {
+   "id": "r9090",
+   "src": "mob:hip-90-90-switches",
+   "name_de": "90/90-Sitz mit Seitenwechsel",
+   "kind_de": "Aktiv",
+   "why_de": "Macht die Drehung im Hüftgelenk frei. Wenn die Hüfte im Spagat außen klemmt, liegt es oft an fehlender Rotation und nicht an zu kurzen Muskeln.",
+   "steps_de": ["Im Sitzen beide Knie 90° gebeugt: ein Bein vor dir, eines seitlich hinter dir.", "Aufrecht über das vordere Schienbein lehnen, 2–3 Atemzüge.", "Beide Knie anheben und zur anderen Seite kippen, die Füße bleiben am Boden.", "Anfangs mit den Händen hinter dir abstützen, später freihändig."],
+   "feel_de": "Außen am Gesäß des vorderen Beins und vorn in der Hüfte des hinteren Beins.",
+   "stop_de": "Schmerz im Knie: Füße weiter vom Körper weg stellen.",
+   "dose_de": "2 × 8 Wechsel pro Seite",
+   "light_de": "1 × 8 Wechsel pro Seite",
+   "min": 4
+  },
+  {
+   "id": "horse",
+   "src": "mob:horse-stance",
+   "name_de": "Horse Stance (breiter Reiterstand)",
+   "kind_de": "Aktiv",
+   "why_de": "Baut die Kraft, mit der du eine weite Grätsche halten kannst. Ohne diese Kraft lässt dich der Körper nicht tiefer in den Spagat.",
+   "steps_de": ["Sehr breiter Stand, Füße leicht nach außen gedreht.", "Tief setzen, bis die Oberschenkel waagerecht sind, Knie über den Füßen.", "Knie aktiv nach außen drücken, Oberkörper aufrecht.", "Jede Woche den Stand etwas breiter, später mit Gewicht vor der Brust."],
+   "feel_de": "Brennen in den Oberschenkeln, Dehnung in der Leiste.",
+   "stop_de": "Die Knie fallen nach innen: Stand schmaler oder weniger tief.",
+   "dose_de": "3 × 30–45 s, 60 s Pause",
+   "light_de": "2 × 30 s",
+   "min": 5,
+   "timer": {"work": 40, "rest": 60, "reps": 3}
+  },
+  {
+   "id": "iso",
+   "src": "mob:side-split-iso",
+   "name_de": "Gehaltene Grätsche ohne Hände",
+   "kind_de": "Aktiv",
+   "why_de": "Macht die Adduktoren in gedehnter Stellung stark. Das ist der schnellste Weg, damit die Tiefe aus dem gestützten Spagat auch ohne Hände bleibt.",
+   "steps_de": ["Auf rutschfestem Boden in die Grätsche gleiten, Füße parallel, Becken über der Linie zwischen den Fersen.", "So tief gehen, wie du es ohne Hände kontrollieren kannst.", "Die Füße in den Boden zueinander ziehen, ohne dass sie rutschen – Oberschenkel fest.", "Jede Woche ein paar Zentimeter tiefer."],
+   "feel_de": "Starke Arbeit und Dehnung an der Innenseite der Oberschenkel.",
+   "stop_de": "Der Po weicht nach hinten aus oder du rutschst unkontrolliert: höher starten.",
+   "dose_de": "4 × 25–30 s, 90 s Pause",
+   "light_de": "2 × 20 s, etwas höher als dein Maximum",
+   "min": 6,
+   "timer": {"work": 30, "rest": 90, "reps": 4}
+  },
+  {
+   "id": "spnf",
+   "src": "goal:middle-split:5",
+   "name_de": "Gestützter Spagat: Anspannen-Entspannen",
+   "kind_de": "Anspannen-Entspannen",
+   "why_de": "Die Zielposition selbst, mit Händen auf Blöcken oder einem Stuhl. Das Anspannen holt dir Runde für Runde ein bis zwei Zentimeter.",
+   "steps_de": ["Hände auf Blöcke oder einen Stuhl, in die Grätsche gleiten, Becken leicht nach vorn gekippt. 30 Sekunden sinken.", "10 Sekunden die Füße in den Boden zueinander ziehen, etwa halbe Kraft.", "Ausatmen, loslassen und 1–2 cm tiefer gleiten.", "Noch zweimal. Kontrolliert mit den Händen wieder herausdrücken."],
+   "feel_de": "Innenseite der Oberschenkel auf ganzer Länge.",
+   "stop_de": "Ziehen am Knie: Zehen und Knie nach oben drehen. Klemmen außen an der Hüfte: Becken weiter nach vorn kippen und nicht tiefer.",
+   "dose_de": "3 Runden, 90 s Pause",
+   "light_de": "2 × 45 s locker halten, ohne Anspannen",
+   "min": 7,
+   "timer": {"work": 30, "rest": 10, "reps": 3, "workName": "Sinken", "restName": "Füße ziehen"}
+  }
+ ],
+ "sources": [
+  {"label": "Ingram et al. 2025, Sports Medicine: Dosis für statisches Dehnen (189 Studien)", "url": "https://doi.org/10.1007/s40279-024-02143-9"},
+  {"label": "Konrad et al. 2024, J Sport Health Sci: Dehnmethoden im Vergleich (77 Studien)", "url": "https://doi.org/10.1016/j.jshs.2023.06.002"},
+  {"label": "Lattice Training: Pancake verbessern", "url": "https://www.latticetraining.com/blog/flexibility-for-climbers-improve-your-pancake"},
+  {"label": "Lattice Training: Side Split verbessern", "url": "https://latticetraining.com/blog/flexibility-for-climbers-how-to-improve-your-side-split"}
+ ]
+}

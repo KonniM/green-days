@@ -144,6 +144,7 @@
         extra += (live ? clipHTML(g.step, 'clip-sm') : '') + `<button class="link-row" data-act="goal-open" data-id="${e(b.goal)}"><span>${live ? 'Ergebnis eintragen · Cues' : 'Stufen & Cues'}</span><span>›</span></button>`;
       }
     }
+    if (b.t === 'flex' && window.Flex) { lines = live ? Flex.lines(b, dt).slice(0, 1) : Flex.lines(b, dt); extra += live ? Flex.live(b) : Flex.link(); }   // live: jede Übung als Karte mit Video statt als Zeile
     if (b.t === 'prin' && window.Tech) {
       const w = Plan.weekAt(live ? draft.date : D.today()), p = Tech.ofWeek(w);
       if (p && live) extra += Tech.blockExtra(w); else if (p) lines = [`Diese Woche: ${p.name_de} – ${p.one_de}`].concat(lines);
@@ -169,11 +170,13 @@
     }
     return `<article class="block${done ? ' is-done' : ''} bt-${b.t}">
       <header>${b.t === 'info' ? '<span class="num">i</span>' : live ? `<button class="check" data-act="block-check" data-i="${i}" aria-pressed="${!!done}" aria-label="Erledigt">${done ? '✓' : ''}</button>` : `<span class="num">${i + 1}</span>`}
-        <h4>${e(b.title)}</h4>${b.min ? `<span class="meta">${b.min} min</span>` : ''}</header>
+        <h4>${e(b.title)}</h4>${b.min || b.xmin ? `<span class="meta">${b.min || b.xmin} min</span>` : ''}</header>
       <ul>${lines.map(l => `<li>${e(gfill(l, dt))}</li>`).join('')}</ul>${extra}${ctrl ? `<div class="block-ctrl">${ctrl}</div>` : ''}
     </article>`;
   }
 
+  // Dauer einer Einheit: Training plus der Dehnblock, der nicht in die Last zählt
+  const dur = (s) => { const fx = s.blocks.find(b => b.t === 'flex'); return `ca. ${s.min} min${fx ? ' + ' + fx.xmin + ' min Dehnen' : ''}`; };
   const cnt = (b) => b.count ? ` · ${Array.isArray(b.count.n) ? b.count.n[0] + '–' + b.count.n[1] : b.count.n} ${b.count.unit}` : '';
   const logLine = (log) => `${log.climbs ? log.climbs + ' Climbs · ' : ''}${log.minSrc === 'e' ? '≈ ' : ''}${log.minutes} min · RPE ${log.rpe} · Load ${Store.sessionLoad(log)}${window.Grades && log.grades && Grades.summary(log.grades) ? ' · ' + Grades.summary(log.grades) : ''}`;
   function adaptLine(s) {
@@ -186,14 +189,14 @@
     const s = Adapt.today(s0.planId, date) || s0;
     const log = Store.sessionForPlan(s.planId), skipped = S().skips[s.planId];
     const moved = S().moves[s.planId] && S().moves[s.planId] !== s.baseDate;
-    const head = `<header class="card-head">${kindChip(s.kind)}<span class="meta">${s.optional ? 'optional · ' : ''}ca. ${s.min} min · RPE ${s.rpe[0]}–${s.rpe[1]}</span></header>
+    const head = `<header class="card-head">${kindChip(s.kind)}<span class="meta">${s.optional ? 'optional · ' : ''}${dur(s)} · RPE ${s.rpe[0]}–${s.rpe[1]}</span></header>
       <h3>${e(s.title)}</h3><p class="focus">${e(s.focus)}</p>`;
     if (log) return `<article class="card session is-logged">${head}
       <div class="logline">${gdBadge(log.color)}<span>${logLine(log)}</span></div>
       <div class="actions"><button class="btn btn-ghost" data-act="log-edit" data-id="${log.id}">Bearbeiten</button><button class="btn btn-ghost" data-act="plan-detail" data-plan="${s.planId}">Plan ansehen</button></div></article>`;
     if (skipped) return `<article class="card session is-skipped">${head}<p class="hint">Ausgelassen.</p><div class="actions"><button class="btn btn-ghost" data-act="unskip" data-plan="${s.planId}">Wieder einplanen</button></div></article>`;
     return `<article class="card session">${head}${adaptLine(s)}
-      <ol class="mini">${s.blocks.filter(b => b.t !== 'info').map(b => `<li><span>${e(b.title)}${e(cnt(b))}</span>${b.min ? `<span>${b.min}′</span>` : ''}</li>`).join('')}</ol>
+      <ol class="mini">${s.blocks.filter(b => b.t !== 'info').map(b => `<li><span>${e(b.title)}${e(cnt(b))}</span>${b.min || b.xmin ? `<span>${b.t === 'flex' ? '+' : ''}${b.min || b.xmin}′</span>` : ''}</li>`).join('')}</ol>
       ${moved ? `<p class="hint">Verschoben von ${D.fmt(s.baseDate, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\.$/, '')}.</p>` : ''}
       <div class="actions">${s.kind === 'mobility' && s.blocks[0].routine && find('routine:' + s.blocks[0].routine)
         ? `<button class="btn btn-primary" data-act="routine-open" data-id="${e(s.blocks[0].routine)}" data-plan="${s.planId}">Routine öffnen</button>`
@@ -311,6 +314,7 @@
     h += `<button class="btn btn-ghost btn-block" data-act="free-log">＋ Extra-Session eintragen (Fels, Halle …)</button>`;
     if (window.Injury) h += Injury.linkButton();
     if (window.Progress) h = Progress.todayCards(h, today, w);
+    if (window.Flex) h += Flex.todayCard();
     return h;
   }
 
@@ -341,7 +345,7 @@
         <button class="btn btn-primary btn-block" data-act="pre-go">Session beginnen</button>
         <button class="btn btn-ghost btn-block" data-act="pre-skip">Alles gut – direkt starten</button></div>
         <article class="card"><span class="eyebrow">Hauptreiz heute</span><h3>${e(s.focus)}</h3>
-        <p class="meta">Ziel-RPE ${s.rpe[0]}–${s.rpe[1]} · ca. ${s.min} min</p>
+        <p class="meta">Ziel-RPE ${s.rpe[0]}–${s.rpe[1]} · ${dur(s)}</p>
         ${s.low ? `<p class="hint"><b>Low-Energy-Version:</b> ${e(gfill(s.low, Plan.dateOf(s)))}</p>` : ''}</article>`;
     } else if (d.stage === 'run') {
       const mins = Math.round((Date.now() - d.startedAt) / 60000);
@@ -369,7 +373,7 @@
   }
   // ---------- Log ----------
   const moreFields = (v, o) => `<details class="more"><summary>Mehr notieren (optional)</summary>
-      ${o && o.noMin ? '' : field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minSrc === 'u' ? v.minutes : ''}" placeholder="automatisch" inputmode="numeric">`, 'Leer lassen: die App misst oder schätzt die Dauer.')}
+      ${o && o.noMin ? '' : field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minSrc === 'u' ? v.minutes : ''}" placeholder="automatisch" inputmode="numeric">`, 'Leer lassen: die App misst oder schätzt die Dauer. Der Dehnblock zählt nicht mit.')}
       ${field('Maximaler Pump', scale('pump', 0, 10, v.pump == null ? null : v.pump))}
       ${field('Board, Winkel, Grade', `<input type="text" name="board" value="${e(v.board || '')}" placeholder="z. B. TB2 40°, V2–V3">`)}
       ${field('Eine Sache, die besser wurde', `<textarea name="improved" rows="2">${e(v.improved || '')}</textarea>`)}
@@ -423,7 +427,9 @@
     if (mode === 'plan') {
       const d = S().draft, s = curS(); r.cnt = {};
       Object.keys(f).forEach(k => { if (k.indexOf('cnt_') === 0 && f[k] != null) r.cnt[k.slice(4)] = f[k]; });
-      r.e = Adapt.duration(s, r.cnt, d.startedAt, d.postAt);
+      // Der Dehnblock zählt nicht in die Trainingslast: wurde er live abgehakt, seine Zeit von der gemessenen Dauer abziehen
+      const fx = s.blocks.findIndex(b => b.t === 'flex'), off = fx >= 0 && d.checks && d.checks[fx] ? s.blocks[fx].xmin * 60000 : 0;
+      r.e = Adapt.duration(s, r.cnt, d.startedAt, d.postAt ? d.postAt - off : d.postAt);
       r.minutes = f.minutes || r.e.minutes; r.src = f.minutes ? 'u' : r.e.src; r.climbs = r.e.climbs;
     } else if (mode === 'late') {
       const s = Plan.findPlan(post.dataset.plan); r.cnt = {};
@@ -538,7 +544,7 @@
     },
     'adapt-toggle': (el) => { const id = el.dataset.plan; if (S().adaptOff[id]) delete S().adaptOff[id]; else S().adaptOff[id] = true; Store.save(); $$('.sheet-wrap').forEach(closeSheet); render(); },
     'back-run': () => { S().draft.stage = 'run'; Store.save(); renderSession(); },
-    'block-check': (el) => { const d = S().draft; d.checks[el.dataset.i] = !d.checks[el.dataset.i]; Store.save(); renderSession(); },
+    'block-check': (el) => { const d = S().draft; d.checks[el.dataset.i] = !d.checks[el.dataset.i]; if (window.Flex) Flex.onCheck(curS().blocks[el.dataset.i], d.checks[el.dataset.i], d.date); Store.save(); renderSession(); },
     'block-timer': (el) => {
       const d = S().draft, i = +el.dataset.i, b = curS().blocks[i];
       Timer.open(b.timer, { onDone: (res) => {
@@ -601,7 +607,7 @@
     unskip: (el) => { delete S().skips[el.dataset.plan]; Store.save(); render(); },
     'plan-detail': (el) => {
       const s = Adapt.today(el.dataset.plan) || Plan.findPlan(el.dataset.plan); if (!s) return;
-      sheet(s.title, `<p class="focus">${e(s.focus)}</p><p class="meta">${e(D.long(Plan.dateOf(s)))} · ca. ${s.min} min · Ziel-RPE ${s.rpe[0]}–${s.rpe[1]}${s.factor ? ' · angepasst' : ''}</p>
+      sheet(s.title, `<p class="focus">${e(s.focus)}</p><p class="meta">${e(D.long(Plan.dateOf(s)))} · ${dur(s)} · Ziel-RPE ${s.rpe[0]}–${s.rpe[1]}${s.factor ? ' · angepasst' : ''}</p>
         ${s.blocks.map((b, i) => blockHTML(b, i, false, null, Plan.dateOf(s))).join('')}
         ${s.low ? `<article class="card"><span class="eyebrow">Low-Energy-Version</span><p>${e(gfill(s.low, Plan.dateOf(s)))}</p></article>` : ''}
         <article class="card stop"><span class="eyebrow">Session beenden, wenn …</span><ul>${s.stop.map(x => `<li>${e(x)}</li>`).join('')}</ul></article>

@@ -160,7 +160,7 @@
       </div>
     </div>`;
     const q = (s) => body.querySelector(s);
-    const names = { prep: 'Bereit machen', work: c.workName || 'Belastung', rest: 'Pause', setrest: 'Satzpause' };
+    const names = { prep: 'Bereit machen', work: c.workName || 'Belastung', rest: c.restName || 'Pause', setrest: 'Satzpause' };
     run = { seg, idx: -1, end: 0, paused: false, left: 0, finished: false, lastTick: null, raf: 0 };
     keepAwake();
 

@@ -489,3 +489,14 @@ details.more .field + .field { margin-top: 10px; }
 .vtip { margin-top: 8px; }
 .vtip .clip { margin-top: 4px; }
 .vtip .link-row { margin-top: 4px; }
+
+/* Beweglichkeit: Dehnblock, Engpass-Check */
+.fx-item { margin-top: 8px; } .fx-item .clip { margin-top: 4px; } .fx-item .link-row, .fx-item .btn { margin-top: 4px; justify-self: start; }
+.fx-item .link-row { justify-self: stretch; }
+.fx-item .steps { margin: 6px 0; } .fx-item details.more { margin-top: 2px; }
+.fx-test { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); } .fx-test p { color: var(--text-2); font-size: 14.5px; }
+.opts { display: grid; gap: 6px; }
+.opt { text-align: left; min-height: 44px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font-size: 14.5px; border: 1px solid transparent; }
+.opt[aria-pressed=true] { background: var(--chalk); color: var(--ink); font-weight: 650; }
+.fx-val { font-size: 15px; color: var(--text-2); } .fx-val b { font: 700 24px/1 var(--display); color: var(--text); margin-right: 4px; } .fx-val .meta { display: block; margin-top: 2px; }
+.fx-bars { display: grid; gap: 6px; } .fx-bars li { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr auto; gap: 10px; align-items: center; font-size: 13px; color: var(--text-2); } .fx-bars em { font-style: normal; color: var(--muted); font-size: 12px; min-width: 64px; text-align: right; }

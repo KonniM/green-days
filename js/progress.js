@@ -48,7 +48,7 @@
     const hist = c.logs.slice(-6).reverse();
     const ladder = g.steps.map((x, i) => { const n = i + 1, state = c.done || n < c.n ? 'done' : n === c.n ? 'now' : 'next';
       return `<li class="rung is-${state}"><span class="rung-dot">${state === 'done' ? '✓' : n}</span><span class="rung-main"><b>${e(x.name_de)}</b><em>${e(x.criterion_de || '')}</em></span>${state !== 'now' ? `<button class="chip chip-btn" data-act="goal-set" data-id="${e(g.id)}" data-n="${n}">${state === 'done' ? 'zurück' : 'hier bin ich'}</button>` : ''}</li>`; }).join('');
-    sheet(g.name_de, `<p class="lead">${e(g.why_de || '')}</p>
+    sheet(g.name_de, `<p class="lead">${e(g.why_de || '')}</p>${window.Flex ? Flex.goalNote(g.id) : ''}
       <article class="card goal-now"><span class="eyebrow">Stufe ${c.n} von ${c.total}${c.done ? ' · Ziel erreicht' : ''}</span><h3>${e(st.name_de)}</h3>
         ${clipHTML(st)}
         <p><b>Dosis:</b> ${e(st.dose_de || '')}</p><p><b>Weiter, wenn:</b> ${e(st.criterion_de || '')}</p>
@@ -231,6 +231,7 @@
       ${radarCard()}
       ${GOALS.length ? `<article class="card"><header class="card-head"><h3>Deine Ziele</h3><span class="meta">Stufe für Stufe</span></header>${GOALS.map(g => goalCard(g.id)).join('')}
         <p class="hint">Die aktuelle Stufe steht automatisch in deinen Sessions und Mobility-Tagen.</p></article>` : ''}
+      ${window.Flex ? Flex.card() : ''}
       <article class="card"><header class="card-head"><h3>Technik</h3><span class="meta">${ts.rated} von ${ts.total} eingeschätzt</span></header>
         ${themes.map(x => `<div class="th-row"><span>${e(THEMES[x.t])}</span><span class="pbar"><i style="width:${Math.round(x.avg / 4 * 100)}%"></i></span><em>${x.rated}/${x.n}</em></div>`).join('')}
         <p class="hint">Balken: wie sicher die Skills eines Themas sitzen (neu → bewusst → sicher → automatisch). Zahl: eingeschätzte Skills. Schätze einen Skill ein, nachdem du ihn geübt hast.</p></article>

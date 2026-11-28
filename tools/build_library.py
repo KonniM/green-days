@@ -110,6 +110,8 @@ for c in injury.get('conditions', []):
             if vid and v.get('start_s') is not None and v.get('end_s') is not None and v['end_s'] > v['start_s']:
                 x['clip'] = {'v': vid, 's': int(v['start_s']), 'e': int(v['end_s']), 'snd': 1}
 lib['injury'] = injury
+# --- Beweglichkeit: Engpass-Check und Dehnblock für Pancake und Mittelspagat ---
+lib['flex'] = load('flex.json', {})
 ids = {}
 for k in ('exercises', 'skills', 'mobility'):
     for x in lib[k]:
@@ -120,7 +122,7 @@ with open(os.path.join(ROOT, 'js', 'library.js'), 'w', encoding='utf-8') as f:
     f.write('/* Generiert von tools/build_library.py – nicht von Hand bearbeiten. */\nwindow.LIB = ')
     json.dump(lib, f, ensure_ascii=False, separators=(',', ':'))
     f.write(';\n')
-print({k: (len(v.get('conditions', [])) if k == 'injury' else len(v)) for k, v in lib.items() if k != 'vtips'})
+print({k: (len(v.get('conditions', [])) if k == 'injury' else len(v)) for k, v in lib.items() if k not in ('vtips', 'flex')})
 print('Skills mit Prüfpunkten:', sum(1 for x in lib['skills'] if x.get('watch_de')), '| Video-Hinweise:', len(tips), 'aus', len(guides), 'Videos')
 print('Clips:', {k: sum(1 for x in lib[k] if x.get('clip')) for k in ('skills', 'mobility')}, 'Ziel-Clips:', sum(1 for g in lib['goals'] for st in g.get('steps', []) if st.get('clip')))
 print('mit Video:', {k: sum(1 for x in lib[k] if x.get('video')) for k in ('exercises', 'skills', 'mobility', 'assessments')})

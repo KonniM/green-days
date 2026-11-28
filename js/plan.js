@@ -167,7 +167,7 @@
     stop: STOP[KINDS[kind].fam] || STOP.str
   }, o || {});
   const mob = (dow, key, routine, title, min) => S(dow, key, 'mobility', title, 'Beweglichkeit – locker, ohne Zeitdruck', [2, 3],
-    [{ t: 'mob', title, min, routine, goals: ROUTINE_GOALS[routine], lines: ['Ruhetag-Routine. Zählt nicht als harter Reiz – Finger bleiben in Ruhe.'].concat(ROUTINE_GOALS[routine] ? ['Danach 8–10 min an deinen Zielen: ' + ROUTINE_GOALS[routine].map(g => GOAL_TITLES[g]).join(' und ') + ' (aktuelle Stufe).'] : []) }].concat(routine === RT.forearm ? [] : [care()]), { core: false, optional: true });
+    [{ t: 'mob', title, min, routine, goals: ROUTINE_GOALS[routine], lines: ['Ruhetag-Routine. Zählt nicht als harter Reiz – Finger bleiben in Ruhe.'].concat(ROUTINE_GOALS[routine] ? [ROUTINE_GOALS[routine].indexOf('pancake') >= 0 ? 'Danach der leichte Dehnblock für Pancake und Mittelspagat (10 min): locker halten und aktiv bewegen, kein Anspannen-Entspannen.' : 'Danach 8–10 min an deinen Zielen: ' + ROUTINE_GOALS[routine].map(g => GOAL_TITLES[g]).join(' und ') + ' (aktuelle Stufe).'] : []) }].concat(routine === RT.forearm ? [] : [care()]), { core: false, optional: true });
   const restDays = (hasSat) => [mob(1, 'di', RT.hips, 'Hüft-Mobility + Pancake', 28), mob(3, 'do', RT.shoulders, 'Schulter & BWS + Handstand', 23)].concat(hasSat ? [] : [mob(5, 'sa', RT.full, 'Full-Body Flexibility + Spagat', 38)]);
 
   // Muster für Aufbau/Deload/Test: jede 4. Woche Deload, letzte Woche Test bzw. Taper
@@ -504,7 +504,7 @@
     if (NO_FILL[s.kind] || s.optional) return;
     const total = () => s.blocks.reduce((a, b) => a + (b.min || 0), 0);
     let g = target - total(); if (g < 8) return;
-    const end = () => { const k = s.blocks.map(b => b.t === 'mob').lastIndexOf(true); return k >= 0 ? k : s.blocks.length; };   // vor dem Cooldown
+    const end = () => { const k = s.blocks.map(b => b.t === 'mob').lastIndexOf(true); if (k >= 0) return k; const f = s.blocks.findIndex(b => b.t === 'flex'); return f >= 0 ? f : s.blocks.length; };   // vor dem Cooldown bzw. vor dem Dehnblock
     // 1) Technik: gleich nach dem Aufwärmen, solange du frisch bist
     if (!s.blocks.some(b => b.t === 'tech')) {
       const m = g >= 35 ? 20 : g >= 22 ? 15 : g >= 12 ? 12 : 10;
@@ -518,16 +518,24 @@
       const add = !hasAnta ? anta(g >= 14 ? 10 : 8) : !hasCore ? coreB(g >= 14 ? 10 : 8) : null;
       if (add) { s.blocks.splice(end(), 0, add); g -= add.min; }
     }
-    // 3) Mobility am Ende: Pancake, bei genug Zeit auch Mittelspagat
-    if (g >= 8) {
-      const m = Math.min(15, g), two = m >= 13;
-      s.blocks.push(goalB('pancake', two ? 7 : m, 'Du bist jetzt warm – die beste Zeit für lange Dehnpositionen.'));
-      if (two) s.blocks.push(goalB('middle-split', m - 7, null));
-      g -= m;
-    }
-    // 4) Rest: etwas leichtes Klettern mit Aufgabe
+    // 3) Rest: etwas leichtes Klettern mit Aufgabe. (Dehnen kommt als eigener Block obendrauf, siehe addFlex.)
     if (g >= 8) { const m = Math.min(15, g); s.blocks.splice(end(), 0, easyB(m)); g -= m; }
     s.min = total();
+  }
+
+  // ---------- Dehnblock am Ende jeder Trainingseinheit ----------
+  // Ziel: voller Pancake und Mittelspagat. Der Block kommt zusätzlich zur Einheit (min: 0, eigene Zeit in xmin),
+  // damit er weder die Trainingslast noch die Anpassung des Umfangs verfälscht. Inhalt: js/flex.js, sortiert nach Engpass.
+  // Montag Schwerpunkt Pancake, Mittwoch Mittelspagat, Freitag beides; Entlastungs-, Test- und Taper-Wochen: leichte Version.
+  const FLEX_MODE = { mo: 'pancake', mi: 'split', fr: 'both' };
+  const flexB = (mode) => ({ t: 'flex', title: mode === 'light' ? 'Dehnen leicht: Pancake & Mittelspagat' : 'Dehnen: Pancake & Mittelspagat', min: 0, xmin: mode === 'light' ? 10 : 27, flex: mode, lines: [] });
+  function addFlex(s, light) {
+    if (NO_FILL[s.kind] || s.blocks.some(b => b.t === 'flex')) return;
+    // Der Cooldown übernimmt nur noch Unterarme und Schultern – die Hüfte kommt im Dehnblock
+    const k = s.blocks.map(b => b.t === 'mob' && b.routine === RT.cooldown).lastIndexOf(true);
+    if (k >= 0) s.blocks[k] = { t: 'mob', title: 'Cooldown: Unterarme & Schultern', min: 5, lines: ['Sehnengleiten 45 s, Unterarm-Beuger 2 × 30 s pro Seite, Lat-Dehnung 40 s pro Seite.', 'Die Hüfte kommt gleich im Dehnblock.'] };
+    s.blocks.push(flexB(light ? 'light' : FLEX_MODE[s.key] || 'both'));
+    s.min = s.blocks.reduce((a, b) => a + (b.min || 0), 0);
   }
 
   // ---------- Zeitliche Auflösung ----------
@@ -561,6 +569,7 @@
         if ((s.key === 'mo' || s.key === 'fr') && s.kind !== 'mobility' && s.kind !== 'test' && !s.blocks.some(b => b.t === 'prin')) {
           const k = s.blocks.findIndex(b => b.t === 'warmup'); if (k >= 0) s.blocks.splice(k + 1, 0, prin());
         }
+        addFlex(s, !!(w.deload || w.test || ph.id === 'taper'));
         if (!w.deload && !w.test) fillTo(s, TARGET_MIN);
         s.planId = ph.id + '-w' + (i + 1) + '-' + s.key;
         s.baseDate = D.add(mon, s.dow);
