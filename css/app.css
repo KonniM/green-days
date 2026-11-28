@@ -504,3 +504,9 @@ details.more .field + .field { margin-top: 10px; }
 /* Veränderung gegenüber dem Plan: „3 +1“ */
 .dl { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .dl.up { color: var(--green); } .dl.dn { color: var(--orange); }
 .mini li span:last-child { white-space: nowrap; }
+
+/* Verlauf über die Wochen: Stapel aus Einheiten */
+.c-cell { fill: var(--gc, var(--surface-3)); stroke: var(--gr, transparent); stroke-width: 1.5; }
+.c-ghost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.seg-in { background: var(--surface-2); }
+#trend .fx-val .meta { display: block; }

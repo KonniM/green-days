@@ -96,6 +96,32 @@
     svg.addEventListener('pointerleave', () => { t.hidden = true; });
   }
 
+  /* Stapel: opts { items:[{x, cells:['green', …], ghost:n, cur, tip}], rows, label } – ein Quadrat pro Einheit,
+     von unten gestapelt; gestrichelte Quadrate = noch offen. Keine y-Achse: die Zahl der Quadrate ist der Wert. */
+  function stack(host, o) {
+    const W = 340, L = 2, R = 2, T = 30, B = 22, it = o.items, n = it.length, gap = 3;   // T: Platz für den Tipp-Hinweis über den Stapeln
+    const slot = (W - L - R) / n, sq = Math.min(22, slot - 5);
+    const rows = Math.max.apply(null, it.map(d => d.cells.length + (d.ghost || 0)).concat([o.rows || 4]));
+    const H = T + rows * (sq + gap) + B, base = H - B;
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(o.label || 'Diagramm')}"><line x1="${L}" x2="${W - R}" y1="${base}" y2="${base}" class="c-grid"/>`;
+    it.forEach((d, i) => {
+      const cx = L + slot * i + slot / 2, x = cx - sq / 2, y = (k) => base - (k + 1) * (sq + gap);
+      d.cells.forEach((c, k) => { s += `<rect x="${x}" y="${y(k)}" width="${sq}" height="${sq}" rx="5" class="c-cell gd-${esc(c)}"/>`; });
+      for (let k = 0; k < (d.ghost || 0); k++) s += `<rect x="${x + 1}" y="${y(d.cells.length + k) + 1}" width="${sq - 2}" height="${sq - 2}" rx="4" class="c-ghost"/>`;
+      s += `<text x="${cx}" y="${H - 6}" text-anchor="middle" class="c-axis${d.cur ? ' is-cur' : ''}">${esc(d.x)}</text>`;
+      s += `<rect x="${L + slot * i}" y="0" width="${slot}" height="${H}" fill="transparent" data-i="${i}"/>`;
+    });
+    host.innerHTML = s + '</svg>'; host.classList.add('chart-host');
+    const svg = host.querySelector('svg'), t = tip(host);
+    const hit = (ev) => {
+      const el = ev.target.closest('[data-i]'); if (!el) return;
+      const i = +el.dataset.i, r = svg.getBoundingClientRect();
+      if (it[i].tip) showTip(host, t, it[i].tip, (L + slot * i + slot / 2) / W * r.width); else t.hidden = true;
+    };
+    svg.addEventListener('pointerdown', hit); svg.addEventListener('pointermove', hit);
+    svg.addEventListener('pointerleave', () => { t.hidden = true; });
+  }
+
   /* Netzdiagramm: opts { axes:[{label, v:number|null, prev?, tip?, est?}], min, max, rings:[..], fmt, goal:{v,label}, ref:{v,label} }
      Ein Maßstab für alle Achsen. Ringe = Level, gestrichelter Ring = Ziel, Fläche = heute, dünne Linie = vorher. */
   function radar(host, o) {
@@ -137,5 +163,5 @@
     svg.addEventListener('pointerleave', () => { t.hidden = true; });
   }
 
-  window.Charts = { line, bars, radar, esc };
+  window.Charts = { line, bars, stack, radar, esc };
 })();

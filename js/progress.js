@@ -4,7 +4,7 @@
   'use strict';
   const { e, $, $$, S, LIB, THEMES, field, readForm, toast, sheet, closeSheet, clipHTML } = UI;
   const A = UI.actions;
-  const ui = { tab: 'over' };
+  const ui = { tab: 'over', trend: 'gd' };
   const num = (v, d) => (Math.round(v * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toString().replace('.', ',');
   const FONT = ['4', '5', '5+', '6A', '6B', '6C', '7A', '7A+', '7B', '7C', '7C+', '8A', '8A+', '8B', '8B+', '8C'];
   const vLabel = (v) => 'V' + num(Math.max(0, v), Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1);
@@ -210,6 +210,71 @@
     return m;
   }
 
+  // =============================== VERLAUF ÜBER DIE WOCHEN ===============================
+  // Zwölf Wochen nebeneinander: Green Days als Stapel (ein Quadrat pro Einheit), Climbs, Kraft.
+  const GD_ORDER = ['green', 'yellow', 'orange', 'red', 'black', 'none'];
+  const TREND = [['gd', 'Green Days'], ['climbs', 'Climbs'], ['kg', 'Kraft']];
+  const kgs = (v) => (v > 0 ? '+' : '') + num(v, 2) + ' kg';
+  function trendWeeks() {
+    const start = D.monday(Plan.layout()[0].start), curMon = D.monday(D.today());
+    const ss = S().sessions.filter(x => x.kind !== 'mobility');
+    let from = ss.reduce((a, x) => D.monday(x.date) < a ? D.monday(x.date) : a, start < curMon ? start : curMon);
+    if (D.diff(curMon, from) >= 84) from = D.add(curMon, -77);
+    return Array.from({ length: 12 }, (_, i) => {
+      const mon = D.add(from, i * 7), n = Math.floor(D.diff(mon, start) / 7) + 1;
+      return { mon, n, x: n >= 1 ? String(n) : '', cur: mon === curMon, future: mon > curMon, ss: ss.filter(x => x.date >= mon && x.date <= D.add(mon, 6)) };
+    });
+  }
+  const bestHang = (list) => { const k = [].concat.apply([], list.map(x => (x.hangs || []).filter(h => h.grip === 'Half Crimp').map(h => h.kg))); return k.length ? Math.max.apply(null, k) : null; };
+  function trendCard() {
+    const wk = trendWeeks(), k = ui.trend, f = facts(), cur = wk.find(w => w.cur);
+    let head = '', hint = '', legend = '';
+    if (k === 'gd') {
+      const per = wk.map(w => w.ss.filter(x => x.color === 'green').length), best = Math.max.apply(null, per), now = cur ? per[wk.indexOf(cur)] : 0;
+      const open = Math.max(0, f.weekPlan - f.weekDone);
+      head = `<b>${f.greens}</b> Green Days<span class="meta">${now ? `diese Woche ${now}` : open ? `diese Woche noch ${open} ${open === 1 ? 'Einheit' : 'Einheiten'} offen` : 'diese Woche noch keiner'}${best > now ? ` · beste Woche ${best}` : now && best === now && f.greens > now ? ' · so gut wie deine beste Woche' : ''}</span>`;
+      const all = [].concat.apply([], wk.map(w => w.ss));
+      legend = `<div class="gd-counts">${UI.GD.map(g => `<span class="gd gd-${g.k}"><i></i>${g.label} <b>${all.filter(x => x.color === g.k).length}</b></span>`).join('')}</div>`;
+      hint = 'Ein Quadrat pro Einheit, Green Days liegen unten. Grau: noch nicht bewertet – die Farbe vergibst du bei der nächsten Session. Gestrichelt: was diese Woche noch offen ist.';
+    } else if (k === 'climbs') {
+      const now = cur ? cur.ss.reduce((a, x) => a + (x.climbs || 0), 0) : 0;
+      head = `<b>${f.climbs}</b> Climbs gesamt<span class="meta">diese Woche ${now}</span>`;
+      hint = 'Boulder, Runden und Sätze an der Wand, pro Woche zusammengezählt. Die Zahl unter den Balken ist die Plan-Woche.';
+    } else {
+      const s0 = S().sessions.slice().sort((a, b) => a.date < b.date ? -1 : 1).filter(x => bestHang([x]) != null);
+      const first = s0.length ? bestHang([s0[0]]) : null, last = s0.length ? bestHang([s0[s0.length - 1]]) : null;
+      head = last == null ? '<b>–</b> Max Hang · Half Crimp<span class="meta">noch kein Gewicht eingetragen</span>'
+        : `<b>${e(kgs(last))}</b> Max Hang · Half Crimp<span class="meta">${s0.length > 1 ? e(kgs(last - first)) + ' seit dem ersten Eintrag' : 'erster Eintrag – ab dem zweiten siehst du den Verlauf'}</span>`;
+      hint = 'Höchste Zusatzlast pro Woche bei den Max Hangs. Weitere Lasten stehen unter „Belastung“.';
+    }
+    return `<article class="card" id="trend"><header class="card-head"><h3>Dein Verlauf</h3><span class="meta">Woche für Woche</span></header>
+        <div class="seg seg-in" role="tablist">${TREND.map(o => `<button role="tab" aria-selected="${k === o[0]}" data-act="trend-tab" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
+        <p class="fx-val">${head}</p><div id="ch-trend"></div>${legend}<p class="hint">${hint}</p></article>`;
+  }
+  function paintTrend(m) {
+    const host = $('#ch-trend', m); if (!host) return;
+    const wk = trendWeeks(), k = ui.trend, f = facts(), wl = (w) => w.n >= 1 ? 'Woche ' + w.n : 'Woche ab ' + e(D.fmt(w.mon));
+    if (k === 'gd') {
+      Charts.stack(host, { label: 'Green Days pro Woche', rows: 3, items: wk.map(w => {
+        const cells = w.ss.map(x => x.color || 'none').sort((a, b) => GD_ORDER.indexOf(a) - GD_ORDER.indexOf(b));
+        const ghost = w.cur ? Math.max(0, f.weekPlan - f.weekDone) : 0;
+        const parts = GD_ORDER.map(c => { const n = cells.filter(x => x === c).length; return n ? n + ' ' + (c === 'none' ? 'unbewertet' : UI.gd(c).label) : ''; }).filter(Boolean);
+        if (ghost) parts.push(ghost + ' offen');
+        return { x: w.x, cells, ghost, cur: w.cur, tip: w.future ? '' : `<b>${wl(w)}</b> · ${parts.join(' · ') || 'keine Einheit'}` };
+      }) });
+    } else if (k === 'climbs') {
+      const items = wk.map(w => { const y = w.ss.reduce((a, x) => a + (x.climbs || 0), 0); return { x: w.x, y, cur: w.cur, tip: w.future ? `<b>${wl(w)}</b> · kommt noch` : `<b>${y}</b> Climbs · ${wl(w)}` }; });
+      if (!items.some(i => i.y > 0)) { host.innerHTML = '<p class="empty">Noch keine Climbs eingetragen. Die erste Session füllt den ersten Balken.</p>'; return; }
+      Charts.bars(host, { items, height: 150, label: 'Climbs pro Woche' });
+    } else {
+      const pts = wk.map(w => ({ x: w.x ? 'Wo. ' + w.x : D.fmt(w.mon), y: bestHang(w.ss), tip: wl(w) }));
+      const ys = pts.map(q => q.y).filter(v => v != null);
+      if (!ys.length) { host.innerHTML = '<p class="empty">Trag bei den Max Hangs dein Gewicht ein – dann wächst hier deine Kraftlinie.</p>'; return; }
+      Charts.line(host, { points: pts, dots: true, height: 150, yMin: Math.floor(Math.min.apply(null, ys) - 2.5), yMax: Math.ceil(Math.max.apply(null, ys) + 2.5), fmt: v => kgs(Math.round(v * 100) / 100), label: 'Max-Hang-Zusatzlast pro Woche' });
+    }
+  }
+  A['trend-tab'] = (el) => { ui.trend = el.dataset.v; const c = el.closest('#trend'), box = c.parentNode; c.outerHTML = trendCard(); $('#trend', box).style.animation = 'none'; paintTrend(box); };   // ohne erneutes Einblenden
+
   // =============================== ÜBERSICHT ===============================
   function overview() {
     const today = D.today(), list = Plan.layout(), total = list.reduce((a, p) => a + p.weeks, 0), w = Plan.weekAt(today), f = facts();
@@ -228,6 +293,7 @@
         ${tile(f.climbs, 'Climbs gesamt', f.sessions + ' Sessions')}
         ${tile(f.weeks ? f.sweet + '<small>/' + f.weeks + '</small>' : '–', 'Wochen im Sweet Spot', 'ACWR 0,8–1,3')}
       </div>
+      ${trendCard()}
       ${radarCard()}
       ${GOALS.length ? `<article class="card"><header class="card-head"><h3>Deine Ziele</h3><span class="meta">Stufe für Stufe</span></header>${GOALS.map(g => goalCard(g.id)).join('')}
         <p class="hint">Die aktuelle Stufe steht automatisch in deinen Sessions und Mobility-Tagen.</p></article>` : ''}
@@ -248,7 +314,7 @@
     if (ui.tab === 'load') return oldStats().replace(/<div class="date-head">[\s\S]*?<\/div>/, `<div class="date-head"><h1>Fortschritt</h1><button class="btn btn-ghost btn-sm" data-act="log-list">Alle Einheiten</button></div>${seg()}`);
     return `<div class="date-head"><h1>Fortschritt</h1><button class="btn btn-ghost btn-sm" data-act="log-list">Alle Einheiten</button></div>${seg()}${overview()}`;
   };
-  UI.afterRender.stats = (m) => { if (ui.tab === 'load') oldAfter(m); else paintRadar(m); };
+  UI.afterRender.stats = (m) => { if (ui.tab === 'load') oldAfter(m); else { paintRadar(m); paintTrend(m); } };
 
   // Karte auf „Heute“: Standort fällig?
   function todayCards(h, today, w) {
