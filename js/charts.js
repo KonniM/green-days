@@ -33,7 +33,7 @@
     if (o.band) s += `<rect x="${L}" y="${Y(o.band[1])}" width="${W - L - R}" height="${Y(o.band[0]) - Y(o.band[1])}" class="c-band"/>` +
       (o.bandLabel ? `<text x="${W - R - 4}" y="${Y(o.band[1]) + 11}" text-anchor="end" class="c-bandlabel">${esc(o.bandLabel)}</text>` : '');
     const ticks = o.ticks || [yMin, (yMin + yMax) / 2, yMax];
-    ticks.forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="c-grid"/><text x="${L - 5}" y="${Y(v) + 3.5}" text-anchor="end" class="c-axis">${esc(fmt(v))}</text>`; });
+    ticks.forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="c-grid"/><text x="${L - 5}" y="${Y(v) + 3.5}" text-anchor="end" class="c-axis">${esc((o.axisFmt || fmt)(v))}</text>`; });
     (o.refs || []).forEach(r => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(r.y)}" y2="${Y(r.y)}" class="c-ref"/>`; });
     // Linie (Lücken bei null)
     let d = '', pen = false;

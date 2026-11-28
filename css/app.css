@@ -510,3 +510,13 @@ details.more .field + .field { margin-top: 10px; }
 .c-ghost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .seg-in { background: var(--surface-2); }
 #trend .fx-val .meta { display: block; }
+
+/* Verbesserung: kleine Linien pro Messwert als Auswahl */
+.imp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.imp-tile { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid transparent; min-height: 44px; }
+.imp-tile[aria-pressed=true] { border-color: var(--chalk); }
+.imp-tile span { font-size: 12.5px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imp-tile > b { font: 700 17px/1.15 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
+.imp-tile .dl, .imp-tile .meta { font-size: 12.5px; }
+.spark { width: 100%; height: 26px; display: block; margin-top: 4px; overflow: visible; }
+#imp .fx-val .dl { font: inherit; font-weight: 700; margin: 0; }

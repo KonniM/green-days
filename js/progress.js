@@ -4,7 +4,7 @@
   'use strict';
   const { e, $, $$, S, LIB, THEMES, field, readForm, toast, sheet, closeSheet, clipHTML } = UI;
   const A = UI.actions;
-  const ui = { tab: 'over', trend: 'gd' };
+  const ui = { tab: 'over', trend: 'gd', imp: null };
   const num = (v, d) => (Math.round(v * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toString().replace('.', ',');
   const FONT = ['4', '5', '5+', '6A', '6B', '6C', '7A', '7A+', '7B', '7C', '7C+', '8A', '8A+', '8B', '8B+', '8C'];
   const vLabel = (v) => 'V' + num(Math.max(0, v), Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1);
@@ -213,7 +213,7 @@
   // =============================== VERLAUF ÜBER DIE WOCHEN ===============================
   // Zwölf Wochen nebeneinander: Green Days als Stapel (ein Quadrat pro Einheit), Climbs, Kraft.
   const GD_ORDER = ['green', 'yellow', 'orange', 'red', 'black', 'none'];
-  const TREND = [['gd', 'Green Days'], ['climbs', 'Climbs'], ['kg', 'Kraft']];
+  const TREND = [['gd', 'Green Days'], ['climbs', 'Climbs']];
   const kgs = (v) => (v > 0 ? '+' : '') + num(v, 2) + ' kg';
   function trendWeeks() {
     const start = D.monday(Plan.layout()[0].start), curMon = D.monday(D.today());
@@ -225,7 +225,6 @@
       return { mon, n, x: n >= 1 ? String(n) : '', cur: mon === curMon, future: mon > curMon, ss: ss.filter(x => x.date >= mon && x.date <= D.add(mon, 6)) };
     });
   }
-  const bestHang = (list) => { const k = [].concat.apply([], list.map(x => (x.hangs || []).filter(h => h.grip === 'Half Crimp').map(h => h.kg))); return k.length ? Math.max.apply(null, k) : null; };
   function trendCard() {
     const wk = trendWeeks(), k = ui.trend, f = facts(), cur = wk.find(w => w.cur);
     let head = '', hint = '', legend = '';
@@ -236,16 +235,10 @@
       const all = [].concat.apply([], wk.map(w => w.ss));
       legend = `<div class="gd-counts">${UI.GD.map(g => `<span class="gd gd-${g.k}"><i></i>${g.label} <b>${all.filter(x => x.color === g.k).length}</b></span>`).join('')}</div>`;
       hint = 'Ein Quadrat pro Einheit, Green Days liegen unten. Grau: noch nicht bewertet – die Farbe vergibst du bei der nächsten Session. Gestrichelt: was diese Woche noch offen ist.';
-    } else if (k === 'climbs') {
+    } else {
       const now = cur ? cur.ss.reduce((a, x) => a + (x.climbs || 0), 0) : 0;
       head = `<b>${f.climbs}</b> Climbs gesamt<span class="meta">diese Woche ${now}</span>`;
       hint = 'Boulder, Runden und Sätze an der Wand, pro Woche zusammengezählt. Die Zahl unter den Balken ist die Plan-Woche.';
-    } else {
-      const s0 = S().sessions.slice().sort((a, b) => a.date < b.date ? -1 : 1).filter(x => bestHang([x]) != null);
-      const first = s0.length ? bestHang([s0[0]]) : null, last = s0.length ? bestHang([s0[s0.length - 1]]) : null;
-      head = last == null ? '<b>–</b> Max Hang · Half Crimp<span class="meta">noch kein Gewicht eingetragen</span>'
-        : `<b>${e(kgs(last))}</b> Max Hang · Half Crimp<span class="meta">${s0.length > 1 ? e(kgs(last - first)) + ' seit dem ersten Eintrag' : 'erster Eintrag – ab dem zweiten siehst du den Verlauf'}</span>`;
-      hint = 'Höchste Zusatzlast pro Woche bei den Max Hangs. Weitere Lasten stehen unter „Belastung“.';
     }
     return `<article class="card" id="trend"><header class="card-head"><h3>Dein Verlauf</h3><span class="meta">Woche für Woche</span></header>
         <div class="seg seg-in" role="tablist">${TREND.map(o => `<button role="tab" aria-selected="${k === o[0]}" data-act="trend-tab" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
@@ -262,18 +255,91 @@
         if (ghost) parts.push(ghost + ' offen');
         return { x: w.x, cells, ghost, cur: w.cur, tip: w.future ? '' : `<b>${wl(w)}</b> · ${parts.join(' · ') || 'keine Einheit'}` };
       }) });
-    } else if (k === 'climbs') {
+    } else {
       const items = wk.map(w => { const y = w.ss.reduce((a, x) => a + (x.climbs || 0), 0); return { x: w.x, y, cur: w.cur, tip: w.future ? `<b>${wl(w)}</b> · kommt noch` : `<b>${y}</b> Climbs · ${wl(w)}` }; });
       if (!items.some(i => i.y > 0)) { host.innerHTML = '<p class="empty">Noch keine Climbs eingetragen. Die erste Session füllt den ersten Balken.</p>'; return; }
       Charts.bars(host, { items, height: 150, label: 'Climbs pro Woche' });
-    } else {
-      const pts = wk.map(w => ({ x: w.x ? 'Wo. ' + w.x : D.fmt(w.mon), y: bestHang(w.ss), tip: wl(w) }));
-      const ys = pts.map(q => q.y).filter(v => v != null);
-      if (!ys.length) { host.innerHTML = '<p class="empty">Trag bei den Max Hangs dein Gewicht ein – dann wächst hier deine Kraftlinie.</p>'; return; }
-      Charts.line(host, { points: pts, dots: true, height: 150, yMin: Math.floor(Math.min.apply(null, ys) - 2.5), yMax: Math.ceil(Math.max.apply(null, ys) + 2.5), fmt: v => kgs(Math.round(v * 100) / 100), label: 'Max-Hang-Zusatzlast pro Woche' });
     }
   }
   A['trend-tab'] = (el) => { ui.trend = el.dataset.v; const c = el.closest('#trend'), box = c.parentNode; c.outerHTML = trendCard(); $('#trend', box).style.animation = 'none'; paintTrend(box); };   // ohne erneutes Einblenden
+
+  // =============================== VERBESSERUNG ALS LINIE ===============================
+  // Jeder Messwert bekommt seine eigene Linie in seiner eigenen Einheit (keine gemischten Achsen):
+  // härtester Boulder, jede Last aus dem Gewichts-Log, die Dehn-Messwerte. Ein Punkt pro Tag mit Eintrag.
+  const IMP_NAME = { 'Half Crimp': 'Max Hang' };
+  const IMP_FIRST = ['grade', 'w:Half Crimp', 'w:Weighted Pull-up', 'cap', 'se', 'bench', 'load', 'flex-pancake', 'flex-split'];
+  const byDate = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+  function impSeries() {
+    const out = [], day = {};
+    const put = (id, label, o, date, y) => {
+      if (y == null || !isFinite(y)) return;
+      let r = out.find(x => x.id === id); if (!r) { r = Object.assign({ id, label, pts: [] }, o); out.push(r); }
+      const k = id + '|' + date, old = day[k];
+      if (!old) { day[k] = { date, y }; r.pts.push(day[k]); } else if (r.down ? y < old.y : y > old.y) old.y = y;
+    };
+    const cm = { unit: 'cm', down: true, fmt: v => num(v, 1) + ' cm', pad: 3 };
+    S().sessions.forEach(x => {
+      const tops = Object.keys(x.grades || {}).filter(g => x.grades[g] > 0).map(Number);
+      if (tops.length) put('grade', 'Härtester Boulder', { unit: 'Grad', fmt: v => 'V' + num(v, 1), long: v => window.Grades ? Grades.fmtLevel(v) : 'V' + v, pad: 1, step: 1 }, x.date, Math.max.apply(null, tops));
+      (x.hangs || []).forEach(h => { if (h.kg != null) put('w:' + h.grip, IMP_NAME[h.grip] || h.grip, { unit: 'kg', fmt: v => num(v, 2) + ' kg', pad: 2.5 }, x.date, +h.kg); });
+    });
+    // Geschätzt aus den Sessions: Ausdauer-Arbeit, umgerechnet auf gleichen Pump (Ziel im Plan: 4/10).
+    // Mehr Arbeit bei gleichem Pump = mehr Kapazität. Ohne Pump-Eintrag zählt die Arbeit, wie sie ist.
+    const PUMP = 4, minF = (v) => num(v, 0) + ' min', rndF = (v) => num(v, 0) + ' Runden';
+    S().sessions.forEach(x => {
+      if (x.kind === 'mobility' || !x.capMin) return;
+      const pl = x.planId && Plan.findPlan(x.planId); let rounds = 0;
+      if (pl && x.counts) pl.blocks.forEach((b, i) => { if (b.count && b.count.unit === 'Runden' && x.counts[i] != null) rounds += +x.counts[i] || 0; });
+      const k = PUMP / Math.max(2, Math.min(8, x.pump == null ? PUMP : x.pump)), long = Math.max(0, x.capMin - rounds * 40 / 60);
+      if (long >= 3) put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: 'min', fmt: minF, pad: 3, note: 'Geschätzt aus deinen Sessions: Minuten in Long Circuits und ARC, umgerechnet auf Pump 4 von 10 (Minuten × 4 ÷ dein Pump). Mehr Minuten bei gleichem Pump heißt mehr Kapazität. Das ist ein Trend, kein Test.' }, x.date, Math.round(long * k));
+      if (rounds > 0) put('se', 'Kraftausdauer (geschätzt)', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Geschätzt aus deinen Sessions: Runden der 40-s-Circuits, umgerechnet auf Pump 4 von 10. Mehr Runden bei gleichem Pump heißt, du kannst Kraft öfter abrufen. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(rounds * k));
+    });
+    (S().benchmarks || []).forEach(b => { if (b.rounds != null) put('bench', 'Benchmark-Circuit', { short: 'Benchmark', unit: 'Runden', fmt: rndF, pad: 2, note: 'Dein Test: derselbe 40-s-Circuit bei gleichem Winkel, gleichen Griffen, gleichem Tempo. Hier zählt jede Runde direkt.' }, b.date, +b.rounds); });
+    const ts = S().profile.trackingStart;
+    if (ts && S().sessions.some(x => x.kind !== 'mobility')) for (let sun = D.add(D.monday(ts), 6); sun <= D.add(D.monday(D.today()), 6); sun = D.add(sun, 7)) {
+      const d = sun > D.today() ? D.today() : sun, a = Store.acwr(d);
+      if (D.diff(d, ts) >= 6 && a.chronic > 0) put('load', 'Belastbarkeit (4-Wochen-Last)', { short: 'Belastbarkeit', unit: 'Load', fmt: (v) => num(v, 0), pad: 50, note: 'Deine durchschnittliche Wochenlast der letzten vier Wochen (Minuten × RPE), jede Woche neu berechnet. Sie zeigt, wie viel Training du gerade verkraftest. In den ersten vier Wochen steckt noch deine geschätzte Ausgangslast mit drin.' }, d, a.chronic);
+    }
+    S().assessments.forEach(a => {
+      if (a.id === 'flex-pancake') put(a.id, 'Pancake: Brust–Boden', Object.assign({ short: 'Pancake' }, cm), a.date, +a.value);
+      if (a.id === 'flex-split') put(a.id, 'Mittelspagat: Schritt–Boden', Object.assign({ short: 'Mittelspagat' }, cm), a.date, +a.value);
+    });
+    out.forEach(r => {
+      r.pts.sort(byDate);
+      const ys = r.pts.map(q => q.y);
+      r.first = ys[0]; r.last = ys[ys.length - 1]; r.best = r.down ? Math.min.apply(null, ys) : Math.max.apply(null, ys);
+      r.gain = r.down ? r.first - r.best : r.best - r.first;       // immer ≥ 0: Bestwert gegen den ersten Eintrag
+    });
+    const rank = (r) => { const i = IMP_FIRST.indexOf(r.id); return i < 0 ? 99 : i; };
+    return out.sort((a, b) => rank(a) - rank(b) || b.pts.length - a.pts.length);
+  }
+  const gainTxt = (r) => r.pts.length < 2 ? '<span class="meta">erster Eintrag</span>'
+    : r.gain > 0 ? `<b class="dl up">${r.down ? '−' : '+'}${e(r.unit === 'Grad' ? num(r.gain, 1) + (r.gain === 1 ? ' Grad' : ' Grade') : r.fmt(r.gain))}</b>` : '<span class="meta">gehalten</span>';
+  function spark(r) {
+    const W = 100, H = 26, ys = r.pts.map(q => q.y), lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), n = ys.length;
+    const X = i => n === 1 ? W - 4 : 4 + i * (W - 8) / (n - 1), Y = v => hi === lo ? H / 2 : 4 + (1 - (v - lo) / (hi - lo)) * (H - 8);
+    return `<svg viewBox="0 0 ${W} ${H}" class="spark" aria-hidden="true">${n > 1 ? `<path d="${ys.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ')}" class="c-line"/>` : ''}<circle cx="${X(n - 1)}" cy="${Y(ys[n - 1])}" r="3" class="c-dot"/></svg>`;
+  }
+  function impCard() {
+    const all = impSeries();
+    const headC = '<header class="card-head"><h3>Deine Verbesserung</h3><span class="meta">Linie pro Messwert</span></header>';
+    if (!all.length) return `<article class="card" id="imp">${headC}<p class="empty">Hier wächst eine Linie, sobald du etwas einträgst: die Grade deiner Boulder nach der Session, dein Gewicht bei Max Hangs und Kraftübungen, die zwei Dehn-Messwerte in cm. Kapazität, Kraftausdauer und Belastbarkeit schätzt die App aus deinen Sessions. Ab dem zweiten Eintrag siehst du den Verlauf.</p></article>`;
+    const r = all.find(x => x.id === ui.imp) || all.find(x => x.pts.length > 1) || all[0];
+    ui.imp = r.id;
+    const val = (v) => e((r.long || r.fmt)(v));
+    return `<article class="card" id="imp">${headC}
+        <p class="fx-val"><b>${val(r.best)}</b> ${e(r.label)}<span class="meta">${r.pts.length > 1 ? `Bestwert · ${gainTxt(r)} seit ${e(D.fmt(r.pts[0].date))}${r.last !== r.best ? ` · zuletzt ${val(r.last)}` : ''}` : 'erster Eintrag – ab dem zweiten siehst du die Linie'}</span></p>
+        <div id="ch-imp"></div>
+        ${all.length > 1 ? `<div class="imp-grid">${all.map(x => `<button class="imp-tile" data-act="imp-pick" data-v="${e(x.id)}" aria-pressed="${x.id === r.id}"><span>${e(x.short || x.label)}</span><b>${e(x.fmt(x.best))}</b>${gainTxt(x)}${spark(x)}</button>`).join('')}</div>` : ''}
+        <p class="hint">${r.note ? e(r.note) : r.down ? 'Weniger ist hier besser: die Linie soll fallen.' : 'Die Linie zeigt deinen besten Wert an jedem Tag mit Eintrag.'} Grün steht, wie weit dein Bestwert über dem ersten Eintrag liegt. Tippe auf einen Punkt für Datum und Wert.</p></article>`;
+  }
+  function paintImp(m) {
+    const host = $('#ch-imp', m); if (!host) return;
+    const r = impSeries().find(x => x.id === ui.imp); if (!r) return;
+    const ys = r.pts.map(q => q.y), lo = Math.floor(Math.min.apply(null, ys) - r.pad), hi = Math.ceil(Math.max.apply(null, ys) + r.pad);
+    Charts.line(host, { points: r.pts.map(q => ({ x: D.fmt(q.date), y: q.y })), dots: true, height: 160, yMin: lo, yMax: hi, ticks: r.step ? [lo, Math.round((lo + hi) / 2), hi] : null, fmt: r.fmt, axisFmt: r.unit === 'Runden' || r.unit === 'min' ? (v) => num(v, 0) : null, label: r.label + ' über die Zeit' });
+  }
+  A['imp-pick'] = (el) => { ui.imp = el.dataset.v; const c = el.closest('#imp'), box = c.parentNode; c.outerHTML = impCard(); $('#imp', box).style.animation = 'none'; paintImp(box); };
 
   // =============================== ÜBERSICHT ===============================
   function overview() {
@@ -294,6 +360,7 @@
         ${tile(f.weeks ? f.sweet + '<small>/' + f.weeks + '</small>' : '–', 'Wochen im Sweet Spot', 'ACWR 0,8–1,3')}
       </div>
       ${trendCard()}
+      ${impCard()}
       ${radarCard()}
       ${GOALS.length ? `<article class="card"><header class="card-head"><h3>Deine Ziele</h3><span class="meta">Stufe für Stufe</span></header>${GOALS.map(g => goalCard(g.id)).join('')}
         <p class="hint">Die aktuelle Stufe steht automatisch in deinen Sessions und Mobility-Tagen.</p></article>` : ''}
@@ -314,7 +381,7 @@
     if (ui.tab === 'load') return oldStats().replace(/<div class="date-head">[\s\S]*?<\/div>/, `<div class="date-head"><h1>Fortschritt</h1><button class="btn btn-ghost btn-sm" data-act="log-list">Alle Einheiten</button></div>${seg()}`);
     return `<div class="date-head"><h1>Fortschritt</h1><button class="btn btn-ghost btn-sm" data-act="log-list">Alle Einheiten</button></div>${seg()}${overview()}`;
   };
-  UI.afterRender.stats = (m) => { if (ui.tab === 'load') oldAfter(m); else { paintRadar(m); paintTrend(m); } };
+  UI.afterRender.stats = (m) => { if (ui.tab === 'load') oldAfter(m); else { paintRadar(m); paintTrend(m); paintImp(m); } };
 
   // Karte auf „Heute“: Standort fällig?
   function todayCards(h, today, w) {
