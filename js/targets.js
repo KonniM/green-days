@@ -103,18 +103,22 @@
   function line(b, date) {
     const h = b.hang; if (!h || !window.Adapt) return null;
     const today = D.today(); date = date || today; if (date < today) return null;
-    const now = next(h, today); if (!now) return null;
+    let now = next(h, today); if (!now) return null;
     if (h.test) return now.prev ? `Test: Deine letzte Trainingslast war ${(now.prev.kg >= 0 ? '+' : '') + kgs(now.prev.kg)} kg bei RPE ${now.prev.rpe}. Arbeite dich in drei Versuchen darüber hinaus.` : null;
     const plus = !h.label || /Zusatz/.test(h.label), sign = (v) => (plus && v >= 0 ? '+' : '') + kgs(v);
     if (D.diff(date, today) <= 6) return `Ziel heute: ${sign(now.kg)} kg – ${now.text}`;
+    if (h.hold) now = next(Object.assign({}, h, { hold: false }), today) || now;   // Vorschau für eine Halte-Woche: vom selben Stand aus rechnen wie die Wochen davor
     const goal = goalKg(h), kNow = absWeek(today), k = absWeek(date), p2 = lay().find(p => p.id === 'power2');
     const end = p2 ? absWeek(p2.start) - 1 : lastWeek();   // bis zum Test am Ende des zweiten Kraftblocks
     if (goal != null && goal > now.kg && end > kNow) {
       const kg = snap(now.kg + (goal - now.kg) * Math.min(1, (k - kNow) / (end - kNow)), h.step || 1.25);
       return `Geplant: ca. ${sign(kg)} kg – Leiter von heute ${sign(now.kg)} kg zum Richtwert für V11 / 8A (${sign(goal)} kg). Der genaue Wert kommt aus deinem letzten Eintrag.`;
     }
-    let build = 0; for (let i = kNow + 1; i <= k; i++) { const w = Plan.weekAt(D.add(lay()[0].start, i * 7)); if (w && !w.week.deload && !w.week.test) build++; }
-    const kg = snap(now.kg + (h.step || 1.25) * 0.5 * build, h.step || 1.25);
+    let build = 0; for (let i = absWeek(D.add(today, 6)) + 1; i <= k; i++) { /* alles bis in 6 Tagen zeigt noch „Ziel heute“ – gezählt wird erst danach */ const w = Plan.weekAt(D.add(lay()[0].start, i * 7)); if (w && !w.week.deload && !w.week.test) build++; }
+    // Vorschau: ein Schritt pro Aufbauwoche, solange die letzte Einheit unter dem Ziel-RPE lag (so schlägt die App es auch vor);
+    // lag sie am Ziel, ein Schritt alle zwei Wochen.
+    const rate = now.prev && now.prev.rpe >= (h.target || 8) ? 0.5 : 1;
+    const kg = snap(now.kg + (h.step || 1.25) * rate * build, h.step || 1.25);
     return `Geplant: ca. ${sign(kg)} kg, wenn es wie bisher läuft (heute ${sign(now.kg)} kg). Der genaue Wert kommt aus deinem letzten Eintrag.${goal == null && (h.grip === 'Half Crimp' || h.grip === 'Weighted Pull-up') && !bw() ? ' Trag dein Körpergewicht in den Einstellungen ein, dann rechnet die App die Leiter bis zum Richtwert für 8A.' : ''}`;
   }
   const hiFromHangs = (hangs) => R((hangs || []).reduce((a, x) => a + (x.grip !== 'Weighted Pull-up' && x.rpe >= 7 ? (x.sets || 1) : 0), 0));
