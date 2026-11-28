@@ -500,3 +500,7 @@ details.more .field + .field { margin-top: 10px; }
 .opt[aria-pressed=true] { background: var(--chalk); color: var(--ink); font-weight: 650; }
 .fx-val { font-size: 15px; color: var(--text-2); } .fx-val b { font: 700 24px/1 var(--display); color: var(--text); margin-right: 4px; } .fx-val .meta { display: block; margin-top: 2px; }
 .fx-bars { display: grid; gap: 6px; } .fx-bars li { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr auto; gap: 10px; align-items: center; font-size: 13px; color: var(--text-2); } .fx-bars em { font-style: normal; color: var(--muted); font-size: 12px; min-width: 64px; text-align: right; }
+
+/* Veränderung gegenüber dem Plan: „3 +1“ */
+.dl { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .dl.up { color: var(--green); } .dl.dn { color: var(--orange); }
+.mini li span:last-child { white-space: nowrap; }

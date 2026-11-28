@@ -132,7 +132,26 @@
     return Grades.hiOf(r.grades, r.tries, date) + hs;
   };
   const gradeForm = (cs, v, date) => window.Grades && (!cs || cs.some(c => /Boulder|Versuche/.test(c.unit))) ? Grades.formHTML(v, date, true) : '';
-  function blockHTML(b, i, live, draft, date) {
+  // Veränderung gegenüber dem Original-Plan: „3 +1“ – das +1 in Grün, eine Kürzung „3 −1“ in Orange
+  const dl = (d) => d ? ` <b class="dl ${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : '−'}${Math.abs(d)}</b>` : '';
+  const rngS = (v) => Array.isArray(v) ? v[0] + '–' + v[1] : String(v);
+  const hiN = (v) => Array.isArray(v) ? v[1] : v, loN = (v) => Array.isArray(v) ? v[0] : v;
+  const dN = (a, b) => (hiN(b) - hiN(a)) || (loN(b) - loN(a));                    // a = Plan, b = heute
+  const withD = (a, b) => a == null || !dN(a, b) ? e(rngS(b)) : e(rngS(a)) + dl(dN(a, b));
+  const minD = (b, b0) => b0 && b0.min && b.min && b0.min !== b.min ? b0.min + dl(b.min - b0.min) : String(b.min || b.xmin);
+  const NUM = /(\d+(?:–\d+)?)/;
+  const parN = (t) => { const m = t.split('–').map(Number); return m.length > 1 ? m : m[0]; };
+  // Zeile der angepassten Einheit neben der Plan-Zeile: gleiche Wörter, andere Zahlen → Zahl mit Veränderung
+  function lineD(l, l0, dt) {
+    if (l0 == null || l0 === l) return e(gfill(l, dt));
+    const a = l0.split(NUM), b = l.split(NUM);
+    if (a.length !== b.length || a.some((x, k) => k % 2 === 0 && x !== b[k])) return e(gfill(l, dt));
+    return b.map((x, k) => k % 2 === 0 ? e(gfill(x, dt)) : withD(parN(a[k]), parN(x))).join('');
+  }
+  const baseB = (s, i) => s && s.base && s.base.blocks[i] !== s.blocks[i] ? s.base.blocks[i] : null;
+  function blockHTML(b, i, live, draft, date, b0) {
+    const src = Object.create(null);
+    if (b0 && b0.lines && b.lines && b0.lines.length === b.lines.length) b.lines.forEach((l, k) => { src[l] = b0.lines[k]; });
     const dt = date || (draft && draft.date) || D.today();
     const done = live && draft.checks && draft.checks[i];
     const ex = b.ex && find(b.ex), rt = b.routine && find('routine:' + b.routine);
@@ -170,14 +189,15 @@
     }
     return `<article class="block${done ? ' is-done' : ''} bt-${b.t}">
       <header>${b.t === 'info' ? '<span class="num">i</span>' : live ? `<button class="check" data-act="block-check" data-i="${i}" aria-pressed="${!!done}" aria-label="Erledigt">${done ? '✓' : ''}</button>` : `<span class="num">${i + 1}</span>`}
-        <h4>${e(b.title)}</h4>${b.min || b.xmin ? `<span class="meta">${b.min || b.xmin} min</span>` : ''}</header>
-      <ul>${lines.map(l => `<li>${e(gfill(l, dt))}</li>`).join('')}</ul>${extra}${ctrl ? `<div class="block-ctrl">${ctrl}</div>` : ''}
+        <h4>${e(b.title)}</h4>${b.min || b.xmin ? `<span class="meta">${minD(b, b0)} min</span>` : ''}</header>
+      <ul>${lines.map(l => `<li>${lineD(l, src[l], dt)}</li>`).join('')}</ul>${extra}${ctrl ? `<div class="block-ctrl">${ctrl}</div>` : ''}
     </article>`;
   }
 
   // Dauer einer Einheit: Training plus der Dehnblock, der nicht in die Last zählt
-  const dur = (s) => { const fx = s.blocks.find(b => b.t === 'flex'); return `ca. ${s.min} min${fx ? ' + ' + fx.xmin + ' min Dehnen' : ''}`; };
-  const cnt = (b) => b.count ? ` · ${Array.isArray(b.count.n) ? b.count.n[0] + '–' + b.count.n[1] : b.count.n} ${b.count.unit}` : '';
+  const dur = (s) => { const fx = s.blocks.find(b => b.t === 'flex'); return `ca. ${s.base && s.base.min !== s.min ? s.base.min + dl(s.min - s.base.min) : s.min} min${fx ? ' + ' + fx.xmin + ' min Dehnen' : ''}`; };
+  const cnt = (b, b0) => b.count ? ` · ${withD(b0 && b0.count ? b0.count.n : null, b.count.n)} ${e(b.count.unit)}` : '';
+  const miniLi = (s, b, i) => { const b0 = baseB(s, i); return `<li><span>${e(b.title)}${cnt(b, b0)}</span>${b.min || b.xmin ? `<span>${b.t === 'flex' ? '+' : ''}${minD(b, b0).replace(/^(\d+)/, '$1′')}</span>` : ''}</li>`; };
   const logLine = (log) => `${log.climbs ? log.climbs + ' Climbs · ' : ''}${log.minSrc === 'e' ? '≈ ' : ''}${log.minutes} min · RPE ${log.rpe} · Load ${Store.sessionLoad(log)}${window.Grades && log.grades && Grades.summary(log.grades) ? ' · ' + Grades.summary(log.grades) : ''}`;
   function adaptLine(s) {
     if (S().adaptOff[s.planId]) return `<button class="adapt tone-muted" data-act="adapt-toggle" data-plan="${s.planId}"><b>Original-Plan gewählt</b><span>Tippen, um die Anpassung wieder einzuschalten.</span></button>`;
@@ -196,7 +216,7 @@
       <div class="actions"><button class="btn btn-ghost" data-act="log-edit" data-id="${log.id}">Bearbeiten</button><button class="btn btn-ghost" data-act="plan-detail" data-plan="${s.planId}">Plan ansehen</button></div></article>`;
     if (skipped) return `<article class="card session is-skipped">${head}<p class="hint">Ausgelassen.</p><div class="actions"><button class="btn btn-ghost" data-act="unskip" data-plan="${s.planId}">Wieder einplanen</button></div></article>`;
     return `<article class="card session">${head}${adaptLine(s)}
-      <ol class="mini">${s.blocks.filter(b => b.t !== 'info').map(b => `<li><span>${e(b.title)}${e(cnt(b))}</span>${b.min || b.xmin ? `<span>${b.t === 'flex' ? '+' : ''}${b.min || b.xmin}′</span>` : ''}</li>`).join('')}</ol>
+      <ol class="mini">${s.blocks.map((b, i) => b.t === 'info' ? '' : miniLi(s, b, i)).join('')}</ol>
       ${moved ? `<p class="hint">Verschoben von ${D.fmt(s.baseDate, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\.$/, '')}.</p>` : ''}
       <div class="actions">${s.kind === 'mobility' && s.blocks[0].routine && find('routine:' + s.blocks[0].routine)
         ? `<button class="btn btn-primary" data-act="routine-open" data-id="${e(s.blocks[0].routine)}" data-plan="${s.planId}">Routine öffnen</button>`
@@ -352,7 +372,7 @@
       body = `<div class="run-meta"><span>${mins} min</span>${d.goal ? `<span class="goal">Ziel: ${e(d.goal)}</span>` : ''}</div>
         ${d.adapt && d.adapt.reasons.length ? `<p class="banner tone-${d.f < 1 ? 'orange' : 'green'}"><b>${d.f < 1 ? 'Heute −' + Math.abs(Math.round((d.f - 1) * 100)) + ' % Umfang' : d.f > 1 ? 'Heute +' + Math.round((d.f - 1) * 100) + ' % Umfang' : 'Hinweis'}:</b> ${e(d.adapt.reasons.map(r => r.text).join(' '))}${d.adapt.noHard && s.low ? ' ' + e(s.low) : ''}</p>` : ''}
         ${window.Injury ? Injury.sessionCard() : ''}
-        ${s.blocks.map((b, i) => blockHTML(b, i, true, d)).join('')}
+        ${s.blocks.map((b, i) => blockHTML(b, i, true, d, null, baseB(s, i))).join('')}
         <article class="card stop"><span class="eyebrow">Session beenden, wenn …</span><ul>${s.stop.map(x => `<li>${e(x)}</li>`).join('')}</ul></article>
         <button class="btn btn-primary btn-block btn-xl" data-act="to-post">Session beenden & loggen</button>`;
     } else {
@@ -535,11 +555,12 @@
     clip: (el) => playClip(el),
     'clip-snd': (el) => { const fr = $('iframe', el.parentNode), rec = clips.find(c => c.fr === fr); if (rec) { clipCmd(rec, 'unMute'); clipCmd(rec, 'setVolume', [100]); clipCmd(rec, 'playVideo'); } el.remove(); },
     'adapt-info': (el) => {
-      const s = Adapt.today(el.dataset.plan), base = Plan.findPlan(el.dataset.plan), a = s.adapt || { f: 1, reasons: [] };
+      const base = Plan.findPlan(el.dataset.plan), s = Adapt.today(el.dataset.plan, Plan.dateOf(base)), a = s.adapt || { f: 1, reasons: [] };   // Datum der Karte, damit auch kommende Tage dieselben Zahlen zeigen
       sheet('An dich angepasst', `<p class="lead">${a.f === 1 ? 'Umfang wie geplant.' : `Plan ${base.min} min → heute <b>${s.min} min</b> (${a.f > 1 ? '+' : '−'}${Math.abs(Math.round((a.f - 1) * 100))} % Umfang).`}</p>
         <ul class="points">${a.reasons.map(r => `<li>${e(r.text)}</li>`).join('')}</ul>
+        ${s.base ? `<span class="eyebrow">Was sich heute ändert</span><ol class="mini">${s.blocks.map((b, i) => { const b0 = baseB(s, i); return b0 && (b0.min !== b.min || b0.t !== b.t || (b0.lines || []).join('|') !== (b.lines || []).join('|')) ? miniLi(s, b, i) : ''; }).join('')}</ol><p class="hint">Vorne steht der Plan-Wert, dahinter in Farbe, was heute dazukommt oder wegfällt. Alle anderen Blöcke bleiben wie geplant; Gewichte steigen über dein Gewichts-Log.</p>` : ''}
         ${a.noHard && base.low ? `<article class="card"><span class="eyebrow">Empfohlen: Low-Energy-Version</span><p>${e(gfill(base.low, D.today()))}</p></article>` : ''}
-        <p class="hint">Die App rechnet mit deinem Fingerstatus, dem ACWR, Extra-Sessions, deinen Green Days und deinem üblichen Pensum. Sie steigert, sobald eine Einheit grün und im RPE-Rahmen war (+5 bis +15 %, insgesamt höchstens +20 % über Plan), und bremst bei Fingersignalen, zu vielen harten Fingerbelastungen oder einem Last-Spike über dem 1,5-Fachen.</p>
+        <p class="hint">Die App rechnet mit deinem Fingerstatus, dem ACWR, Extra-Sessions, deinen Green Days und deinem üblichen Pensum. Sie steigert, sobald eine Einheit grün und im RPE-Rahmen war (+5 bis +15 %, insgesamt höchstens +20 % über Plan), und bremst bei Fingersignalen, zu vielen harten Fingerbelastungen oder einem Last-Spike über dem 1,5-Fachen. Mehrere Schritte werden miteinander multipliziert und auf 5 % gerundet.</p>
         <button class="btn btn-ghost btn-block" data-act="adapt-toggle" data-plan="${e(el.dataset.plan)}">Heute trotzdem den Original-Plan nehmen</button>`);
     },
     'adapt-toggle': (el) => { const id = el.dataset.plan; if (S().adaptOff[id]) delete S().adaptOff[id]; else S().adaptOff[id] = true; Store.save(); $$('.sheet-wrap').forEach(closeSheet); render(); },
@@ -606,9 +627,9 @@
     skip: (el) => { S().skips[el.dataset.plan] = true; Store.save(); $$('.sheet-wrap').forEach(closeSheet); render(); },
     unskip: (el) => { delete S().skips[el.dataset.plan]; Store.save(); render(); },
     'plan-detail': (el) => {
-      const s = Adapt.today(el.dataset.plan) || Plan.findPlan(el.dataset.plan); if (!s) return;
+      const p0 = Plan.findPlan(el.dataset.plan), s = (p0 && Adapt.today(el.dataset.plan, Plan.dateOf(p0))) || p0; if (!s) return;
       sheet(s.title, `<p class="focus">${e(s.focus)}</p><p class="meta">${e(D.long(Plan.dateOf(s)))} · ${dur(s)} · Ziel-RPE ${s.rpe[0]}–${s.rpe[1]}${s.factor ? ' · angepasst' : ''}</p>
-        ${s.blocks.map((b, i) => blockHTML(b, i, false, null, Plan.dateOf(s))).join('')}
+        ${s.blocks.map((b, i) => blockHTML(b, i, false, null, Plan.dateOf(s), baseB(s, i))).join('')}
         ${s.low ? `<article class="card"><span class="eyebrow">Low-Energy-Version</span><p>${e(gfill(s.low, Plan.dateOf(s)))}</p></article>` : ''}
         <article class="card stop"><span class="eyebrow">Session beenden, wenn …</span><ul>${s.stop.map(x => `<li>${e(x)}</li>`).join('')}</ul></article>
         ${Store.sessionForPlan(s.planId) ? '' : `<button class="btn btn-primary btn-block" data-act="start" data-plan="${s.planId}">Session starten</button>`}`, { tall: true });

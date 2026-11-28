@@ -92,7 +92,7 @@
     const pr = Store.learned('ratio', s.kind, 2);
     if (pr && Math.abs(pr.v - 1) >= 0.07) {
       const k = clamp(1 + 0.6 * (pr.v - 1), 0.8, 1.15);
-      f *= k; why(k < 1 ? 'down' : 'up', `Du schaffst bei dieser Einheit im Schnitt ${Math.round(pr.v * 100)} % des Plans – das Ziel ist daran angepasst.`, false);
+      f *= k; why(k < 1 ? 'down' : 'up', `Du schaffst bei dieser Einheit im Schnitt ${Math.round(pr.v * 100)} % des Plans – deshalb ${k < 1 ? '−' : '+'}${Math.abs(Math.round((k - 1) * 100))} % Umfang.`, false);
     }
     // 2) Bereit für mehr? Schon ein Green Day im RPE-Rahmen reicht für den ersten Schritt
     let fg = finger(date);
