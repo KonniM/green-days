@@ -134,10 +134,10 @@
       .sort((a, b) => a.date < b.date ? 1 : -1);
     return list[0] || null;
   }
-  function addSession(s) { s.id = s.id || uid(); s.load = 0; state.sessions.push(s); invalidate(); s.load = sessionLoad(s); save(); return s; }
+  function addSession(s) { s.id = s.id || uid(); s.load = 0; state.sessions.push(s); invalidate(); s.load = sessionLoad(s); if (window.FL) s.fl = FL.derive(s); save(); return s; }
   function updateSession(id, patch) {
     const s = state.sessions.find(x => x.id === id); if (!s) return;
-    Object.assign(s, patch); invalidate(); s.load = sessionLoad(s); save(); return s;
+    Object.assign(s, patch); invalidate(); s.load = sessionLoad(s); if (window.FL) s.fl = FL.derive(s); save(); return s;
   }
   function removeSession(id) { state.sessions = state.sessions.filter(x => x.id !== id); invalidate(); save(); }
 

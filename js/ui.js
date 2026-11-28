@@ -203,7 +203,7 @@
     if (S().adaptOff[s.planId]) return `<button class="adapt tone-muted" data-act="adapt-toggle" data-plan="${s.planId}"><b>Original-Plan gewählt</b><span>Tippen, um die Anpassung wieder einzuschalten.</span></button>`;
     const a = s.adapt; if (!a || !a.reasons.length) return '';
     const pct = Math.round((a.f - 1) * 100);
-    return `<button class="adapt tone-${pct < 0 ? 'orange' : pct > 0 ? 'green' : 'muted'}" data-act="adapt-info" data-plan="${s.planId}"><b>${pct < 0 ? '▼ An dich angepasst: −' + Math.abs(pct) + ' %' : pct > 0 ? '▲ An dich angepasst: +' + pct + ' %' : 'Hinweis für heute'}</b><span>${e(a.reasons[0].text)}</span></button>`;
+    return `<button class="adapt tone-${pct < 0 ? 'orange' : pct > 0 ? 'green' : 'muted'}" data-act="adapt-info" data-plan="${s.planId}"><b>${pct < 0 ? '▼ An dich angepasst: −' + Math.abs(pct) + ' %' : pct > 0 ? '▲ An dich angepasst: +' + pct + ' %' : a.bf ? 'Einzelne Blöcke angepasst' : 'Hinweis für heute'}</b><span>${e(a.reasons[0].text)}</span></button>`;
   }
   function sessionCard(s0, date) {
     const s = Adapt.today(s0.planId, date) || s0;
@@ -590,11 +590,11 @@
     'clip-snd': (el) => { const fr = $('iframe', el.parentNode), rec = clips.find(c => c.fr === fr); if (rec) { clipCmd(rec, 'unMute'); clipCmd(rec, 'setVolume', [100]); clipCmd(rec, 'playVideo'); } el.remove(); },
     'adapt-info': (el) => {
       const base = Plan.findPlan(el.dataset.plan), s = Adapt.today(el.dataset.plan, Plan.dateOf(base)), a = s.adapt || { f: 1, reasons: [] };   // Datum der Karte, damit auch kommende Tage dieselben Zahlen zeigen
-      sheet('An dich angepasst', `<p class="lead">${a.f === 1 ? 'Umfang wie geplant.' : `Plan ${base.min} min → heute <b>${s.min} min</b> (${a.f > 1 ? '+' : '−'}${Math.abs(Math.round((a.f - 1) * 100))} % Umfang).`}</p>
+      sheet('An dich angepasst', `<p class="lead">${a.f === 1 && s.min === base.min ? 'Umfang wie geplant.' : `Plan ${base.min} min → heute <b>${s.min} min</b> (${a.f === 1 ? 'einzelne Blöcke angepasst' : (a.f > 1 ? '+' : '−') + Math.abs(Math.round((a.f - 1) * 100)) + ' % Umfang'}).`}</p>
         <ul class="points">${a.reasons.map(r => `<li>${e(r.text)}</li>`).join('')}</ul>
         ${s.base ? `<span class="eyebrow">Was sich heute ändert</span><ol class="mini">${s.blocks.map((b, i) => { const b0 = baseB(s, i); return b0 && (b0.min !== b.min || b0.t !== b.t || (b0.lines || []).join('|') !== (b.lines || []).join('|')) ? miniLi(s, b, i) : ''; }).join('')}</ol><p class="hint">Vorne steht der Plan-Wert, dahinter in Farbe, was heute dazukommt oder wegfällt. Alle anderen Blöcke bleiben wie geplant; Gewichte steigen über dein Gewichts-Log.</p>` : ''}
         ${a.noHard && base.low ? `<article class="card"><span class="eyebrow">Empfohlen: Low-Energy-Version</span><p>${e(gfill(base.low, D.today()))}</p></article>` : ''}
-        <p class="hint">Die App rechnet mit deinem Fingerstatus, dem ACWR, Extra-Sessions, deinen Green Days und deinem üblichen Pensum. Sie steigert, sobald eine Einheit grün und im RPE-Rahmen war (+5 bis +15 %, insgesamt höchstens +20 % über Plan), und bremst bei Fingersignalen, zu vielen harten Fingerbelastungen oder einem Last-Spike über dem 1,5-Fachen. Mehrere Schritte werden miteinander multipliziert und auf 5 % gerundet.</p>
+        <p class="hint">Die App rechnet mit deinem Fingerstatus, dem ACWR, Extra-Sessions, deinen Green Days und deinem üblichen Pensum. Sie steigert, sobald eine Einheit grün und im RPE-Rahmen war (+5 bis +15 %, insgesamt höchstens +20 % über Plan), und bremst bei Fingersignalen, zu vielen harten Fingerbelastungen oder einem Last-Spike über dem 1,5-Fachen. Mehrere Schritte werden miteinander multipliziert und auf 5 % gerundet. Trägst du für einen Block einen eigenen RPE ein, wächst oder schrumpft beim nächsten Mal nur dieser Block. Die Fingerlast in Punkten (Fortschritt → Belastung) kürzt nur Hänger oder dynamische Blöcke, wenn deine Woche über der Grenze liegt.</p>
         <button class="btn btn-ghost btn-block" data-act="adapt-toggle" data-plan="${e(el.dataset.plan)}">Heute trotzdem den Original-Plan nehmen</button>`);
     },
     'adapt-toggle': (el) => { const id = el.dataset.plan; if (S().adaptOff[id]) delete S().adaptOff[id]; else S().adaptOff[id] = true; Store.save(); $$('.sheet-wrap').forEach(closeSheet); render(); },

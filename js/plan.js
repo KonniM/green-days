@@ -57,21 +57,21 @@
   const circuits = (rounds, o) => {
     const tpl = ['{n} Runden × 40 s Klettern / 45 s Pause', '8–15 Züge pro Circuit, große bis mittlere Griffe · RPE 4–6', 'Grad: {g:circ} bei 40°, sonst leichter oder flacher.'].concat((o && o.lines) || []);
     return {
-      t: 'cap', title: 'Submax Boulder Circuits', min: Math.round(lo(rounds) * 85 / 60) + 3, ex: EX.submax, log: 'cap',
+      t: 'cap', title: 'Submax Boulder Circuits', min: Math.round(lo(rounds) * 85 / 60) + 3, ex: EX.submax, log: 'cap', rpeT: [4, 6],
       count: { n: rounds, unit: 'Runden', sec: 40 }, lines: fill(tpl, rounds),
       timer: { label: 'Submax Circuits', prep: 15, work: 40, rest: 45, reps: lo(rounds), repName: 'Runde', workName: 'Klettern', repLabel: 'Runden', note: `Plan: ${rng(rounds)} Runden. Reduziere, sobald die Bewegungsqualität nachlässt.` },
       re: (f) => circuits(scaleN(rounds, f), o)
     };
   };
   const arc = (n, mins, o) => ({
-    t: 'cap', title: 'ARC – sehr leichtes Dauerklettern', min: n * lo(mins) + (n - 1) * 4 + 2, ex: EX.arc, log: 'cap',
+    t: 'cap', title: 'ARC – sehr leichtes Dauerklettern', min: n * lo(mins) + (n - 1) * 4 + 2, ex: EX.arc, log: 'cap', rpeT: [2, 3],
     count: { n, unit: 'Sätze', sec: lo(mins) * 60 },
     lines: [`${n} × ${rng(mins)} min fast durchgängig klettern, 4 min Satzpause`, 'Pump 0–2/10, RPE 2–3, keine schweren Einzelzüge', 'Board flach (20–25°), Traverse oder Wand mit großen Griffen. Grad höchstens {g:easy}.'].concat((o && o.lines) || []),
     timer: { label: 'ARC', prep: 15, work: lo(mins) * 60, rest: 240, reps: n, repName: 'Satz', workName: 'Klettern', repLabel: 'Sätze', note: `Plan: ${n} × ${rng(mins)} min.` },
     re: (f) => arc(n, scaleN(mins, f), o)
   });
   const longC = (n, mins) => ({
-    t: 'cap', title: 'Long Circuits', min: n * lo(mins) + (n - 1) * 3 + 2, ex: EX.longEasy, log: 'cap',
+    t: 'cap', title: 'Long Circuits', min: n * lo(mins) + (n - 1) * 3 + 2, ex: EX.longEasy, log: 'cap', rpeT: [4, 6],
     count: { n, unit: 'Sätze', sec: lo(mins) * 60 },
     lines: [`${n} × ${rng(mins)} min leichte, zusammenhängende Sequenzen, 3 min Satzpause`, 'Grad: {g:circ} · Pump 2–4/10, gleichmäßiges Tempo', 'Letzter Satz in gleicher Qualität wie der erste.'],
     timer: { label: 'Long Circuits', prep: 15, work: lo(mins) * 60, rest: 180, reps: n, repName: 'Satz', workName: 'Klettern', repLabel: 'Sätze', note: `Plan: ${n} × ${rng(mins)} min.` },
@@ -128,7 +128,7 @@
   const fprep = () => ({ t: 'str', title: 'Finger vorbereiten (Reha)', min: 5,
     phyList: [['pulley-thickening', 1, 'finger-rom-three-rows', 'Beweglichkeit in drei Positionen'], ['flexor-tenosynovitis', 1, 'tendon-glides', 'Sehnengleiten'], ['flexor-tenosynovitis', 1, 'wrist-tenodesis', 'Handgelenk-Tenodese'], ['pip-synovitis', 2, 'pip-joint-traction', 'Mittelgelenk mobilisieren'], ['pip-synovitis', 2, 'passive-finger-flexion', 'Passive Beugung mit Nachdruck'], ['pulley-thickening', 4, 'h-tape', 'H-Tape anlegen (freiwillig)']],
     lines: ['Beweglichkeit in drei Positionen: Fingerkuppen zur unteren, mittleren und oberen Handfläche, dazwischen ganz strecken – 5 Wiederholungen je Position.', 'Sehnengleiten: gestreckt → Hakenfaust → volle Faust → flache Faust – 10 Durchgänge, langsam.', 'Handgelenk-Tenodese: Handgelenk beugen und strecken, die Finger gehen locker mit – 15 Wiederholungen.', 'Mittelgelenk am rechten Ringfinger: sanfter Längszug mit kleinen Schwingungen – 45 s, danach 3 × 8 s passiv ans Ende der Beugung führen.', 'Tape am Mittelfinger ist freiwillig: einmal testen, ob es beim Klettern Schmerz nimmt oder durch den Druck verstärkt.', 'Deckt alle Möglichkeiten ab: Ringband, Ringbandverdickung, Sehnenscheide und Gelenk. Nichts davon soll wehtun.'] });
-  const recruit = (sets, rpe, note) => ({ t: 'str', title: 'Rekrutierungszüge (Reha)', min: Math.round(sets * 1.4) + 1, phy: ['pulley-thickening', 3, 'recruitment-pulls', 'Rekrutierungszüge'],
+  const recruit = (sets, rpe, note) => ({ t: 'str', title: 'Rekrutierungszüge (Reha)', fl: { t: 'stat', n: sets, rpe: parseInt(String(rpe).split('–').pop(), 10) || 7 }, min: Math.round(sets * 1.4) + 1, phy: ['pulley-thickening', 3, 'recruitment-pulls', 'Rekrutierungszüge'],
     lines: [`${sets} Sätze × 3 Züge à 5–8 s · 2 min Satzpause · Anstrengung ${rpe} von 10`, 'Kante 20–25 mm, halbe Leiste, Füße am Boden oder Block an einem festen Punkt. Kraft über 3 s aufbauen, dann halten.', 'Der Unterschied zu den Hängern: Du rollst die Finger aktiv in die Kante, statt nur das Aufgehen zu verhindern.', 'Schmerz höchstens 2/10 während und danach – sonst weniger hart ziehen.'].concat(note ? [note] : []),
     timer: { label: 'Rekrutierungszüge', prep: 10, work: 7, rest: 3, reps: 3, sets, setRest: 120, showSets: true, repName: 'Zug', workName: 'Ziehen', repLabel: 'Züge' },
     re: (f) => f <= 0.65 ? info('Rekrutierungszüge – heute gestrichen', ['Die Session ist stark gekürzt: heute keine zusätzliche Fingerlast.']) : recruit(sets, rpe, note) });
@@ -252,7 +252,7 @@
   // höchstens ~10–15 % wächst und der geplante ACWR im Bereich 0,8–1,3 bleibt.
   const ST1 = { sets: [3, 3, 4, 4, 4, 5, 5, 5, 4], secs: [7, 7, 7, 7, 7, 7, 10, 10, 10], pull: ['3 × 5', '3 × 5', '4 × 5', '4 × 4', '4 × 4', '5 × 4', '5 × 3', '5 × 3', '4 × 2'], pullRpe: [7, 7, 7, 8, 8, 8, 8, 8, 8],
     moRpe: [[5, 7], [5, 7], [6, 7], [6, 7], [6, 7], [6, 8], [6, 8], [6, 8], [6, 8]], second: [0, 1, 1, 1, 1, 1, 1, 1, 1], core: [0, 0, 0, 0, 1, 1, 1, 1, 1],
-    lim: [0, 3, 3, 3, 4, 4, 4, 4, 4], limMin: [35, 38, 40, 42, 48, 50, 50, 50, 50], frRpe: [[6, 7], [6, 8], [7, 8], [7, 8], [7, 8], [7, 9], [7, 9], [8, 9], [8, 9]] };
+    lim: [0, 2, 3, 3, 4, 4, 4, 4, 4], limMin: [35, 30, 40, 42, 48, 50, 50, 50, 50], frRpe: [[6, 7], [6, 8], [7, 8], [7, 8], [7, 8], [7, 9], [7, 9], [8, 9], [8, 9]] };
   const ST2 = { sets: [4, 4, 4, 4, 5, 5, 5, 5], secs: [7, 7, 10, 10, 10, 10, 10, 10], pull: ['4 × 3', '4 × 3', '5 × 3', '5 × 3', '5 × 2', '5 × 2', '4 × 2', '4 × 2'], pullRpe: [8, 8, 8, 8, 8, 8, 8, 8],
     moRpe: [[6, 7], [6, 7], [6, 7], [6, 8], [6, 8], [6, 8], [6, 8], [6, 8]], second: [1, 1, 1, 1, 1, 1, 1, 1], core: [1, 1, 1, 1, 1, 1, 1, 1],
     lim: [4, 4, 4, 4, 4, 5, 5, 5], limMin: [44, 46, 47, 48, 48, 50, 50, 50], frRpe: [[7, 9], [8, 9], [8, 9], [8, 9], [8, 9], [8, 9], [8, 9], [8, 9]] };
@@ -620,12 +620,14 @@
 
   // Session mit Umfang × f (0,5–1,15). Blockreihenfolge und Indizes bleiben gleich.
   function scale(s, f, o) {
-    const noHang = !!(o && o.noHang), same = !f || Math.abs(f - 1) < 0.01;
-    if (!s || (same && !noHang)) return s;
+    const noHang = !!(o && o.noHang), bf = o && o.bf && Object.keys(o.bf).length ? o.bf : null, same = !f || Math.abs(f - 1) < 0.01;
+    if (!s || (same && !noHang && !bf)) return s;
+    // Faktor je Block: Gesamtfaktor × eigener Faktor des Blocks (aus Block-RPE oder Fingerlast), begrenzt auf 0,5–1,2 (dieselbe Obergrenze wie für die ganze Einheit)
+    const kOf = (i) => { const k = (f || 1) * (bf && bf[i] != null ? bf[i] : 1); return Math.max(0.5, Math.min(1.2, k)); };
     // noHang: Hang-Blöcke fallen ganz aus (aktive Fingerverletzung) – als Hinweis-Block, damit die Reihenfolge gleich bleibt
-    const blocks = s.blocks.map(b => noHang && b.t === 'hang'
+    const blocks = s.blocks.map((b, i) => noHang && b.t === 'hang'
       ? { t: 'info', title: b.title + ' – heute gestrichen', min: 0, lines: ['Wegen der aktiven Fingerverletzung fällt dieser Block aus. Mach stattdessen den Reha-Block oben.'] }
-      : (b.re && !same ? b.re(f) : b));
+      : (b.re && Math.abs(kOf(i) - 1) >= 0.01 ? b.re(kOf(i)) : b));
     return Object.assign({}, s, { blocks, min: blocks.reduce((a, b) => a + (b.min || 0), 0), hi: s.hi ? Math.round(s.hi * Math.min(1, f || 1) * (noHang ? 0.5 : 1)) : s.hi, factor: f || 1, base: s });
   }
   // Zählbare Blöcke einer Session: was im Log abgefragt wird.

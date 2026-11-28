@@ -106,6 +106,20 @@
       const k = two ? (easy ? 1.15 : 1.1) : 1.05;
       f *= k; why('up', `${two ? 'Zwei Green Days in Folge' : 'Letztes Mal ein Green Day'} bei dieser Einheit${two && easy ? ' und RPE unter dem Ziel' : ''} – +${Math.round((k - 1) * 100)} % Umfang.`);
     }
+    // 2b) Einzelne Blöcke nach deinem Block-RPE vom letzten Mal: unter dem Ziel wächst nur dieser Block, darüber schrumpft nur er
+    const bf = {};
+    if (same.length) {
+      const pp = [same[0], same[1]].map(x => x && x.blockRpe ? { x, pl: Plan.findPlan(x.planId) } : null);
+      const lastOf = (q, title) => { if (!q || !q.pl) return null; const j = q.pl.blocks.findIndex(b => b.title === title); return j >= 0 && q.x.blockRpe[j] != null ? q.x.blockRpe[j] : null; };
+      const canUp = !easyWeek && fg.v <= 2 && (a0.ratio == null || a0.ratio <= 1.3) && same[0].color !== 'orange' && same[0].color !== 'red' && same[0].color !== 'black';
+      s.blocks.forEach((b, i) => {
+        if (!b.count || !b.re || !(b.t === 'board' || b.log === 'cap')) return;
+        const r0 = lastOf(pp[0], b.title); if (r0 == null) return;
+        const tg = b.rpeT || s.rpe, r1 = lastOf(pp[1], b.title);
+        if (r0 > tg[1]) { const k = r0 >= tg[1] + 2 ? 0.8 : 0.9; bf[i] = k; why('down', `${b.title}: letztes Mal RPE ${r0}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute −${Math.round((1 - k) * 100)} %.`, false); }
+        else if (r0 <= tg[0] && canUp) { const k = r1 != null && r1 <= tg[0] ? 1.15 : 1.1; bf[i] = k; why('up', `${b.title}: letztes Mal RPE ${r0}${k > 1.1 ? ' und davor auch am unteren Rand' : ''}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute +${Math.round((k - 1) * 100)} %.`); }
+      });
+    }
     // 3) Finger
     if (fg.v >= 5) { f = Math.min(f, 0.6); out.noHard = true; why('down', `${fg.src}: ${fg.v}/10 – keine harten Fingerreize heute, Umfang deutlich runter.`); }
     else if (fg.v >= 3) { f = Math.min(f, 0.8); out.noHard = !!HARD[s.kind]; why('down', `${fg.src}: ${fg.v}/10 – Umfang −20 %, nichts steigern.`); }
@@ -141,15 +155,12 @@
       const k = clamp(1 - 0.7 * extra / rem, 0.6, 1);
       if (k < 0.97) { f = Math.min(f, f * k); why('down', `Diese Woche schon ${extra} Load zusätzlich zum Plan – der Rest der Woche wird ${k < 0.8 ? 'deutlich' : 'etwas'} kürzer.`); }
     }
-    // 8) Harte Fingerbelastungen der letzten 7 Tage – die eigentliche Risikogröße für Ringbänder und Gelenke
-    if (HARD[s.kind]) {
-      let done = 0, planned = 0;
-      for (let k = 1; k <= 7; k++) {
-        const dd = D.add(date, -k);
-        real().forEach(x => { if (x.date === dd) done += x.hi || 0; });
-        Plan.plannedOn(dd).forEach(p => { planned += p.hi || 0; });
-      }
-      if (done >= 10 && done > Math.max(planned * 1.4, planned + 6)) { f = Math.min(f, 0.85); why('down', `In den letzten 7 Tagen ${done} harte Fingerbelastungen statt geplant ${planned} – heute weniger harte Versuche, gleiche Qualität.`); }
+    // 8) Fingerlast in Punkten (js/fingerload.js): statisch und dynamisch getrennt – die eigentliche Risikogröße für Ringbänder und Gelenke.
+    //    Über der Grenze werden nur die betroffenen Blöcke gekürzt, nicht die ganze Einheit.
+    if (window.FL) {
+      const g = FL.guard(s, date, fg.v <= 2);
+      Object.keys(g.bf).forEach(i => { bf[i] = Math.min(1, bf[i] == null ? 1 : bf[i]) * g.bf[i]; });
+      g.reasons.forEach(t => why('down', t));
     }
     // 9) Gesamtlast: erst ein echter Spike (über 1,5) wird gekürzt. Zwischen 1,3 und 1,5 wird nur nicht weiter gesteigert.
     const pl = Plan.plannedLoad(s);
@@ -163,6 +174,8 @@
     }
     out.f = clamp(Math.round(f * 20) / 20, 0.5, 1.2);
     if (easyWeek && out.f > 1) out.f = 1;
+    if (easyWeek) Object.keys(bf).forEach(i => { if (bf[i] > 1) delete bf[i]; });
+    if (Object.keys(bf).length) out.bf = bf;
     return out;
   }
 
@@ -170,12 +183,12 @@
   function today(planId, date) {
     const s = Plan.findPlan(planId); if (!s) return null;
     const d = S().draft;
-    if (d && d.planId === planId && d.f != null) return Object.assign({ adapt: d.adapt || { f: d.f, reasons: [] } }, Plan.scale(s, d.f, { noHang: !!(d.adapt && d.adapt.noHang) }));
+    if (d && d.planId === planId && d.f != null) return Object.assign({ adapt: d.adapt || { f: d.f, reasons: [] } }, Plan.scale(s, d.f, { noHang: !!(d.adapt && d.adapt.noHang), bf: d.adapt && d.adapt.bf }));
     date = date || D.today();
     if (Plan.dateOf(s) !== date && !(d && d.planId === planId)) return s;       // nur für heute anpassen
     if (S().adaptOff[planId] || Store.sessionForPlan(planId)) return s;
     const a = factor(s, date);
-    return Object.assign({ adapt: a }, Plan.scale(s, a.f, { noHang: !!a.noHang }));
+    return Object.assign({ adapt: a }, Plan.scale(s, a.f, { noHang: !!a.noHang, bf: a.bf }));
   }
 
   // Vorschlag für die Hang-Last aus der letzten Einheit

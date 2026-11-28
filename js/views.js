@@ -162,8 +162,7 @@
         <div class="gd-counts">${counts.map(c => `<span class="gd gd-${c.g.k}"><i></i>${c.g.label} <b>${c.n}</b></span>`).join('')}</div>
         <p class="hint">Fortschritt entsteht durch viele Green Days hintereinander – nicht durch einzelne Heldensessions.</p></article>
       <article class="card"><header class="card-head"><h3>Finger am Morgen danach</h3><span class="meta">Schmerz 0–10</span></header><div id="ch-finger"></div></article>
-      <article class="card"><header class="card-head"><h3>Harte Fingerbelastungen</h3><span class="meta">pro Woche</span></header><div id="ch-hi"></div>
-        <p class="hint">Schwere Hang-Sätze und harte Boardversuche – mechanisch etwas anderes als ARC, deshalb getrennt gezählt.</p></article>
+      ${window.FL ? FL.card() : ''}
       <article class="card"><header class="card-head"><h3>Capacity-Kletterzeit</h3><span class="meta">Minuten pro Woche</span></header><div id="ch-cap"></div></article>
       <article class="card"><header class="card-head"><h3>Max Hang · Half Crimp</h3><span class="meta">${lastHang ? `+${kg(lastHang.y)} kg${bw ? ` · ${Math.round((bw + lastHang.y) / bw * 100)} % KG` : ''}` : 'Zusatzlast kg'}</span></header><div id="ch-hang"></div></article>
       <article class="card"><header class="card-head"><h3>Benchmarks</h3><button class="btn btn-ghost btn-sm" data-act="bench-add">＋ Eintragen</button></header>
@@ -188,7 +187,7 @@
       if (!items.some(i => i.y > 0)) { $(id, m).innerHTML = '<p class="empty">Noch keine Daten.</p>'; return; }
       Charts.bars($(id, m), { items, height: 130, label });
     };
-    sumBars('#ch-hi', 'hi', 'Harte Fingerbelastungen pro Woche'); sumBars('#ch-cap', 'capMin', 'Capacity-Minuten pro Woche');
+    if (window.FL) FL.paint(m); sumBars('#ch-cap', 'capMin', 'Capacity-Minuten pro Woche');
     const hp = [];
     S().sessions.slice().sort((a, b) => a.date < b.date ? -1 : 1).forEach(s => { const hc = (s.hangs || []).filter(h => h.grip === 'Half Crimp'); if (hc.length) hp.push({ x: D.fmt(s.date), y: Math.max.apply(null, hc.map(h => h.kg)), tip: D.fmt(s.date) + ' · RPE ' + hc[0].rpe }); });
     Charts.line($('#ch-hang', m), { points: hp, dots: true, height: 140, yMin: hp.length ? Math.floor(Math.min.apply(null, hp.map(p => p.y)) - 2.5) : 0, yMax: hp.length ? Math.ceil(Math.max.apply(null, hp.map(p => p.y)) + 2.5) : 1, fmt: v => String(Math.round(v * 100) / 100).replace('.', ',') + ' kg', label: 'Max-Hang-Zusatzlast' });
