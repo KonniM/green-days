@@ -286,8 +286,7 @@
     // Geschätzt aus den Sessions: Ausdauer-Arbeit, umgerechnet auf gleichen Pump (Ziel im Plan: 4/10).
     // Mehr Arbeit bei gleichem Pump = mehr Kapazität. Ohne Pump-Eintrag zählt die Arbeit, wie sie ist.
     const PUMP = 4, minF = (v) => num(v, 0) + ' min', rndF = (v) => num(v, 0) + ' Runden';
-    const capBase = {}, capP = [], w1 = Plan.weekAt(Plan.layout()[0].start), midN = (v) => Array.isArray(v) ? (v[0] + v[1]) / 2 : v;
-    if (w1) w1.week.sessions.forEach(q => q.blocks.forEach(b => { if (b.log === 'cap' && b.count) capBase[b.title] = b.count.unit === 'Runden' ? midN(b.count.n) * 40 / 60 : midN(b.count.n) * (b.count.sec || 0) / 60; }));
+    const capP = [], midN = (v) => Array.isArray(v) ? (v[0] + v[1]) / 2 : v;
     S().sessions.forEach(x => {
       if (x.kind === 'mobility' || !x.capMin) return;
       const pl = x.planId && Plan.findPlan(x.planId); if (!pl) return;
@@ -305,11 +304,12 @@
         const rb = pl.blocks.find(b => b.count && b.count.unit === 'Runden'), lb = pl.blocks.find(b => b.log === 'cap' && b.count && b.count.unit === 'Sätze');
         const cMin = rb ? (lb ? rounds * 40 / 60 : x.capMin) : 0, lMin = lb ? Math.max(0, x.capMin - cMin) : 0;
         const part = (blk, min) => {
-          const base = capBase[blk.title], k = Plan.logIdx(x, blk.title), br = x.blockRpe && k >= 0 ? x.blockRpe[k] : null, arc = /^ARC/.test(blk.title);
-          if (!base || min < 2) return;
+          const k = Plan.logIdx(x, blk.title), br = x.blockRpe && k >= 0 ? x.blockRpe[k] : null, arc = /^ARC/.test(blk.title);
+          if (min < 2) return;
+          const plan = blk.count.unit === 'Runden' ? midN(blk.count.n) * 40 / 60 : midN(blk.count.n) * (blk.count.sec || 0) / 60;   // was der Plan für diese Einheit vorsah
           const ref = blk.rpeT ? (blk.rpeT[0] + blk.rpeT[1]) / 2 : 5;
           const ef = br ? ref / br : x.pump != null ? (arc ? 2 : 4) / Math.max(1, x.pump) : 1;      // Ziel-Anstrengung ÷ deine Anstrengung
-          capP.push({ date: x.date, t: blk.title, v: min / base * Math.max(0.5, Math.min(1.3, ef)) * 100 });
+          capP.push({ date: x.date, t: blk.title, min, plan, ef: Math.max(0.5, Math.min(1.3, ef)) });
         };
         if (rb) part(rb, cMin); if (lb) part(lb, lMin);
       }
@@ -317,13 +317,16 @@
     });
     // Ein Punkt pro Einheit: der Schnitt aus deinem jeweils letzten Stand bei Circuits, ARC und Long Circuits.
     // So bewegt sich der Wert mit jeder eingetragenen Einheit, ohne zwischen den Wochentagen zu springen.
-    const capLast = {}; capP.sort(byDate);
+    // 100 % = deine erste eingetragene Einheit jeder Art bei Ziel-Anstrengung (nicht Plan-Woche 1 – da gab es die App bei dir noch nicht).
+    // War die erste Einheit stark verkürzt, gilt mindestens 70 % dessen, was der Plan dafür vorsah, damit spätere Werte nicht aufgebläht werden.
+    const capLast = {}, capBase = {}; capP.sort(byDate);
     capP.forEach((q, i) => {
-      capLast[q.t] = q.v;
+      if (capBase[q.t] == null) capBase[q.t] = Math.max(q.min, q.plan * 0.7);
+      capLast[q.t] = q.min / capBase[q.t] * q.ef * 100;
       if (capP[i + 1] && capP[i + 1].date === q.date) return;
       const vals = Object.keys(capLast).map(k => capLast[k]);
       put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: '%', fmt: (y) => num(y, 0) + ' %', pad: 10,
-        note: 'Ein Punkt pro eingetragener Einheit. 100 % ist die Ausdauer-Arbeit aus Plan-Woche 1 bei Ziel-Anstrengung. Jede Einheit wird an ihrer eigenen Art gemessen: Circuit-Runden, ARC-Minuten und Long-Circuit-Minuten jeweils im Verhältnis zu Woche 1, mal Ziel-Anstrengung durch deine Anstrengung (Block-RPE, sonst Pump). Dein Wert ist der Schnitt aus dem jeweils letzten Stand der drei Arten. Er steigt, wenn du mehr schaffst oder dasselbe leichter fällt; eine zu harte Einheit zählt weniger. Entlastungs- und Test-Wochen zählen nicht mit, weil sie absichtlich kürzer sind. Gilt für den Capacity-Block und ist ein Trend, kein Test – der Test ist der Benchmark-Circuit.' }, q.date, Math.round(vals.reduce((x, y) => x + y, 0) / vals.length));
+        note: 'Ein Punkt pro eingetragener Einheit. 100 % ist dein Start: die Ausdauer-Arbeit deiner ersten eingetragenen Einheit jeder Art bei Ziel-Anstrengung. Jede Einheit wird an ihrer eigenen Art gemessen: Circuit-Runden, ARC-Minuten und Long-Circuit-Minuten jeweils im Verhältnis zu deiner ersten Einheit dieser Art, mal Ziel-Anstrengung durch deine Anstrengung (Block-RPE, sonst Pump). War schon die erste Einheit zu hart, startet sie unter 100 %. Dein Wert ist der Schnitt aus dem jeweils letzten Stand der drei Arten. Er steigt, wenn du mehr schaffst oder dasselbe leichter fällt; eine zu harte Einheit zählt weniger. Entlastungs- und Test-Wochen zählen nicht mit, weil sie absichtlich kürzer sind. Gilt für den Capacity-Block und ist ein Trend, kein Test – der Test ist der Benchmark-Circuit.' }, q.date, Math.round(vals.reduce((x, y) => x + y, 0) / vals.length));
     });
     (S().benchmarks || []).forEach(b => { if (b.rounds != null) put('bench', 'Benchmark-Circuit', { short: 'Benchmark', unit: 'Runden', fmt: rndF, pad: 2, note: 'Dein Test: derselbe 40-s-Circuit bei gleichem Winkel, gleichen Griffen, gleichem Tempo. Hier zählt jede Runde direkt.' }, b.date, +b.rounds); });
     const ts = S().profile.trackingStart;
