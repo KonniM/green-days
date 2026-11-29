@@ -309,24 +309,27 @@
           const plan = blk.count.unit === 'Runden' ? midN(blk.count.n) * 40 / 60 : midN(blk.count.n) * (blk.count.sec || 0) / 60;   // was der Plan für diese Einheit vorsah
           const ref = blk.rpeT ? (blk.rpeT[0] + blk.rpeT[1]) / 2 : 5;
           const ef = br ? ref / br : x.pump != null ? (arc ? 2 : 4) / Math.max(1, x.pump) : 1;      // Ziel-Anstrengung ÷ deine Anstrengung
-          capP.push({ date: x.date, t: blk.title, min, plan, ef: Math.max(0.5, Math.min(1.3, ef)) });
+          capP.push({ date: x.date, t: blk.title, min, plan, ef: Math.max(0.7, Math.min(1.2, ef)) });
         };
         if (rb) part(rb, cMin); if (lb) part(lb, lMin);
       }
       if (rounds > 0 && !eased) put('se', 'Kraftausdauer (geschätzt)', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Geschätzt aus deinen Sessions: Runden der 40-s-Circuits, umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst, sonst mit deinem Pump. Mehr Runden bei gleicher Anstrengung heißt, du kannst Kraft öfter abrufen. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(rounds * eff(rTitle)));
     });
-    // Ein Punkt pro Einheit: der Schnitt aus deinem jeweils letzten Stand bei Circuits, ARC und Long Circuits.
-    // So bewegt sich der Wert mit jeder eingetragenen Einheit, ohne zwischen den Wochentagen zu springen.
-    // 100 % = deine erste eingetragene Einheit jeder Art bei Ziel-Anstrengung (nicht Plan-Woche 1 – da gab es die App bei dir noch nicht).
-    // War die erste Einheit stark verkürzt, gilt mindestens 70 % dessen, was der Plan dafür vorsah, damit spätere Werte nicht aufgebläht werden.
-    const capLast = {}, capBase = {}; capP.sort(byDate);
+    // Ein Wert, ein Punkt pro Einheit: der Schnitt aus deinem jeweils letzten Stand bei Circuits, ARC und Long Circuits.
+    // Die Linie beginnt erst, wenn jede Art einmal eingetragen ist (sonst fiele der Schnitt nur, weil eine neue Art dazukommt) –
+    // spätestens 10 Tage nach der ersten Einheit. Dieser erste vollständige Stand ist dein Start = 100 %.
+    const capLast = {}, capBase = {}, capKinds = {}; capP.sort(byDate);
+    const cph = Plan.layout().find(q => q.type === 'cap'), cw = cph ? Plan.weekAt(cph.start) : null;
+    if (cw) cw.week.sessions.forEach(q => q.blocks.forEach(b => { if (b.log === 'cap' && b.count && (b.count.unit === 'Runden' || b.count.unit === 'Sätze')) capKinds[b.title] = 1; }));
+    const need = Math.max(1, Object.keys(capKinds).length); let anchor = null;
     capP.forEach((q, i) => {
       if (capBase[q.t] == null) capBase[q.t] = Math.max(q.min, q.plan * 0.7);
       capLast[q.t] = q.min / capBase[q.t] * q.ef * 100;
       if (capP[i + 1] && capP[i + 1].date === q.date) return;
-      const vals = Object.keys(capLast).map(k => capLast[k]);
-      put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: '%', fmt: (y) => num(y, 0) + ' %', pad: 10,
-        note: 'Ein Punkt pro eingetragener Einheit. 100 % ist dein Start: die Ausdauer-Arbeit deiner ersten eingetragenen Einheit jeder Art bei Ziel-Anstrengung. Jede Einheit wird an ihrer eigenen Art gemessen: Circuit-Runden, ARC-Minuten und Long-Circuit-Minuten jeweils im Verhältnis zu deiner ersten Einheit dieser Art, mal Ziel-Anstrengung durch deine Anstrengung (Block-RPE, sonst Pump). War schon die erste Einheit zu hart, startet sie unter 100 %. Dein Wert ist der Schnitt aus dem jeweils letzten Stand der drei Arten. Er steigt, wenn du mehr schaffst oder dasselbe leichter fällt; eine zu harte Einheit zählt weniger. Entlastungs- und Test-Wochen zählen nicht mit, weil sie absichtlich kürzer sind. Gilt für den Capacity-Block und ist ein Trend, kein Test – der Test ist der Benchmark-Circuit.' }, q.date, Math.round(vals.reduce((x, y) => x + y, 0) / vals.length));
+      const vals = Object.keys(capLast).map(k => capLast[k]), avg = vals.reduce((x, y) => x + y, 0) / vals.length;
+      if (anchor == null) { if (vals.length < need && D.diff(q.date, capP[0].date) < 10) return; anchor = avg; }
+      put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: '%', fmt: (y) => num(y, 0) + ' %', pad: 10, cur: true,
+        note: 'Ein Wert, der sich mit jeder eingetragenen Einheit bewegt. 100 % ist dein Start: dein Stand, sobald Circuits, ARC und Long Circuits je einmal eingetragen sind. Danach wird jede Einheit mit deiner ersten Einheit derselben Art verglichen – geschaffte Runden oder Minuten, leicht korrigiert um die Anstrengung (Block-RPE, sonst Pump): dasselbe bei weniger Pump zählt etwas mehr, eine zu harte Einheit etwas weniger. Dein Wert ist der Schnitt aus dem letzten Stand der drei Arten. Entlastungs- und Test-Wochen zählen nicht mit. War deine erste Woche kürzer oder härter als geplant, fällt der erste Sprung größer aus – das ist dann Aufholen, kein reiner Fitnessgewinn. Gilt für den Capacity-Block und ist ein Trend, kein Test – der Test ist der Benchmark-Circuit.' }, q.date, Math.round(avg / anchor * 100));
     });
     (S().benchmarks || []).forEach(b => { if (b.rounds != null) put('bench', 'Benchmark-Circuit', { short: 'Benchmark', unit: 'Runden', fmt: rndF, pad: 2, note: 'Dein Test: derselbe 40-s-Circuit bei gleichem Winkel, gleichen Griffen, gleichem Tempo. Hier zählt jede Runde direkt.' }, b.date, +b.rounds); });
     const ts = S().profile.trackingStart;
@@ -342,12 +345,14 @@
       r.pts.sort(byDate);
       const ys = r.pts.map(q => q.y);
       r.first = ys[0]; r.last = ys[ys.length - 1]; r.best = r.down ? Math.min.apply(null, ys) : Math.max.apply(null, ys);
-      r.gain = r.down ? r.first - r.best : r.best - r.first;       // immer ≥ 0: Bestwert gegen den ersten Eintrag
+      r.gain = r.cur ? r.last - r.first : r.down ? r.first - r.best : r.best - r.first;       // Bestwert gegen den ersten Eintrag; bei laufenden Werten (cur) der aktuelle Stand gegen den Start
+      r.show = r.cur ? r.last : r.best;
     });
     const rank = (r) => { const i = IMP_FIRST.indexOf(r.id); return i < 0 ? 99 : i; };
     return out.sort((a, b) => rank(a) - rank(b) || b.pts.length - a.pts.length);
   }
-  const gainTxt = (r) => r.pts.length < 2 ? '<span class="meta">erster Eintrag</span>'
+  const gainTxt = (r) => r.pts.length < 2 ? `<span class="meta">${r.cur ? 'dein Startwert' : 'erster Eintrag'}</span>`
+    : r.cur && r.gain < 0 ? `<b class="dl dn">−${e(r.fmt(-r.gain))}</b>`
     : r.gain > 0 ? `<b class="dl up">${r.down ? '−' : '+'}${e(r.unit === 'Grad' ? num(r.gain, 1) + (r.gain === 1 ? ' Grad' : ' Grade') : r.fmt(r.gain))}</b>` : '<span class="meta">gehalten</span>';
   function spark(r) {
     const W = 100, H = 26, ys = r.pts.map(q => q.y), lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), n = ys.length;
@@ -362,9 +367,9 @@
     ui.imp = r.id;
     const val = (v) => e((r.long || r.fmt)(v));
     return `<article class="card" id="imp">${headC}
-        <p class="fx-val"><b>${val(r.best)}</b> ${e(r.label)}<span class="meta">${r.pts.length > 1 ? `Bestwert · ${gainTxt(r)} seit ${e(D.fmt(r.pts[0].date))}${r.last !== r.best ? ` · zuletzt ${val(r.last)}` : ''}` : 'erster Eintrag – ab dem zweiten siehst du die Linie'}</span></p>
+        <p class="fx-val"><b>${val(r.show)}</b> ${e(r.label)}<span class="meta">${r.pts.length > 1 ? (r.cur ? `Aktuell · ${gainTxt(r)} seit deinem Start am ${e(D.fmt(r.pts[0].date))}${r.best > r.last ? ` · Bestwert ${val(r.best)}` : ''}` : `Bestwert · ${gainTxt(r)} seit ${e(D.fmt(r.pts[0].date))}${r.last !== r.best ? ` · zuletzt ${val(r.last)}` : ''}`) : r.cur ? 'Dein Startwert. Ab der nächsten Einheit siehst du, wie er sich bewegt.' : 'erster Eintrag – ab dem zweiten siehst du die Linie'}</span></p>
         <div id="ch-imp"></div>
-        ${all.length > 1 ? `<div class="imp-grid">${all.map(x => `<button class="imp-tile" data-act="imp-pick" data-v="${e(x.id)}" aria-pressed="${x.id === r.id}"><span>${e(x.short || x.label)}</span><b>${e(x.fmt(x.best))}</b>${gainTxt(x)}${spark(x)}</button>`).join('')}</div>` : ''}
+        ${all.length > 1 ? `<div class="imp-grid">${all.map(x => `<button class="imp-tile" data-act="imp-pick" data-v="${e(x.id)}" aria-pressed="${x.id === r.id}"><span>${e(x.short || x.label)}</span><b>${e(x.fmt(x.show))}</b>${gainTxt(x)}${spark(x)}</button>`).join('')}</div>` : ''}
         <p class="hint">${r.note ? e(r.note) : r.down ? 'Weniger ist hier besser: die Linie soll fallen.' : 'Die Linie zeigt deinen besten Wert an jedem Tag mit Eintrag.'} Grün steht, wie weit dein Bestwert über dem ersten Eintrag liegt. Tippe auf einen Punkt für Datum und Wert.</p></article>`;
   }
   function paintImp(m) {
