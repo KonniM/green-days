@@ -116,8 +116,10 @@
         if (!b.count || !b.re || !(b.t === 'board' || b.log === 'cap')) return;
         const r0 = lastOf(pp[0], b.title); if (r0 == null) return;
         const tg = b.rpeT || s.rpe, r1 = lastOf(pp[1], b.title);
+        // ARC ist über die Intensität definiert: war es zu hart, bleibt die Dauer – geklettert wird leichter
+        if (r0 > tg[1] && tg[1] <= 3) { why('down', `${b.title}: letztes Mal RPE ${r0}, Ziel ${tg[0]}–${tg[1]} – das war zu hart für ARC. Gleiche Dauer, aber leichter klettern: größere Griffe oder flachere Wand, Pump höchstens 2/10.`, false); return; }
         if (r0 > tg[1]) { const k = r0 >= tg[1] + 2 ? 0.8 : 0.9; bf[i] = k; why('down', `${b.title}: letztes Mal RPE ${r0}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute −${Math.round((1 - k) * 100)} %.`, false); }
-        else if (r0 <= tg[0] && canUp) { const k = r1 != null && r1 <= tg[0] ? 1.15 : 1.1; bf[i] = k; why('up', `${b.title}: letztes Mal RPE ${r0}${k > 1.1 ? ' und davor auch am unteren Rand' : ''}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute +${Math.round((k - 1) * 100)} %.`); }
+        else if ((tg[1] <= 3 ? r0 < tg[0] : r0 <= tg[0]) && canUp) { /* ARC: RPE 2 ist das Ziel, kein Zeichen für „zu leicht“ */ const k = r1 != null && r1 <= tg[0] ? 1.15 : 1.1; bf[i] = k; why('up', `${b.title}: letztes Mal RPE ${r0}${k > 1.1 ? ' und davor auch am unteren Rand' : ''}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute +${Math.round((k - 1) * 100)} %.`); }
       });
     }
     // 3) Finger

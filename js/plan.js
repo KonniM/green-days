@@ -66,7 +66,7 @@
   const arc = (n, mins, o) => ({
     t: 'cap', title: 'ARC – sehr leichtes Dauerklettern', min: n * lo(mins) + (n - 1) * 4 + 2, ex: EX.arc, log: 'cap', rpeT: [2, 3],
     count: { n, unit: 'Sätze', sec: lo(mins) * 60 },
-    lines: [`${n} × ${rng(mins)} min fast durchgängig klettern, 4 min Satzpause`, 'Pump 0–2/10, RPE 2–3, keine schweren Einzelzüge', 'Board flach (20–25°), Traverse oder Wand mit großen Griffen. Grad höchstens {g:easy}.'].concat((o && o.lines) || []),
+    lines: [`${n} × ${rng(mins)} min fast durchgängig klettern, 4 min Satzpause`, 'Pump 0–2/10, RPE 2–3, keine schweren Einzelzüge', 'Board flach (20–25°), Traverse oder Wand mit großen Griffen. Grad höchstens {g:easy}.', 'So geht es: an der Wand bleiben – einen leichten Circuit in Schleife, eine Traverse oder leichte Boulder hoch und wieder abklettern. Auch gut: leichte Boulder ohne Pause hintereinander, abklettern statt abspringen und direkt zum nächsten gehen.', 'Steigt der Pump über 2–3/10: nicht aufhören, sondern leichter werden – größere Griffe, flachere Wand, an einem guten Griff ausschütteln. Du solltest danach noch einmal so lange klettern können.'].concat((o && o.lines) || []),
     timer: { label: 'ARC', prep: 15, work: lo(mins) * 60, rest: 240, reps: n, repName: 'Satz', workName: 'Klettern', repLabel: 'Sätze', note: `Plan: ${n} × ${rng(mins)} min.` },
     re: (f) => arc(n, scaleN(mins, f), o)
   });
