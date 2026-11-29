@@ -267,7 +267,7 @@
   // Jeder Messwert bekommt seine eigene Linie in seiner eigenen Einheit (keine gemischten Achsen):
   // härtester Boulder, jede Last aus dem Gewichts-Log, die Dehn-Messwerte. Ein Punkt pro Tag mit Eintrag.
   const IMP_NAME = { 'Half Crimp': 'Max Hang' };
-  const IMP_FIRST = ['grade', 'w:Half Crimp', 'w:Weighted Pull-up', 'cap:arc', 'cap:long', 'se', 'bench', 'load', 'flex-pancake', 'flex-split'];
+  const IMP_FIRST = ['grade', 'w:Half Crimp', 'w:Weighted Pull-up', 'cap', 'se', 'bench', 'load', 'flex-pancake', 'flex-split'];
   const byDate = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
   function impSeries() {
     const out = [], day = {};
@@ -286,6 +286,8 @@
     // Geschätzt aus den Sessions: Ausdauer-Arbeit, umgerechnet auf gleichen Pump (Ziel im Plan: 4/10).
     // Mehr Arbeit bei gleichem Pump = mehr Kapazität. Ohne Pump-Eintrag zählt die Arbeit, wie sie ist.
     const PUMP = 4, minF = (v) => num(v, 0) + ' min', rndF = (v) => num(v, 0) + ' Runden';
+    const capBase = {}, capW = {}, w1 = Plan.weekAt(Plan.layout()[0].start), midN = (v) => Array.isArray(v) ? (v[0] + v[1]) / 2 : v;
+    if (w1) w1.week.sessions.forEach(q => q.blocks.forEach(b => { if (b.log === 'cap' && b.count) capBase[b.title] = b.count.unit === 'Runden' ? midN(b.count.n) * 40 / 60 : midN(b.count.n) * (b.count.sec || 0) / 60; }));
     S().sessions.forEach(x => {
       if (x.kind === 'mobility' || !x.capMin) return;
       const pl = x.planId && Plan.findPlan(x.planId); if (!pl) return;
@@ -295,15 +297,26 @@
       const eff = (title) => { const k = Plan.logIdx(x, title), br = x.blockRpe && k >= 0 ? x.blockRpe[k] : null; return br ? 5 / Math.max(3, Math.min(9, br)) : PUMP / Math.max(2, Math.min(8, x.pump == null ? PUMP : x.pump)); };
       let rounds = 0, rTitle = null;
       pl.blocks.forEach(b => { if (b.count && b.count.unit === 'Runden') { const n = cntOf(b.title); if (n != null) { rounds += n; rTitle = b.title; } } });
-      // Dauerklettern: nur Einheiten mit ARC oder Long Circuits, jede Art als eigene Linie – ARC wird mit ARC verglichen, Long Circuits mit Long Circuits
-      const lb = pl.blocks.find(b => b.log === 'cap' && b.count && b.count.unit === 'Sätze');
-      if (lb) {
-        const long = Math.max(0, x.capMin - rounds * 40 / 60), arc = /^ARC/.test(lb.title);
-        if (long >= 3) put(arc ? 'cap:arc' : 'cap:long', arc ? 'ARC-Minuten (geschätzt)' : 'Long-Circuit-Minuten (geschätzt)', { short: arc ? 'ARC' : 'Long Circuits', unit: 'min', fmt: minF, pad: 3,
-          note: (arc ? 'Deine ARC-Minuten pro Einheit' : 'Deine Minuten in den Long Circuits pro Einheit') + ', umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst (Minuten × 5 ÷ RPE), sonst mit deinem Pump (Minuten × 4 ÷ Pump). Mehr Minuten bei gleicher Anstrengung heißt mehr Kapazität. Verglichen wird nur dieselbe Art von Einheit. Das ist ein Trend, kein Test.' }, x.date, Math.round(long * eff(lb.title)));
+      // Kapazität als EIN Wert: jede Einheit wird an ihrem eigenen Startwert aus Plan-Woche 1 gemessen (Circuits an Circuits,
+      // ARC an ARC, Long Circuits an Long Circuits) und mit der Anstrengung verrechnet. So passen Montag, Mittwoch und Freitag zusammen.
+      const ph = Plan.layout().find(q => q.id === pl.phaseId);
+      const pw = Plan.weekAt(pl.baseDate), eased = pw && (pw.week.deload || pw.week.test);   // Entlastungs- und Test-Wochen sind absichtlich kürzer: nicht werten
+      if (ph && ph.type === 'cap' && !eased) {
+        const rb = pl.blocks.find(b => b.count && b.count.unit === 'Runden'), lb = pl.blocks.find(b => b.log === 'cap' && b.count && b.count.unit === 'Sätze');
+        const cMin = rb ? (lb ? rounds * 40 / 60 : x.capMin) : 0, lMin = lb ? Math.max(0, x.capMin - cMin) : 0;
+        const part = (blk, min) => {
+          const base = capBase[blk.title], k = Plan.logIdx(x, blk.title), br = x.blockRpe && k >= 0 ? x.blockRpe[k] : null, arc = /^ARC/.test(blk.title);
+          if (!base || min < 2) return;
+          const ref = blk.rpeT ? (blk.rpeT[0] + blk.rpeT[1]) / 2 : 5;
+          const ef = br ? ref / br : x.pump != null ? (arc ? 2 : 4) / Math.max(1, x.pump) : 1;      // Ziel-Anstrengung ÷ deine Anstrengung
+          const mon = D.monday(x.date); (capW[mon] = capW[mon] || []).push(min / base * Math.max(0.5, Math.min(1.3, ef)) * 100);
+        };
+        if (rb) part(rb, cMin); if (lb) part(lb, lMin);
       }
       if (rounds > 0) put('se', 'Kraftausdauer (geschätzt)', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Geschätzt aus deinen Sessions: Runden der 40-s-Circuits, umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst, sonst mit deinem Pump. Mehr Runden bei gleicher Anstrengung heißt, du kannst Kraft öfter abrufen. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(rounds * eff(rTitle)));
     });
+    Object.keys(capW).forEach(mon => { const v = capW[mon]; put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: '%', fmt: (y) => num(y, 0) + ' %', pad: 10, weekly: true,
+      note: 'Ein Wert pro Woche. 100 % ist die Ausdauer-Arbeit aus Plan-Woche 1 bei Ziel-Anstrengung. Jede Einheit wird an ihrer eigenen Art gemessen: Circuit-Runden, ARC-Minuten und Long-Circuit-Minuten jeweils im Verhältnis zu Woche 1, mal Ziel-Anstrengung durch deine Anstrengung (Block-RPE, sonst Pump). Der Wochenwert ist der Schnitt deiner Einheiten. Er steigt, wenn du mehr schaffst oder dasselbe leichter fällt. Eine zu harte Einheit zählt weniger. Entlastungs- und Test-Wochen zählen nicht mit, weil sie absichtlich kürzer sind. Gilt für den Capacity-Block und ist ein Trend, kein Test – der Test ist der Benchmark-Circuit.' }, mon, Math.round(v.reduce((a, y) => a + y, 0) / v.length)); });
     (S().benchmarks || []).forEach(b => { if (b.rounds != null) put('bench', 'Benchmark-Circuit', { short: 'Benchmark', unit: 'Runden', fmt: rndF, pad: 2, note: 'Dein Test: derselbe 40-s-Circuit bei gleichem Winkel, gleichen Griffen, gleichem Tempo. Hier zählt jede Runde direkt.' }, b.date, +b.rounds); });
     const ts = S().profile.trackingStart;
     if (ts && S().sessions.some(x => x.kind !== 'mobility')) for (let sun = D.add(D.monday(ts), 6); sun <= D.add(D.monday(D.today()), 6); sun = D.add(sun, 7)) {
@@ -347,7 +360,7 @@
     const host = $('#ch-imp', m); if (!host) return;
     const r = impSeries().find(x => x.id === ui.imp); if (!r) return;
     const ys = r.pts.map(q => q.y), lo = Math.floor(Math.min.apply(null, ys) - r.pad), hi = Math.ceil(Math.max.apply(null, ys) + r.pad);
-    Charts.line(host, { points: r.pts.map(q => ({ x: D.fmt(q.date), y: q.y })), dots: true, height: 160, yMin: lo, yMax: hi, ticks: r.step ? [lo, Math.round((lo + hi) / 2), hi] : null, fmt: r.fmt, axisFmt: r.unit === 'Runden' || r.unit === 'min' ? (v) => num(v, 0) : null, label: r.label + ' über die Zeit' });
+    Charts.line(host, { points: r.pts.map(q => ({ x: D.fmt(q.date), y: q.y, tip: r.weekly ? 'Woche ab ' + D.fmt(q.date) : null })), dots: true, height: 160, yMin: lo, yMax: hi, ticks: r.step ? [lo, Math.round((lo + hi) / 2), hi] : null, fmt: r.fmt, axisFmt: r.unit === 'Runden' || r.unit === 'min' || r.unit === '%' ? (v) => num(v, 0) : null, label: r.label + ' über die Zeit' });
   }
   A['imp-pick'] = (el) => { ui.imp = el.dataset.v; const c = el.closest('#imp'), box = c.parentNode; c.outerHTML = impCard(); $('#imp', box).style.animation = 'none'; paintImp(box); };
 
@@ -404,5 +417,5 @@
   }
 
   window.Goals = { cur, list: GOALS, pct: (id) => { const c = cur(id); return c ? goalPct(c) : 0; }, card: goalCard };
-  window.Progress = { todayCards, facts, profile };
+  window.Progress = { todayCards, facts, profile, series: impSeries };
 })();
