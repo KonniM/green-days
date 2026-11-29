@@ -267,7 +267,7 @@
   // Jeder Messwert bekommt seine eigene Linie in seiner eigenen Einheit (keine gemischten Achsen):
   // härtester Boulder, jede Last aus dem Gewichts-Log, die Dehn-Messwerte. Ein Punkt pro Tag mit Eintrag.
   const IMP_NAME = { 'Half Crimp': 'Max Hang' };
-  const IMP_FIRST = ['grade', 'w:Half Crimp', 'w:Weighted Pull-up', 'cap', 'se', 'bench', 'load', 'flex-pancake', 'flex-split'];
+  const IMP_FIRST = ['grade', 'w:Half Crimp', 'w:Weighted Pull-up', 'cap:arc', 'cap:long', 'se', 'bench', 'load', 'flex-pancake', 'flex-split'];
   const byDate = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
   function impSeries() {
     const out = [], day = {};
@@ -288,14 +288,21 @@
     const PUMP = 4, minF = (v) => num(v, 0) + ' min', rndF = (v) => num(v, 0) + ' Runden';
     S().sessions.forEach(x => {
       if (x.kind === 'mobility' || !x.capMin) return;
-      const pl = x.planId && Plan.findPlan(x.planId); let rounds = 0, ri = null;
-      if (pl && x.counts) pl.blocks.forEach((b, i) => { if (b.count && b.count.unit === 'Runden' && x.counts[i] != null) { rounds += +x.counts[i] || 0; ri = i; } });
+      const pl = x.planId && Plan.findPlan(x.planId); if (!pl) return;
+      // Zuordnung über den Blocknamen, den das Log gespeichert hat
+      const cntOf = (title) => { const k = Plan.logIdx(x, title); return k >= 0 && x.counts && x.counts[k] != null ? +x.counts[k] || 0 : null; };
       // gleiche Anstrengung: der RPE, den du für den Block eingetragen hast (Bezug 5), sonst dein Pump (Bezug 4)
-      const eff = (i) => { const br = x.blockRpe && i != null && i >= 0 ? x.blockRpe[i] : null; return br ? 5 / Math.max(3, Math.min(9, br)) : PUMP / Math.max(2, Math.min(8, x.pump == null ? PUMP : x.pump)); };
-      const li = pl ? pl.blocks.findIndex(b => b.log === 'cap' && b.count && b.count.unit === 'Sätze') : -1;
-      const long = Math.max(0, x.capMin - rounds * 40 / 60);
-      if (long >= 3) put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: 'min', fmt: minF, pad: 3, note: 'Geschätzt aus deinen Sessions: Minuten in Long Circuits und ARC, umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst (Minuten × 5 ÷ RPE), sonst mit deinem Pump (Minuten × 4 ÷ Pump). Mehr Minuten bei gleicher Anstrengung heißt mehr Kapazität. Das ist ein Trend, kein Test.' }, x.date, Math.round(long * eff(li)));
-      if (rounds > 0) put('se', 'Kraftausdauer (geschätzt)', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Geschätzt aus deinen Sessions: Runden der 40-s-Circuits, umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst, sonst mit deinem Pump. Mehr Runden bei gleicher Anstrengung heißt, du kannst Kraft öfter abrufen. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(rounds * eff(ri)));
+      const eff = (title) => { const k = Plan.logIdx(x, title), br = x.blockRpe && k >= 0 ? x.blockRpe[k] : null; return br ? 5 / Math.max(3, Math.min(9, br)) : PUMP / Math.max(2, Math.min(8, x.pump == null ? PUMP : x.pump)); };
+      let rounds = 0, rTitle = null;
+      pl.blocks.forEach(b => { if (b.count && b.count.unit === 'Runden') { const n = cntOf(b.title); if (n != null) { rounds += n; rTitle = b.title; } } });
+      // Dauerklettern: nur Einheiten mit ARC oder Long Circuits, jede Art als eigene Linie – ARC wird mit ARC verglichen, Long Circuits mit Long Circuits
+      const lb = pl.blocks.find(b => b.log === 'cap' && b.count && b.count.unit === 'Sätze');
+      if (lb) {
+        const long = Math.max(0, x.capMin - rounds * 40 / 60), arc = /^ARC/.test(lb.title);
+        if (long >= 3) put(arc ? 'cap:arc' : 'cap:long', arc ? 'ARC-Minuten (geschätzt)' : 'Long-Circuit-Minuten (geschätzt)', { short: arc ? 'ARC' : 'Long Circuits', unit: 'min', fmt: minF, pad: 3,
+          note: (arc ? 'Deine ARC-Minuten pro Einheit' : 'Deine Minuten in den Long Circuits pro Einheit') + ', umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst (Minuten × 5 ÷ RPE), sonst mit deinem Pump (Minuten × 4 ÷ Pump). Mehr Minuten bei gleicher Anstrengung heißt mehr Kapazität. Verglichen wird nur dieselbe Art von Einheit. Das ist ein Trend, kein Test.' }, x.date, Math.round(long * eff(lb.title)));
+      }
+      if (rounds > 0) put('se', 'Kraftausdauer (geschätzt)', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Geschätzt aus deinen Sessions: Runden der 40-s-Circuits, umgerechnet auf gleiche Anstrengung: mit dem RPE, den du für den Block einträgst, sonst mit deinem Pump. Mehr Runden bei gleicher Anstrengung heißt, du kannst Kraft öfter abrufen. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(rounds * eff(rTitle)));
     });
     (S().benchmarks || []).forEach(b => { if (b.rounds != null) put('bench', 'Benchmark-Circuit', { short: 'Benchmark', unit: 'Runden', fmt: rndF, pad: 2, note: 'Dein Test: derselbe 40-s-Circuit bei gleichem Winkel, gleichen Griffen, gleichem Tempo. Hier zählt jede Runde direkt.' }, b.date, +b.rounds); });
     const ts = S().profile.trackingStart;

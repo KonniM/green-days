@@ -453,8 +453,8 @@
   }
   function postEdit(v) {
     const pl = v.planId ? Plan.findPlan(v.planId) : null, pre = {};
-    (v.hangs || []).forEach(h => { if (h.block != null) pre[h.block] = h; });
-    const blocks = pl ? Plan.counts(pl).filter(rated).map(c => field(c.title, `<label class="brpe"><span>Wie anstrengend war dieser Block?</span>${rpeSel('brpe_' + c.i, (v.blockRpe || {})[c.i])}</label>`)).join('') + hangRows(pl, null, v.date, pre) : blockNotes(v);
+    if (pl) (v.hangs || []).forEach(h => { const i = h.title ? pl.blocks.findIndex(b => b.title === h.title) : h.block; if (i != null && i >= 0) pre[i] = h; });
+    const blocks = pl ? Plan.counts(pl).filter(rated).map(c => field(c.title, `<label class="brpe"><span>Wie anstrengend war dieser Block?</span>${rpeSel('brpe_' + c.i, (v.blockRpe || {})[Plan.logIdx(v, c.title)])}</label>`)).join('') + hangRows(pl, null, v.date, pre) : blockNotes(v);
     return `<div class="form" id="post" data-mode="edit"${pl ? ` data-plan="${e(v.planId)}"` : ''}>
       ${v.planId ? '' : `${field('Titel', `<input type="text" name="title" value="${e(v.title || '')}">`)}${field('Datum', `<input type="date" name="date" value="${v.date}" max="${D.today()}">`)}`}
       <div class="grid2">${field('Climbs', `<input type="number" name="climbs" min="0" max="300" value="${v.climbs == null ? '' : v.climbs}" inputmode="numeric">`)}${field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minutes || ''}" inputmode="numeric">`)}</div>
@@ -576,7 +576,7 @@
       const s = Plan.findPlan(el.dataset.plan), f = r.f;
       const log = Store.addSession({ date: f.date || Plan.dateOf(s), planId: s.planId, title: s.title, kind: s.kind, minutes: r.minutes, minSrc: r.src, rpe: f.rpe, rpePlan: s.rpe, climbs: r.climbs, counts: r.cnt, pump: f.pump, fingerEnd: f.fingerEnd,
         hi: hiFor(s, r, r.hangsNew.length ? r.hangsNew : null, f.date || Plan.dateOf(s)), grades: r.grades, tries: r.tries, capMin: r.e.capMin, adaptF: 1, adaptT: false, late: true,
-        board: f.board, improved: f.improved, learned: f.learned, why: f.why, hangs: r.hangsNew, blockRpe: r.brpe, color: null });
+        board: f.board, improved: f.improved, learned: f.learned, why: f.why, hangs: r.hangsNew, blockRpe: r.brpe, bt: Plan.titles(s), color: null });
       Adapt.learnFrom(log, r.e); if (window.Grades) Grades.learn(r.grades, log.date); Store.save();
       closeSheet(w); render(); toast(`Nachgetragen für ${D.fmt(log.date, { weekday: 'long' })} · Load ${Store.sessionLoad(log)}.`);
     },
@@ -627,7 +627,7 @@
       d.hangs = (d.hangs || []).concat(r.hangsNew);
       const log = Store.addSession({ date: d.date, planId: d.planId, title: d.title, kind: d.kind, minutes: r.minutes, minSrc: r.src, rpe: f.rpe, rpePlan: s.rpe, climbs: r.climbs, counts: r.cnt, pump: f.pump, fingerEnd: f.fingerEnd,
         hi: hiFor(s, r, d.hangs, d.date), grades: r.grades, tries: r.tries, capMin: Math.max(r.e.capMin, Math.round((d.capSec || 0) / 60)), adaptF: d.f == null ? 1 : d.f, adaptT: !!(d.adapt && d.adapt.transient),
-        board: f.board, improved: f.improved, learned: f.learned, why: f.why, pre: d.pre, goal: d.goal, hangs: d.hangs, blockRpe: r.brpe, color: null });
+        board: f.board, improved: f.improved, learned: f.learned, why: f.why, pre: d.pre, goal: d.goal, hangs: d.hangs, blockRpe: r.brpe, bt: Plan.titles(s), color: null });
       Adapt.learnFrom(log, r.e); if (window.Grades) Grades.learn(r.grades, log.date);
       S().draft = null; Store.save(); renderSession(); nav('today');
       toast(`Gespeichert · Load ${Store.sessionLoad(log)}. Ob es ein Green Day war, zeigt die nächste Session.`);
@@ -655,12 +655,15 @@
         const pl = Plan.findPlan(old.planId); let hs = (old.hangs || []).slice();
         if (pl) pl.blocks.forEach((b, i) => {
           if (b.log !== 'hang' || !b.hang) return;
-          const ex = hs.filter(h => h.block === i), last = ex[ex.length - 1], nw = r.hangsNew.find(h => h.block === i);
-          if (!nw) { hs = hs.filter(h => h.block !== i); return; }
+          const mine = (h) => h.title ? h.title === b.title : h.block === i;
+          const ex = hs.filter(mine), last = ex[ex.length - 1], nw = r.hangsNew.find(h => h.block === i);
+          if (!nw) { hs = hs.filter(h => !mine(h)); return; }
           if (last && last.kg === nw.kg && last.rpe === nw.rpe) return;
-          hs = hs.filter(h => h.block !== i).concat([Object.assign({}, nw, { sets: last && last.sets ? last.sets : nw.sets })]);
+          hs = hs.filter(h => !mine(h)).concat([Object.assign({}, nw, { sets: last && last.sets ? last.sets : nw.sets })]);
         });
-        patch.hangs = hs; patch.blockRpe = r.brpe;
+        // Block-RPE unter der Position speichern, die dieses Log für den Block kennt
+        const br = {}; if (pl) Object.keys(r.brpe).forEach(i => { const b = pl.blocks[i], k = b ? Plan.logIdx(old, b.title) : -1; br[k >= 0 ? k : i] = r.brpe[i]; });
+        patch.hangs = hs; patch.blockRpe = br;
       }
       if (window.Grades && (Grades.has(r.grades, r.tries) || Grades.has(old.grades, old.tries))) { patch.grades = r.grades; patch.tries = r.tries; if (Grades.has(r.grades, r.tries)) { patch.hi = Grades.hiOf(r.grades, r.tries, patch.date || old.date) + Loads.hiFromHangs(old.hangs); Grades.learn(r.grades, patch.date || old.date); } }
       Store.updateSession(el.dataset.id, patch); $$('.sheet-wrap').forEach(closeSheet); render(); toast('Aktualisiert.');

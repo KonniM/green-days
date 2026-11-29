@@ -633,5 +633,13 @@
   // Zählbare Blöcke einer Session: was im Log abgefragt wird.
   const counts = (s) => s.blocks.map((b, i) => b.count ? { i, title: b.title, unit: b.count.unit, plan: Math.round(mid(b.count.n)), range: rng(b.count.n), sec: b.count.sec || 0, t: b.t } : null).filter(Boolean);
 
-  window.Plan = { PHASES, KINDS, EX, RT, ROUTINE_GOALS, GOAL_TITLES, scale, counts, layout, weekAt, plannedOn, findPlan, dateOf, plannedLoad, plannedWeekLoad, end, reset() { cache = null; weekCache = {}; } };
+  // Ein Log merkt sich die Namen seiner Blöcke (bt). So bleiben Zahlen, RPE und Gewichte dem richtigen Block zugeordnet,
+  // auch wenn sich der Plan später ändert und Blöcke ihre Position wechseln. Alte Logs ohne Namen: Position im heutigen Plan.
+  const titles = (s) => { const o = {}; s.blocks.forEach((b, i) => { if (b.count || b.log) o[i] = b.title; }); return o; };
+  function logIdx(x, title) {
+    if (x && x.bt) { const k = Object.keys(x.bt).find(i => x.bt[i] === title); return k == null ? -1 : +k; }
+    const pl = x && x.planId ? findPlan(x.planId) : null;
+    return pl ? pl.blocks.findIndex(b => b.title === title) : -1;
+  }
+  window.Plan = { PHASES, KINDS, EX, RT, ROUTINE_GOALS, GOAL_TITLES, titles, logIdx, scale, counts, layout, weekAt, plannedOn, findPlan, dateOf, plannedLoad, plannedWeekLoad, end, reset() { cache = null; weekCache = {}; } };
 })();

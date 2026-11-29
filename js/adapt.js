@@ -110,7 +110,7 @@
     const bf = {};
     if (same.length) {
       const pp = [same[0], same[1]].map(x => x && x.blockRpe ? { x, pl: Plan.findPlan(x.planId) } : null);
-      const lastOf = (q, title) => { if (!q || !q.pl) return null; const j = q.pl.blocks.findIndex(b => b.title === title); return j >= 0 && q.x.blockRpe[j] != null ? q.x.blockRpe[j] : null; };
+      const lastOf = (q, title) => { if (!q || !q.pl) return null; const j = Plan.logIdx(q.x, title); return j >= 0 && q.x.blockRpe[j] != null ? q.x.blockRpe[j] : null; };
       const canUp = !easyWeek && fg.v <= 2 && (a0.ratio == null || a0.ratio <= 1.3) && same[0].color !== 'orange' && same[0].color !== 'red' && same[0].color !== 'black';
       s.blocks.forEach((b, i) => {
         if (!b.count || !b.re || !(b.t === 'board' || b.log === 'cap')) return;

@@ -42,9 +42,9 @@
   function derive(x) {
     const o = zero(); if (!x || x.kind === 'mobility') return o;
     const pl = x.planId ? Plan.findPlan(x.planId) : null, logged = {};
-    (x.hangs || []).forEach(h => { const t = typeOf(h); if (h.block != null) logged[h.block] = 1; if (t) o[t] += (h.sets || 1) * W(h.rpe); });
+    (x.hangs || []).forEach(h => { const t = typeOf(h); if (h.title) logged['t:' + h.title] = 1; else if (h.block != null) logged[h.block] = 1; if (t) o[t] += (h.sets || 1) * W(h.rpe); });
     // geplante Finger-Blöcke ohne Eintrag gelten als gemacht wie geplant
-    if (pl) pl.blocks.forEach((b, i) => { if (logged[i]) return; const p = blockPlan(b); if (p) o[p.t] += p.pts; });
+    if (pl) pl.blocks.forEach((b, i) => { if (logged['t:' + b.title] || logged[i]) return; const p = blockPlan(b); if (p) o[p.t] += p.pts; });
     const bt = DYN_KIND[x.kind] ? 'expl' : 'boul';
     if (window.Grades && Grades.has(x.grades, x.tries)) {
       const L = Grades.level(x.date); let n = x.tries || 0;
