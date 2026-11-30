@@ -25,7 +25,13 @@
   const rate = (p) => { const lv = level(p); return `<div class="tt-lv" role="group" aria-label="Wie sicher sitzt es?">${LV.map((t, i) => `<button type="button" data-act="skill-lv" data-id="${e(p.id)}" data-v="${i + 1}" aria-checked="${lv === i + 1}">${t}</button>`).join('')}</div>`; };
   function pointHTML(p, full) {
     const c = clipOf(p);
-    return `<div class="tt-point"><b>${e(p.name_de)}</b><p>${e(p.cue_de)}</p>${full ? `<p class="tt-check">Stimmt, wenn: ${e(p.check_de)}</p>${rate(p)}${c ? `<details class="tt-vid"><summary>▶ Video</summary>${clipHTML(c, 'clip-sm')}</details>` : ''}` : ''}</div>`;
+    // Details zum Perfektionieren: Feinheiten (Basis → Feinschliff), typische Fehler mit Sofort-Korrektur, Video
+    const fine = p.fine_de || [], errs = p.errors_de || [];
+    const det = full && (fine.length || errs.length || c) ? `<details class="tt-det"><summary>Details</summary>
+      ${fine.length ? `<h4 class="tt-h">Feinheiten</h4><ol class="tt-fine">${fine.map(x => `<li>${e(x)}</li>`).join('')}</ol>` : ''}
+      ${errs.length ? `<h4 class="tt-h">Typische Fehler</h4>${errs.map(x => `<div class="tt-err"><span>${e(x.sign_de)}</span><span>→ ${e(x.fix_de)}</span></div>`).join('')}` : ''}
+      ${c ? `<h4 class="tt-h">Video</h4>${clipHTML(c, 'clip-sm')}` : ''}</details>` : '';
+    return `<div class="tt-point"><b>${e(p.name_de)}</b><p>${e(p.cue_de)}</p>${full ? `<p class="tt-check">Stimmt, wenn: ${e(p.check_de)}</p>${rate(p)}${det}` : ''}</div>`;
   }
   const themeHTML = (t) => `<p class="lead">${e(t.one_de)}</p>${t.points.map(p => pointHTML(p, true)).join('')}`;
   A['tt-open'] = (el) => { const t = themeOf(el.dataset.id); if (t) sheet(t.name_de, themeHTML(t), { tall: true }); };

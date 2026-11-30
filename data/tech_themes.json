@@ -1,46 +1,890 @@
 {
-  "themes": [
-    { "id": "foundations", "name_de": "Grundlagen & Füße", "one_de": "Füße und Körperposition – die Basis für jeden Zug.", "points": [
-      { "id": "tp-tritte", "name_de": "Präzise, leise Tritte", "skills": ["praezise-leise-tritte", "kantenwahl-und-zehendruck"], "cue_de": "Jeden Fuß einmal und lautlos setzen, mit der passenden Kante. Der Blick bleibt am Tritt, bis er belastet ist.", "check_de": "Der Fuß bewegt sich nach dem Aufsetzen nicht mehr." },
-      { "id": "tp-arme", "name_de": "Lange Arme", "skills": ["gestreckte-arme"], "cue_de": "An gestreckten Armen hängen, während du die Füße setzt. Gebeugt wird erst für den Zug.", "check_de": "Die Unterarme pumpen langsamer." },
-      { "id": "tp-huefte", "name_de": "Hüfte eindrehen", "skills": ["hueftposition-offen-geschlossen", "drop-knee", "backstep-aussenkante"], "cue_de": "Vor weiten Zügen auf die Außenkante gehen oder das Knie eindrehen, damit die Hüfte an die Wand kommt.", "check_de": "Der Zielgriff ist mit fast gestrecktem Haltearm erreichbar." },
-      { "id": "tp-flagge", "name_de": "Flaggen statt umtreten", "skills": ["flagging"], "cue_de": "Drehst du weg, ein Bein gestreckt als Gegengewicht zur Seite oder nach hinten.", "check_de": "Die Greifhand kann kurz über dem Griff schweben, ohne dass du wegdrehst." },
-      { "id": "tp-highstep", "name_de": "Hoch antreten, aufstehen", "skills": ["rockover-high-step"], "cue_de": "Gewicht ganz über den hohen Fuß schieben und aus dem Bein aufstehen, nicht mit den Armen ziehen.", "check_de": "Der untere Fuß löst sich von selbst." },
-      { "id": "tp-zugrichtung", "name_de": "Zugrichtung", "skills": ["zugrichtung-und-gegendruck"], "cue_de": "Körper und Füße so stellen, dass du jeden Griff in seiner besten Richtung belastest. Seitgriffe gegen einen Fuß drücken.", "check_de": "Der Griff fühlt sich deutlich besser an als frontal." }
-    ] },
-    { "id": "tension", "name_de": "Spannung & Steilwand", "one_de": "Im Steilen hält dich der Körper, nicht nur die Finger.", "points": [
-      { "id": "tp-fuesse-ziehen", "name_de": "Füße ziehen", "skills": ["koerperspannung-ueber-die-fuesse", "toe-screwing", "anchoring", "small-box"], "cue_de": "Zehe hinter die höchste Stelle des Tritts, eindrehen und den Tritt heranziehen – vor allem, wenn die Hand loslässt.", "check_de": "Die Füße bleiben beim Greifen stehen." },
-      { "id": "tp-hooks", "name_de": "Hooks aktiv", "skills": ["heel-hook", "toe-hook", "bicycle-und-klemmen"], "cue_de": "Ferse oder Fußrücken nicht nur ablegen, sondern ziehen: beim Heel mit Beinbeuger und Gesäß, beim Toe Zehen zum Schienbein.", "check_de": "Die Haltehand wird leichter." },
-      { "id": "tp-kneebar", "name_de": "Kneebars nutzen", "skills": ["kneebar"], "cue_de": "Wo Knie und Fuß zwischen zwei Strukturen passen, verkeilen und die Arme ausschütteln.", "check_de": "Eine Hand lässt sich lösen, ohne dass du absinkst." },
-      { "id": "tp-cutloose", "name_de": "Füße kommen: zurück auf die Wand", "skills": ["cut-loose-und-wiederaufsetzen"], "cue_de": "Kommen die Füße, Spannung halten, einmal schwingen lassen und gezielt wieder auf einen Tritt setzen.", "check_de": "Ein Schwung, ein Aufsetzer – kein zweites Pendeln." },
-      { "id": "tp-schulter", "name_de": "Schultern aktiv", "skills": ["schulter-und-lat-engagement"], "cue_de": "Schultern nach hinten-unten, bevor du ziehst. Du hängst in den Muskeln, nicht in den Gelenken.", "check_de": "Die Schulter bleibt beim Anziehen tief." },
-      { "id": "tp-griff", "name_de": "Griff zuerst setzen", "skills": ["griff-setup-pregrip-daumen", "sloper-handgelenk-ellbogen"], "cue_de": "Hand schon im Flug formen, Finger sortieren, Daumen dazu, erst dann belasten. Am Sloper Handgelenk und Ellbogen tief.", "check_de": "Kein Nachfassen nach dem ersten Kontakt." }
-    ] },
-    { "id": "dynamic", "name_de": "Dynamik & Koordination", "one_de": "Schwung kommt aus dem Körper, nicht aus den Armen.", "points": [
-      { "id": "tp-schwung", "name_de": "Schwung aus Hüfte und Beinen", "skills": ["momentum-aus-huefte-und-beinen", "lag-bouncing", "schwung-erzeugen-und-fangen"], "cue_de": "Erst federn, dann geht die Hüfte, die Hand kommt zuletzt. Beim Fangen Spannung halten statt auszupendeln.", "check_de": "Die Hüfte bewegt sich vor der Hand." },
-      { "id": "tp-deadpoint", "name_de": "Deadpoint", "skills": ["deadpoint-timing"], "cue_de": "Greif im toten Punkt, wenn dein Körper kurz schwerelos ist. Die Füße bleiben dabei auf den Tritten.", "check_de": "Die Hand kommt lautlos an." },
-      { "id": "tp-dyno", "name_de": "Dynos", "skills": ["dyno", "paddle-dyno"], "cue_de": "Aus den Beinen abdrücken, Blick auf den Zielgriff, Hände erst lösen, wenn die Beine gestreckt sind. Zwischengriffe nur antippen.", "check_de": "Die Beine sind gestreckt, bevor die Hände loslassen." },
-      { "id": "tp-flow", "name_de": "Rhythmus", "skills": ["rhythmus-und-flow", "koordinationszuege-run-and-jump"], "cue_de": "Gleichmäßiges Tempo halten statt jeden Zug neu zu starten. Koordinationszüge als eine einzige Bewegung denken.", "check_de": "Keine Standbilder außer an geplanten Ruhepunkten." }
-    ] },
-    { "id": "slab", "name_de": "Slab & Balance", "one_de": "Auf der Platte trägt das Gewicht über den Füßen.", "points": [
-      { "id": "tp-slab-gewicht", "name_de": "Gewicht über die Füße", "skills": ["slab-vertrauen-und-gewichtsverlagerung", "smearing-und-reibung"], "cue_de": "Aufrecht stehen, Hüfte weg von der Wand, Ferse tief, viel Gummi an die Fläche – dem Fuß vertrauen.", "check_de": "Du kannst eine Hand lösen, ohne dass sich etwas ändert." },
-      { "id": "tp-palming", "name_de": "Stützen statt ziehen", "skills": ["slab-fortgeschritten-palming"], "cue_de": "Mit der Handfläche nach unten drücken, statt an kleinen Griffen zu ziehen.", "check_de": "Die Finger sind entspannt." },
-      { "id": "tp-hueftefuehrt", "name_de": "Hüfte führt", "skills": ["no-hands-klettern"], "cue_de": "Beim Antreten zuerst die Hüfte über den neuen Fuß schieben, dann aufstehen – nicht die Schultern nach vorn.", "check_de": "Du kannst in jeder Position kurz ohne Hände stehen." },
-      { "id": "tp-mantle", "name_de": "Mantle", "skills": ["mantle"], "cue_de": "Rechtzeitig vom Ziehen ins Stützen wechseln: Ellbogen über die Hand, dann den Fuß hoch neben die Hand.", "check_de": "Du bleibst nicht auf Brusthöhe hängen." }
-    ] },
-    { "id": "tactics", "name_de": "Taktik", "one_de": "Vor und zwischen den Versuchen entscheiden.", "points": [
-      { "id": "tp-lesen", "name_de": "Lesen und planen", "skills": ["route-reading", "flash-strategie"], "cue_de": "Vor dem Einsteigen die ganze Sequenz samt Füßen ansagen können, dazu einen Plan B für die Crux.", "check_de": "An der Wand triffst du keine Entscheidung, die du nicht am Boden vorbereitet hast." },
-      { "id": "tp-projekt", "name_de": "Projekt zerlegen", "skills": ["projektieren", "video-selbstanalyse"], "cue_de": "Die Crux zuerst lösen, dann die Abschnitte von oben nach unten verbinden. Pro Versuch genau eine Sache ändern.", "check_de": "Du hast für jeden Zug eine feste Beta." },
-      { "id": "tp-versuche", "name_de": "Gute Versuche, lange Pausen", "skills": ["versuchsqualitaet-und-pausen"], "cue_de": "Jeden Versuch mit voller Absicht, dazwischen 3–5 min Pause. Lieber aufhören als halbherzig weitermachen.", "check_de": "Deine besten Versuche liegen nicht nur am Anfang." }
-    ] },
-    { "id": "mental", "name_de": "Kopf", "one_de": "Entschlossen klettern, ruhig atmen.", "points": [
-      { "id": "tp-commit", "name_de": "Entscheiden und durchziehen", "skills": ["klettern-mit-intention", "commitment-drill"], "cue_de": "Mit einem klaren Ziel einsteigen und den Zug, sobald du dich entschieden hast, voll durchziehen.", "check_de": "Kein Zögern in der Startposition." },
-      { "id": "tp-sturz", "name_de": "Sicher fallen", "skills": ["sturzangst-beim-bouldern"], "cue_de": "Den Sturz vorher denken: Landezone ansehen, auf den Füßen landen, abrollen statt abstützen.", "check_de": "Du landest leise, ohne Hand am Boden." },
-      { "id": "tp-atmung", "name_de": "Atmen", "skills": ["atmung-und-koerperspannung"], "cue_de": "In leichten Passagen ruhig ausatmen, beim harten Zug kurz und kräftig.", "check_de": "Du hörst dich beim harten Zug ausatmen." }
-    ] },
-    { "id": "outdoor", "name_de": "Fels", "one_de": "Am Fels entscheiden Tritte, Haut und Bedingungen.", "points": [
-      { "id": "tp-fels", "name_de": "Fels lesen, kleine Tritte", "skills": ["outdoor-session-und-fels-lesen", "kleine-tritte-am-fels"], "cue_de": "Vor dem ersten Versuch alle Tritte suchen und putzen. Die Schuhkante genau auf kleinste Strukturen setzen und voll belasten.", "check_de": "Der Fuß bleibt beim Weitergreifen stehen." },
-      { "id": "tp-haut", "name_de": "Haut und Bedingungen", "skills": ["haut-und-conditions"], "cue_de": "Kühl klettern, Griffe bürsten, zwischen den Versuchen die Hände abkühlen und aufhören, bevor die Haut dünn wird.", "check_de": "Du rutschst nicht wegen Schweiß ab." }
-    ] }
-  ]
+ "themes": [
+  {
+   "id": "foundations",
+   "name_de": "Grundlagen & Füße",
+   "one_de": "Füße und Körperposition – die Basis für jeden Zug.",
+   "points": [
+    {
+     "id": "tp-tritte",
+     "name_de": "Präzise, leise Tritte",
+     "skills": [
+      "praezise-leise-tritte",
+      "kantenwahl-und-zehendruck"
+     ],
+     "cue_de": "Jeden Fuß einmal und lautlos setzen, mit der passenden Kante. Der Blick bleibt am Tritt, bis er belastet ist.",
+     "check_de": "Der Fuß bewegt sich nach dem Aufsetzen nicht mehr.",
+     "fine_de": [
+      "Ziel ist ein Punkt so groß wie ein Daumennagel – Kante, Delle oder höchste Stelle –, nicht »der Tritt«.",
+      "Nur den vordersten Rand unter der Großzehe aufsetzen. Steht der halbe Vorfuß drauf, blockiert der Schuh jede Drehung.",
+      "Bei tiefen oder seitlichen Tritten die Hüfte kurz von der Wand lösen, damit du den Tritt wirklich siehst.",
+      "Dreht der Körper, drehst du auf dem Punkt unter der Großzehe: Die Ferse schwenkt, der Kontakt bleibt.",
+      "Unter Ermüdung wird der Blick als Erstes kürzer – in den letzten Zügen bewusst länger auf den Fuß schauen."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Der Fuß schlägt über dem Tritt an die Wand und rutscht dann herunter.",
+       "fix_de": "Tempo eine Handbreit vorher rausnehmen und von oben, senkrecht zur Fläche aufsetzen."
+      },
+      {
+       "sign_de": "Der Fuß stand scheinbar und rutscht weg, sobald du ziehst.",
+       "fix_de": "Erst Druck in den Tritt geben, dann ziehen. Dreht er unter Last, passt der Winkel nicht."
+      },
+      {
+       "sign_de": "Mitten im Zug musst du den Fuß umsetzen, weil die Kante nicht mehr passt.",
+       "fix_de": "Kante nach der Hüftstellung am Ende des Zugs wählen, nicht nach der bequemen jetzt."
+      }
+     ]
+    },
+    {
+     "id": "tp-arme",
+     "name_de": "Lange Arme",
+     "skills": [
+      "gestreckte-arme"
+     ],
+     "cue_de": "An gestreckten Armen hängen, während du die Füße setzt. Gebeugt wird erst für den Zug.",
+     "check_de": "Die Unterarme pumpen langsamer.",
+     "fine_de": [
+      "In den langen Arm sinkst du über gebeugte Knie, nicht indem du die Schulter loslässt.",
+      "Die Hüfte steigt vor der Schulter: Die Beine schieben, der Arm beugt erst, wenn sie nicht mehr weiterkommen.",
+      "Blockieren nur bei langsamer Balance auf guten Tritten und kurzem Weitergreifen. Große Bewegungen starten lang.",
+      "Aus dem langen Arm hast du Weg zum Beschleunigen – angewinkelt bleibt für einen weiten Zug nur Armkraft.",
+      "Im Steilen auf schlechten Griffen und Tritten den Arm leicht gebeugt lassen – so bleiben Hüfte hoch und Füße drauf."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Du blockierst dauernd, auch dort, wo du eigentlich ruhen könntest.",
+       "fix_de": "Fehler am Fuß suchen: zu tief oder auf der falschen Seite erzwingt den gebeugten Arm."
+      },
+      {
+       "sign_de": "Im Überhang ziehst du dich an die Wand, und der Fuß rutscht vom abschüssigen Tritt.",
+       "fix_de": "An langen Armen etwas raussacken und die Ferse senken – dann drückt der Fuß in den Tritt."
+      }
+     ]
+    },
+    {
+     "id": "tp-huefte",
+     "name_de": "Hüfte eindrehen",
+     "skills": [
+      "hueftposition-offen-geschlossen",
+      "drop-knee",
+      "backstep-aussenkante"
+     ],
+     "cue_de": "Vor weiten Zügen auf die Außenkante gehen oder das Knie eindrehen, damit die Hüfte an die Wand kommt.",
+     "check_de": "Der Zielgriff ist mit fast gestrecktem Haltearm erreichbar.",
+     "fine_de": [
+      "Vor dem Füßesetzen entscheiden: Tritte breit und gleich hoch – frontal bleiben; Tritte auf einer Seite – eindrehen.",
+      "Reihenfolge beim Eindrehen: erst der Fuß auf die Außenkante, dann die Hüfte der Greifhand, zuletzt die Schulter.",
+      "Ein Drop Knee hält erst, wenn beide Füße auseinanderdrücken. Diese Spannung trägt dich, nicht die Kniestellung.",
+      "Der beste Backstep-Tritt liegt oft weiter innen, nah unter der Haltehand – so wird die Diagonale stabiler.",
+      "Zwei Züge vorauslesen: Geht es danach sofort zur anderen Seite, lieber frontal bleiben – Zurückdrehen kostet."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Nur die Schulter dreht, das Becken bleibt draußen und die Finger zahlen.",
+       "fix_de": "Den Hüftknochen der Greifseite zur Wand schieben, bis er sie fast berührt."
+      },
+      {
+       "sign_de": "Im Drop Knee hängst du tiefer als vorher und kommst nicht weiter.",
+       "fix_de": "Aus dem Drop-Knee-Bein nach oben schieben: Hüfte heben statt hineinsacken."
+      },
+      {
+       "sign_de": "Es zieht an der Knie-Innenseite.",
+       "fix_de": "Sofort raus. Weniger tief eindrehen und nur warm und langsam hineingehen."
+      }
+     ]
+    },
+    {
+     "id": "tp-flagge",
+     "name_de": "Flaggen statt umtreten",
+     "skills": [
+      "flagging"
+     ],
+     "cue_de": "Drehst du weg, ein Bein gestreckt als Gegengewicht zur Seite oder nach hinten.",
+     "check_de": "Die Greifhand kann kurz über dem Griff schweben, ohne dass du wegdrehst.",
+     "fine_de": [
+      "Denk eine senkrechte Linie vom Haltegriff nach unten: Je weiter die Greifhand von ihr weggeht, desto weiter das Bein.",
+      "Fuß gegenüber der Haltehand: Bein weit zur Seite (Outside). Fuß auf derselben Seite: Back oder Inside Flag.",
+      "Schuhspitze oder Kante aktiv gegen die Wand drücken – der Druck stabilisiert, nicht nur das Gewicht des Beins.",
+      "Flag setzen, bevor die Hand loslässt, und erst lösen, wenn die neue Hand belastet ist.",
+      "Back Flag bringt Hüfte an die Wand und Reichweite. Inside Flag hält dich tiefer – gut, wenn das Bein gleich weitertritt."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Trotz Flag geht die Tür auf.",
+       "fix_de": "Bein gestreckt auf die Gegenseite der Greifhand; Gesäß und Beinrückseite halten es lang."
+      },
+      {
+       "sign_de": "Du trittst reflexartig um, obwohl nur ein brauchbarer Tritt da ist.",
+       "fix_de": "Freien Fuß dorthin an die Wand drücken, wo du dir einen Tritt wünschen würdest."
+      },
+      {
+       "sign_de": "Beim Back Flag blockiert das Knie, der Standfuß kann nicht drehen.",
+       "fix_de": "Auf der Spitze stehen statt mit der ganzen Innenkante auf dem Tritt."
+      }
+     ]
+    },
+    {
+     "id": "tp-highstep",
+     "name_de": "Hoch antreten, aufstehen",
+     "skills": [
+      "rockover-high-step"
+     ],
+     "cue_de": "Gewicht ganz über den hohen Fuß schieben und aus dem Bein aufstehen, nicht mit den Armen ziehen.",
+     "check_de": "Der untere Fuß löst sich von selbst.",
+     "fine_de": [
+      "Zum Hochsetzen die Hüfte kurz von der Wand weg und zur Gegenseite schieben, damit Knie und Fuß Platz haben.",
+      "Zehen krallen und die Hüfte seitlich rüberziehen, bis das Knie vor der Fußspitze steht – erst dann aufstehen.",
+      "Die Hüfte läuft wie ein L: erst seitlich über den Fuß, dann nach oben – nicht schräg.",
+      "Knie des hohen Beins nach außen öffnen statt nach vorn: So kommt das Becken näher an die Wand und über den Fuß.",
+      "Fehlt die Beweglichkeit, hilft ein kleiner Abdruck vom unteren Fuß – zu viel, und du schießt über den Balancepunkt."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Beim Aufstehen rutscht der hohe Fuß nach hinten-unten weg.",
+       "fix_de": "Erst Knie und Becken über die Zehen bringen, dann strecken."
+      },
+      {
+       "sign_de": "Du schaust früh zum Zielgriff hoch und stehst zu früh auf.",
+       "fix_de": "Den Blick beim Verlagern am Fuß lassen, bis das Becken über der Ferse ist."
+      },
+      {
+       "sign_de": "Der Fuß kommt nicht hoch genug auf den Tritt.",
+       "fix_de": "Das Becken mitkippen, statt nur das Bein zu heben."
+      }
+     ]
+    },
+    {
+     "id": "tp-zugrichtung",
+     "name_de": "Zugrichtung",
+     "skills": [
+      "zugrichtung-und-gegendruck"
+     ],
+     "cue_de": "Körper und Füße so stellen, dass du jeden Griff in seiner besten Richtung belastest. Seitgriffe gegen einen Fuß drücken.",
+     "check_de": "Der Griff fühlt sich deutlich besser an als frontal.",
+     "fine_de": [
+      "Am Griff die beste Fläche suchen und senkrecht dazu eine Linie denken – deine Hüfte gehört auf diese Linie.",
+      "Seitgriff: Hüfte seitlich weg vom Griff. Untergriff: Füße hoch, Hüfte nah. Sloper: Körper tief darunter.",
+      "Der Unterarm zeigt vom Griff genau zur Hüfte. Steht der Ellbogen quer ab, hebeln sich die Finger heraus.",
+      "Auch Tritte haben eine Richtung: Ein schräger Tritt hält nur, wenn dein Druck senkrecht auf seine Fläche geht.",
+      "Beim Höhersteigen kippt die Zugrichtung. Weißt du, ab welcher Höhe der Griff nicht mehr hält, sei vorher am nächsten."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Mitten im Zug rutscht die Haltehand aus dem Griff.",
+       "fix_de": "Griff gleich so fassen, wie er am Ende des Zugs belastet wird – Handgelenk vordrehen."
+      },
+      {
+       "sign_de": "An Kompression laufen die Unterarme nach wenigen Zügen zu.",
+       "fix_de": "Nur so fest drücken, dass die Hand gerade nicht rutscht – die Füße pressen mit nach innen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tension",
+   "name_de": "Spannung & Steilwand",
+   "one_de": "Im Steilen hält dich der Körper, nicht nur die Finger.",
+   "points": [
+    {
+     "id": "tp-fuesse-ziehen",
+     "name_de": "Füße ziehen",
+     "skills": [
+      "koerperspannung-ueber-die-fuesse",
+      "toe-screwing",
+      "anchoring",
+      "small-box"
+     ],
+     "cue_de": "Zehe hinter die höchste Stelle des Tritts, eindrehen und den Tritt heranziehen – vor allem, wenn die Hand loslässt.",
+     "check_de": "Die Füße bleiben beim Greifen stehen.",
+     "fine_de": [
+      "Ferse leicht unter Zehenhöhe – so kannst du am Tritt ziehen statt nur draufzustehen.",
+      "Erst drücken, dann ziehen und schrauben: Ohne Druck auf dem Tritt hat die Zehe nichts, woran sie ziehen kann.",
+      "Der Fuß gegenüber der Haltehand macht die Hauptarbeit. Weißt du vorher nicht, welcher es ist, ist die Spannung Zufall.",
+      "Einen Fuß lösen: erst die Hüfte an den bleibenden Fuß, bis der andere fast nichts trägt, dann Knie zur Brust.",
+      "Spannung ist eine Richtung, keine Härte: Zug am Fuß stark, der Rest so locker wie möglich."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Die Füße kommen genau beim Fangen eines weiten Zugs.",
+       "fix_de": "Höheren oder näheren Tritt nehmen – je gestreckter das Bein, desto weniger kann es ziehen."
+      },
+      {
+       "sign_de": "Das Eindrehen spürst du nur im Knie.",
+       "fix_de": "Die Drehkraft kommt aus Gesäß und Oberschenkel-Innenseite; der Fuß selbst bleibt still."
+      },
+      {
+       "sign_de": "In einer engen Position drückt dich das Knie von der Wand weg.",
+       "fix_de": "Knie weit nach außen öffnen oder eindrehen, statt frontal zu stauchen."
+      }
+     ]
+    },
+    {
+     "id": "tp-hooks",
+     "name_de": "Hooks aktiv",
+     "skills": [
+      "heel-hook",
+      "toe-hook",
+      "bicycle-und-klemmen"
+     ],
+     "cue_de": "Ferse oder Fußrücken nicht nur ablegen, sondern ziehen: beim Heel mit Beinbeuger und Gesäß, beim Toe Zehen zum Schienbein.",
+     "check_de": "Die Haltehand wird leichter.",
+     "fine_de": [
+      "Heel: Zehen nach außen-unten drücken, bis das Sprunggelenk fest ist – bevor Last draufkommt.",
+      "Erst die Hüfte zur Ferse drehen und heranschieben. Vorher trägt die Ferse kein Gewicht.",
+      "Vorher entscheiden, wozu der Heel dient: Hüfte heranziehen, darüber aufstehen oder das Rausschwingen stoppen.",
+      "Toe: möglichst viel Fußrücken an die Struktur, Bein lang, und etwas muss gegenhalten – Hand oder anderer Fuß.",
+      "Im Dach als Zange: Ein Fuß drückt von oben, der andere hakt von der Gegenseite – schließen, bevor die Hand geht."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Der Toe Hook rollt ab, sobald du weitergreifst.",
+       "fix_de": "Gesäß fest, Hüfte hoch und gestreckt halten – sackt sie, öffnet sich der Winkel am Fuß."
+      },
+      {
+       "sign_de": "Die Ferse rutscht, obwohl du ziehst.",
+       "fix_de": "Den anderen Fuß entlasten oder flaggen – er nimmt der Ferse sonst das Gewicht."
+      },
+      {
+       "sign_de": "Es zieht hinten oder außen im Knie.",
+       "fix_de": "Den Hook langsamer laden, das Knie nach außen fallen lassen, weniger verdrehen."
+      }
+     ]
+    },
+    {
+     "id": "tp-kneebar",
+     "name_de": "Kneebars nutzen",
+     "skills": [
+      "kneebar"
+     ],
+     "cue_de": "Wo Knie und Fuß zwischen zwei Strukturen passen, verkeilen und die Arme ausschütteln.",
+     "check_de": "Eine Hand lässt sich lösen, ohne dass du absinkst.",
+     "fine_de": [
+      "Abstand lesen: Die Lücke zwischen Tritt und Struktur ist etwa so lang wie dein Unterschenkel, eher etwas kürzer.",
+      "Fuß zuerst präzise setzen, Ferse noch tief, dann erst das Knie einschieben.",
+      "Ferse hochdrücken: Die Wade presst den Oberschenkel knapp über dem Knie flächig an – nicht die Kniescheibe.",
+      "Mit der Hüfte höher starten als nötig und von oben in die Klemme einsinken, statt von unten hineinzudrücken.",
+      "Das Rausgehen planen: erst die Hand am nächsten Griff belasten, dann die Wade lösen."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Der Kneebar rutscht langsam heraus.",
+       "fix_de": "Fuß minimal verschieben oder von Zehe auf Ballen wechseln – das ändert die Klemmlänge."
+      },
+      {
+       "sign_de": "Du musst mit dem Rumpf gegenhalten, obwohl das Knie sitzt.",
+       "fix_de": "Den zweiten Fuß bewusst auf einen Tritt setzen, statt ihn hängen zu lassen."
+      },
+      {
+       "sign_de": "Das Knie rutscht seitlich aus der Klemme.",
+       "fix_de": "Becken so drehen, dass der Oberschenkel flach an der Struktur anliegt."
+      }
+     ]
+    },
+    {
+     "id": "tp-cutloose",
+     "name_de": "Füße kommen: zurück auf die Wand",
+     "skills": [
+      "cut-loose-und-wiederaufsetzen"
+     ],
+     "cue_de": "Kommen die Füße, Spannung halten, einmal schwingen lassen und gezielt wieder auf einen Tritt setzen.",
+     "check_de": "Ein Schwung, ein Aufsetzer – kein zweites Pendeln.",
+     "fine_de": [
+      "Vor dem Zug entscheiden, ob die Füße kommen – und gleich festlegen, auf welchen Tritt du danach setzt.",
+      "Im Moment des Lösens: Schulterblätter unten, Arme leicht gebeugt, Bauch fest, Beine zusammen.",
+      "Nicht gegen den Schwung strampeln: am äußeren Umkehrpunkt die Knie anziehen, das verkürzt das Pendel.",
+      "Den Fuß setzen, wenn die Beine der Wand am nächsten sind und fast stillstehen – zu früh trittst du ins Leere.",
+      "Ist der Cut absehbar: Hüfte vorher unter die Hände, Füße nacheinander lösen, ein Griff hält gegen die Schwungrichtung."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Im Cut geht die Schulter der Haltehand auf, der Oberkörper klappt weg.",
+       "fix_de": "Das Schulterblatt des Haltearms verriegelt lassen, auch während die Füße fliegen."
+      },
+      {
+       "sign_de": "Du bekommst die Füße nicht zurück an die Wand.",
+       "fix_de": "Mit der Zughand heranziehen, Brust raus, zu dieser Hand drehen – nicht die Beine anheben."
+      },
+      {
+       "sign_de": "Die Füße kommen, obwohl du das nicht geplant hast.",
+       "fix_de": "Der Reihe nach prüfen: Stand der Fuß genau? Hat er gezogen? War der Tritt zu tief?"
+      }
+     ]
+    },
+    {
+     "id": "tp-schulter",
+     "name_de": "Schultern aktiv",
+     "skills": [
+      "schulter-und-lat-engagement"
+     ],
+     "cue_de": "Schultern nach hinten-unten, bevor du ziehst. Du hängst in den Muskeln, nicht in den Gelenken.",
+     "check_de": "Die Schulter bleibt beim Anziehen tief.",
+     "fine_de": [
+      "Ellbogen beim Ziehen Richtung Hüfte führen, nicht nach außen – die Arbeit spürst du unter der Achsel.",
+      "Beim Blockieren dreht die Brust zum Haltegriff und die Hüfte bleibt nah, sonst hängt alles im Arm.",
+      "Beim Fangen die Schulter schon vor dem Kontakt anspannen und danach nicht in den gestreckten Arm fallen.",
+      "Rücken der Haltehand und gegenüberliegender Fuß spannen diagonal. Schaltet einer ab, dreht der Körper auf.",
+      "Aktiv heißt nicht festgezurrt: Für weite Züge geht das Schulterblatt kontrolliert mit nach oben, sonst fehlt Reichweite."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Der Ellbogen wandert nach oben-außen (Chicken Wing).",
+       "fix_de": "Erst die Position korrigieren – Hüfte näher, Fuß höher –, dann folgt die Schulter."
+      },
+      {
+       "sign_de": "Am Ende der Reichweite schnappst du hektisch zum Griff.",
+       "fix_de": "Erst stabil werden – Füße ziehen, Hüfte ran, ausatmen –, dann die Hand ruhig führen."
+      },
+      {
+       "sign_de": "Tief eingedreht fühlt sich die Halteschulter instabil an.",
+       "fix_de": "Brust etwas offener zur Wand, Schulterblatt runter. Bei Schmerz den Zug abbrechen."
+      }
+     ]
+    },
+    {
+     "id": "tp-griff",
+     "name_de": "Griff zuerst setzen",
+     "skills": [
+      "griff-setup-pregrip-daumen",
+      "sloper-handgelenk-ellbogen"
+     ],
+     "cue_de": "Hand schon im Flug formen, Finger sortieren, Daumen dazu, erst dann belasten. Am Sloper Handgelenk und Ellbogen tief.",
+     "check_de": "Kein Nachfassen nach dem ersten Kontakt.",
+     "fine_de": [
+      "Vor dem Zug festlegen: welche Stelle, welche Finger, wohin der Daumen – das entscheidest du nicht erst im Flug.",
+      "Finger seitlich aneinanderpressen und den kleinen Finger mitnehmen: Geschlossen arbeiten sie als Block.",
+      "Am Start beide Hände perfekt setzen, bevor du abhebst – ein schlecht gesetzter Startgriff kostet in jedem Zug.",
+      "Sloper: ganze Hand samt Ballen auflegen, die Hüfte bleibt tief und nah unter der Fläche.",
+      "Am Sloper aktiv greifen: Grundgelenke beugen und die Kuppen in die Fläche drücken, als wolltest du sie eindellen."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Die Finger öffnen sich beim Ankommen, der Griff reißt dir aus der Hand.",
+       "fix_de": "Last weich aufbauen: mit Beinen und Schulter abbremsen, statt in den Griff zu fallen."
+      },
+      {
+       "sign_de": "Der Sloper rutscht, sobald du höher kommst.",
+       "fix_de": "Weitergreifen, bevor die Schulter auf Griffhöhe ist – oder bewusst ins Stützen gehen."
+      },
+      {
+       "sign_de": "Der Daumen hängt ungenutzt neben dem Griff.",
+       "fix_de": "Seite, Delle oder Unterkante für den Daumen suchen – die Zange hält auch Zug nach außen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dynamic",
+   "name_de": "Dynamik & Koordination",
+   "one_de": "Schwung kommt aus dem Körper, nicht aus den Armen.",
+   "points": [
+    {
+     "id": "tp-schwung",
+     "name_de": "Schwung aus Hüfte und Beinen",
+     "skills": [
+      "momentum-aus-huefte-und-beinen",
+      "lag-bouncing",
+      "schwung-erzeugen-und-fangen"
+     ],
+     "cue_de": "Erst federn, dann geht die Hüfte, die Hand kommt zuletzt. Beim Fangen Spannung halten statt auszupendeln.",
+     "check_de": "Die Hüfte bewegt sich vor der Hand.",
+     "fine_de": [
+      "Ausholen und Abdrücken sind eine Bewegung: Wer unten wartet, verliert den Schwung und zieht doch aus den Armen.",
+      "Die Hüfte fährt zur Wand und nach oben. Nur nach oben fällst du am Ende weg, nur zur Wand fehlt die Höhe.",
+      "Auch kurze Züge mit einem Hüftimpuls von wenigen Zentimetern klettern, statt alles statisch zu blockieren.",
+      "Ein tiefer Fuß darf federn: kurzer, elastischer Abdruck von der Zehe, gleichzeitig zieht der hohe Fuß die Hüfte heran.",
+      "Pogo: Das freie Bein schwingt zurück und kickt in Zugrichtung – wenn es abbremst, geht die Hand los."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Der Fuß kickt beim Abdruck von der Wand weg.",
+       "fix_de": "Die Hüfte beim Abdruck etwas länger weg von der Wand lassen, erst danach heranschieben."
+      },
+      {
+       "sign_de": "Griff gehalten – und eine halbe Sekunde später reißt dich das Pendel ab.",
+       "fix_de": "Vor dem Zug die Hüfte Richtung Zielgriff versetzen und einen Fuß länger stehen lassen."
+      },
+      {
+       "sign_de": "Auf schlechten Tritten löst der Ausholer die Füße.",
+       "fix_de": "Nur so weit ausholen, dass die Zehen ihren Druck behalten."
+      }
+     ]
+    },
+    {
+     "id": "tp-deadpoint",
+     "name_de": "Deadpoint",
+     "skills": [
+      "deadpoint-timing"
+     ],
+     "cue_de": "Greif im toten Punkt, wenn dein Körper kurz schwerelos ist. Die Füße bleiben dabei auf den Tritten.",
+     "check_de": "Die Hand kommt lautlos an.",
+     "fine_de": [
+      "Vorher einen Punkt am Griff fixieren, nicht den ganzen Griff, und den Kopf bis zum Kontakt ruhig halten.",
+      "Die Hüfte zielt, nicht die Hand: Bei einem Seitgriff geht der Schub seitlich darunter, nicht gerade hoch.",
+      "Sloper nicht überfliegen: tief und genau ankommen, Hüfte an der Wand, statt bewusst etwas zu weit zu greifen.",
+      "Im Steilen den Haltearm am Ende leicht gebeugt und die Schulter fest lassen – durchgestreckt fällt die Hüfte raus."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Die Hand ist lange unterwegs und kommt erst an, wenn du schon fällst.",
+       "fix_de": "Später loslassen und schneller greifen."
+      },
+      {
+       "sign_de": "Du schlägst mit Wucht an den Griff, triffst ungenau oder prallst ab.",
+       "fix_de": "Weniger Schwung: Am Griff darf keine Geschwindigkeit mehr übrig sein."
+      },
+      {
+       "sign_de": "Die Hüfte fällt von der Wand weg, bevor die Hand am Griff ist.",
+       "fix_de": "Erst über die Beine hochsteigen, die Hüfte einen Tick später an die Wand schieben."
+      }
+     ]
+    },
+    {
+     "id": "tp-dyno",
+     "name_de": "Dynos",
+     "skills": [
+      "dyno",
+      "paddle-dyno"
+     ],
+     "cue_de": "Aus den Beinen abdrücken, Blick auf den Zielgriff, Hände erst lösen, wenn die Beine gestreckt sind. Zwischengriffe nur antippen.",
+     "check_de": "Die Beine sind gestreckt, bevor die Hände loslassen.",
+     "fine_de": [
+      "Füße so hoch setzen, dass die Knie tief beugen können – sonst fehlt der Beinweg.",
+      "Ein- bis zweimal locker ausholen. Der letzte Ausholer geht ohne Pause in den Absprung über.",
+      "Im Überhang zur Wand hin abspringen: Die Hüfte zielt auf einen Punkt unter dem Griff, nah an der Wand.",
+      "Die Hände schieben am Ende mit: Wechseln die Startgriffe von Zug auf Druck, drückst du dich weiter hoch.",
+      "Paddle: Den Zwischengriff noch im Steigen treffen und nach unten wegdrücken – erst im Totpunkt, und du klebst."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Am Ziel drehst du jedes Mal weg.",
+       "fix_de": "Den Absprungfuß ändern, nicht den Fangarm – der letzte Fuß bestimmt die Richtung."
+      },
+      {
+       "sign_de": "Der Sprungfuß löst sich, bevor das Bein gestreckt ist.",
+       "fix_de": "Bis zum letzten Kontakt über die Zehen drücken, Hüfte nicht zu früh an die Wand stoßen."
+      },
+      {
+       "sign_de": "Nach dem Fangen zieht dich der Schwung von der Wand weg.",
+       "fix_de": "Schultern fest, Arme leicht gebeugt, die Beine kontrolliert zur Wand bringen und bremsen."
+      }
+     ]
+    },
+    {
+     "id": "tp-flow",
+     "name_de": "Rhythmus",
+     "skills": [
+      "rhythmus-und-flow",
+      "koordinationszuege-run-and-jump"
+     ],
+     "cue_de": "Gleichmäßiges Tempo halten statt jeden Zug neu zu starten. Koordinationszüge als eine einzige Bewegung denken.",
+     "check_de": "Keine Standbilder außer an geplanten Ruhepunkten.",
+     "fine_de": [
+      "Sobald die Hand hält, geht der Blick zum nächsten Tritt – kein Warten am neuen Griff.",
+      "Den Restschwung eines Zugs in den nächsten mitnehmen, statt dazwischen in den gestreckten Arm durchzuhängen.",
+      "Gangwechsel: vor technischen Stellen abbremsen, den Fuß genau setzen, danach wieder beschleunigen.",
+      "Den Boulder in Blöcken von zwei bis drei Zügen denken – im Durchstieg nur noch an den Anfang jedes Blocks.",
+      "Koordinationszug: Der vorletzte Schritt ist kürzer und tiefer, der letzte drückt nach oben in die Wand, nicht nach vorn."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Du bist schnell, aber die Füße klacken und die Hände fassen nach.",
+       "fix_de": "Tempo nur so hoch, wie die Füße lautlos bleiben – es kommt aus glatten Übergängen."
+      },
+      {
+       "sign_de": "Oben bist du leer, obwohl jeder Einzelzug leicht geht.",
+       "fix_de": "Unten jeden Griff und Tritt nur einmal anfassen: kein Nachfassen, kein Füßesortieren."
+      },
+      {
+       "sign_de": "Vor der Crux hängst du zwei, drei Sekunden und kommst dann zu kurz.",
+       "fix_de": "Einen äußeren Auslöser festlegen: »Wenn der rechte Fuß steht, gehe ich.«"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slab",
+   "name_de": "Slab & Balance",
+   "one_de": "Auf der Platte trägt das Gewicht über den Füßen.",
+   "points": [
+    {
+     "id": "tp-slab-gewicht",
+     "name_de": "Gewicht über die Füße",
+     "skills": [
+      "slab-vertrauen-und-gewichtsverlagerung",
+      "smearing-und-reibung"
+     ],
+     "cue_de": "Aufrecht stehen, Hüfte weg von der Wand, Ferse tief, viel Gummi an die Fläche – dem Fuß vertrauen.",
+     "check_de": "Du kannst eine Hand lösen, ohne dass sich etwas ändert.",
+     "fine_de": [
+      "Die flachste, raueste Stelle oder eine kleine Delle wählen und die Sohle vorher abwischen.",
+      "Gewicht langsam und stetig aufbauen, bis es ganz drauf ist: Halb belastet rutscht ein Smear, voll belastet hält er.",
+      "Unter Last den Fuß absolut ruhig halten. Jede Drehung oder Fersenbewegung schmiert das Gummi ab.",
+      "Hüfte raus reicht nicht, sie muss über dem Fuß stehen: Zu weit hinten ziehst du an den Händen.",
+      "Auf winzigen Kanten die Kante setzen und trotzdem die Ferse senken, damit Gummi darüber mitträgt (Smedging)."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Die Wade zittert, der Fuß vibriert vom Tritt.",
+       "fix_de": "Ferse senken, lang ausatmen, Gewicht ganz drauf – Zögern macht es schlimmer."
+      },
+      {
+       "sign_de": "Der Fuß rutscht, sobald du eine Hand weiterbewegst.",
+       "fix_de": "Hüfte weiter von der Wand nehmen, bis die Hände leicht sind und der Fuß alles trägt."
+      },
+      {
+       "sign_de": "Du schaust nach oben zu den Griffen und lehnst dich zur Wand.",
+       "fix_de": "Blick auf die Füße und den nächsten Tritt – das hält dich aufrecht."
+      }
+     ]
+    },
+    {
+     "id": "tp-palming",
+     "name_de": "Stützen statt ziehen",
+     "skills": [
+      "slab-fortgeschritten-palming"
+     ],
+     "cue_de": "Mit der Handfläche nach unten drücken, statt an kleinen Griffen zu ziehen.",
+     "check_de": "Die Finger sind entspannt.",
+     "fine_de": [
+      "Handballen flach auf die Fläche, Finger zeigen nach unten oder zur Seite, etwa auf Hüft- bis Brusthöhe.",
+      "Arm strecken und die Schulter über die Hand bringen – ein gebeugter Ellbogen drückt dich von der Wand weg.",
+      "Stützhand und gegenüberliegender Fuß drücken gegeneinander: Du stehst zwischen zwei Druckpunkten.",
+      "Ein Griff wechselt mit deiner Höhe die Aufgabe: über Kopf ziehen, auf Brusthöhe halten, unter der Hüfte stützen.",
+      "Schnelle Platten: Der Fuß wird überlaufen, nicht hingestellt – die Hüfte ist schon unterwegs, wenn er aufsetzt."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Du bremst auf halber Höhe und bleibst im Zug stecken.",
+       "fix_de": "Vorher festlegen, ob der Zug langsam oder mit Tempo geht – dann ohne Bremsen durch."
+      },
+      {
+       "sign_de": "Du suchst auf der Platte Leisten zum Ziehen.",
+       "fix_de": "Flächen und Kanten unter Schulterhöhe als Stütze nehmen, Druck senkrecht hinein."
+      },
+      {
+       "sign_de": "Beim Daumenstütz über Kopf liegt dein Gewicht auf dem Daumen.",
+       "fix_de": "Gewicht an die Wand und auf die Füße bringen, bis der Daumen nur noch stabilisiert."
+      }
+     ]
+    },
+    {
+     "id": "tp-hueftefuehrt",
+     "name_de": "Hüfte führt",
+     "skills": [
+      "no-hands-klettern"
+     ],
+     "cue_de": "Beim Antreten zuerst die Hüfte über den neuen Fuß schieben, dann aufstehen – nicht die Schultern nach vorn.",
+     "check_de": "Du kannst in jeder Position kurz ohne Hände stehen.",
+     "fine_de": [
+      "Knie über die Zehe schieben, dann die Hüfte nach vorn-oben über den Fuß – erst danach streckt das Bein.",
+      "Den neuen Fuß höchstens auf Kniehöhe setzen: kleine Schritte statt großer Spreizer.",
+      "Die Arme sind Gewichte: Nach vorn verschieben sie den Schwerpunkt zur Wand, zur Seite gleichen sie Kippen aus.",
+      "Je weiter Hände und Rumpf zu einer Seite wandern, desto weiter stellst du das hintere Bein zur anderen Seite aus.",
+      "Der Standfuß arbeitet mit: Sprunggelenk und Zehen gleichen kleine Schwankungen aus – wer steif steht, kippt."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Du stoppst kurz vor dem Balancepunkt und musst dich abstoßen.",
+       "fix_de": "Weiter verlagern, bis es sich »zu weit« anfühlt – erst dann aufstehen."
+      },
+      {
+       "sign_de": "Der untere Fuß rutscht weg, wenn du auf den oberen steigst.",
+       "fix_de": "Nicht kräftig abstoßen: kleiner, weicher Abdruck, der untere Fuß hebt lautlos ab."
+      }
+     ]
+    },
+    {
+     "id": "tp-mantle",
+     "name_de": "Mantle",
+     "skills": [
+      "mantle"
+     ],
+     "cue_de": "Rechtzeitig vom Ziehen ins Stützen wechseln: Ellbogen über die Hand, dann den Fuß hoch neben die Hand.",
+     "check_de": "Du bleibst nicht auf Brusthöhe hängen.",
+     "fine_de": [
+      "Mit Schwung hochziehen, bis die Brust über der Kante ist, und die Füße dabei so hoch wie möglich mitlaufen lassen.",
+      "Beim Umdrehen liegt der Handballen auf der Kante, die Finger zeigen nach innen.",
+      "Schulter und Brust weit über die Stützhand schieben; die Hüfte dreht seitlich über den hohen Fuß.",
+      "Ferse oder Zehe vorher wählen: Die Ferse kommt früher hoch und zieht die Hüfte ran, die Zehe trägt danach sofort.",
+      "An runden Ausstiegen Handballen und Unterarm flächig auflegen, nah am Fels bleiben und langsam verlagern."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Zwischen Ziehen und Stützen hältst du an und drückst aus der schwächsten Position.",
+       "fix_de": "Den Schwung aus dem Hochziehen durch den schwachen Punkt mitnehmen."
+      },
+      {
+       "sign_de": "Du rutschst auf Bauch oder Knie über die Kante.",
+       "fix_de": "Gewicht auf den hohen Fuß rollen, Stützarm strecken, Hände erst lösen, wenn du stehst."
+      },
+      {
+       "sign_de": "Oben suchst du blind nach Stützfläche und Tritt.",
+       "fix_de": "Ausstieg vorher von oben ansehen und putzen; einen tiefen Stützfuß als Gegenlager suchen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tactics",
+   "name_de": "Taktik",
+   "one_de": "Vor und zwischen den Versuchen entscheiden.",
+   "points": [
+    {
+     "id": "tp-lesen",
+     "name_de": "Lesen und planen",
+     "skills": [
+      "route-reading",
+      "flash-strategie"
+     ],
+     "cue_de": "Vor dem Einsteigen die ganze Sequenz samt Füßen ansagen können, dazu einen Plan B für die Crux.",
+     "check_de": "An der Wand triffst du keine Entscheidung, die du nicht am Boden vorbereitet hast.",
+     "fine_de": [
+      "Erst das Ganze: Start, Top, Wandneigung, Crux – auch von der Seite, um Tiefe und Winkel der Griffe zu sehen.",
+      "Bei jedem Griff beste Stelle, Zugrichtung und Hand festlegen. Chalk- und Gummispuren zeigen, wie andere ihn nutzen.",
+      "Vom Top oder letzten sicheren Griff rückwärts planen – so merkst du früh, ob du mit der falschen Hand ankommst.",
+      "Positionen lesen, nicht Griffe: Wo ist deine Hüfte, wenn du diesen Griff hältst, und erreichst du von dort den nächsten?",
+      "Denk wie der Schrauber: Ein scheinbar nutzloser Tritt ist oft der Schlüssel – Toe Hook, Zwischentritt, Knie."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Mitten im Versuch suchst du einen Fuß und wirst leer.",
+       "fix_de": "Schlüsseltritte vom Boden festlegen und pro Zug frontal, eingedreht oder Flag benennen."
+      },
+      {
+       "sign_de": "Die abgeschaute Beta eines anderen geht bei dir nicht.",
+       "fix_de": "Die Idee behalten, die Maße anpassen: Tritt höher oder tiefer, Zwischengriff, engere Box."
+      },
+      {
+       "sign_de": "Ein Griff ist schlechter als gedacht, und du bleibst stehen.",
+       "fix_de": "Regel vorher festlegen: weitergehen und im Zug anpassen, nicht stoppen und neu überlegen."
+      }
+     ]
+    },
+    {
+     "id": "tp-projekt",
+     "name_de": "Projekt zerlegen",
+     "skills": [
+      "projektieren",
+      "video-selbstanalyse"
+     ],
+     "cue_de": "Die Crux zuerst lösen, dann die Abschnitte von oben nach unten verbinden. Pro Versuch genau eine Sache ändern.",
+     "check_de": "Du hast für jeden Zug eine feste Beta.",
+     "fine_de": [
+      "Nach jedem Sturz, vor dem nächsten Einstieg, eine Frage: Ausführung oder Beta? Stimmte die Position, wiederholen.",
+      "Die Übergänge sind die versteckte Crux: Einen Zug immer mit dem Zug davor klettern, damit Hüfte und Fuß passen.",
+      "Erst die Sequenz-Varianten der Crux antesten, dann feilen – Feinschliff an einer ungeprüften Sequenz kostet Sessions.",
+      "Mikrobeta festhalten: welcher Finger wo, Daumen, Fußwinkel, Blickpunkt – nach einer Pause ist sie sonst weg.",
+      "Die Ursache liegt meist einen Schritt vor dem Symptom: Kommt der Fuß beim Greifen, prüf Tritt, Hüfte und Loslassen."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Du fällst immer gleich am selben Zug und nimmst dir vor, härter zu ziehen.",
+       "fix_de": "Positionsfehler: anderen Tritt, andere Hüfte oder statisch statt dynamisch testen."
+      },
+      {
+       "sign_de": "Du wechselst nach jedem Sturz die Beta.",
+       "fix_de": "Neue Variante: wenige ernsthafte Versuche. Ist sie nicht klar besser, zurück zur alten."
+      },
+      {
+       "sign_de": "Alle Einzelzüge gehen, der Durchstieg nie.",
+       "fix_de": "Festlegen, mit welchem Fuß und welcher Griffstelle du in den Crux-Zug kommst."
+      }
+     ]
+    },
+    {
+     "id": "tp-versuche",
+     "name_de": "Gute Versuche, lange Pausen",
+     "skills": [
+      "versuchsqualitaet-und-pausen"
+     ],
+     "cue_de": "Jeden Versuch mit voller Absicht, dazwischen 3–5 min Pause. Lieber aufhören als halbherzig weitermachen.",
+     "check_de": "Deine besten Versuche liegen nicht nur am Anfang.",
+     "fine_de": [
+      "In der Pause eine Erkenntnis aus dem letzten Versuch in einen Fokus fassen, z. B. »linker Fuß zieht bis zum Kontakt«.",
+      "Eine Minute vorher: Griffe bürsten, Hände trocknen und chalken, Sohlen abwischen.",
+      "Kurz vorher die Sequenz einmal im Kopf durchgehen, zwei ruhige Atemzüge – dann einsteigen, ohne am Start zu warten.",
+      "Nach kurzen Maximalzügen fühlst du dich nach einer Minute bereit, bist es aber nicht: Ohne Pump fehlt das Warnsignal.",
+      "In langen Pausen warm bleiben: Jacke an, vor dem nächsten harten Versuch kurz an einem guten Griff hängen."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Nach einem knappen Sturz steigst du sofort und verärgert wieder ein.",
+       "fix_de": "Ärger ist kein Fokus: erst Pause und Routine, dann der Versuch."
+      },
+      {
+       "sign_de": "Zwei Versuche ohne Fortschritt und ohne neue Idee.",
+       "fix_de": "Zum nächsten Boulder wechseln oder den harten Teil der Session beenden."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mental",
+   "name_de": "Kopf",
+   "one_de": "Entschlossen klettern, ruhig atmen.",
+   "points": [
+    {
+     "id": "tp-commit",
+     "name_de": "Entscheiden und durchziehen",
+     "skills": [
+      "klettern-mit-intention",
+      "commitment-drill"
+     ],
+     "cue_de": "Mit einem klaren Ziel einsteigen und den Zug, sobald du dich entschieden hast, voll durchziehen.",
+     "check_de": "Kein Zögern in der Startposition.",
+     "fine_de": [
+      "Das Ziel als Handlung formulieren (»gegenüberliegender Fuß zieht«), nicht als Ergebnis (»Projekt schaffen«).",
+      "In der Startposition kurz drei Dinge prüfen – Füße ziehen, Hüfte steht, Hand sitzt. Höchstens zwei, drei Sekunden.",
+      "Ein festes Auslösesignal, immer gleich: ausatmen plus ein Wort wie »los«. Auf das Signal folgt die Bewegung.",
+      "Im harten Zug weiterziehen, bis du hältst oder fällst – solange Landung, Finger und Schulter es erlauben.",
+      "Der Moment, in dem du sonst loslässt, ist der wichtigste: noch eine Sekunde halten, noch den Zug einleiten."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Die Hüfte bleibt hinten, die Hand geht zu früh, die Füße lösen sich vor dem Kontakt.",
+       "fix_de": "Das ist halbes Commitment: Landung vorher klären, damit der Kopf frei ist."
+      },
+      {
+       "sign_de": "Du hängst länger in der Startposition, als dein Ritual dauert.",
+       "fix_de": "Absteigen und neu starten, statt noch länger zu hängen."
+      },
+      {
+       "sign_de": "Bei unsicheren Zügen gibst du 80 % und hältst das für deine Grenze.",
+       "fix_de": "Erst einsteigen, wenn du ehrlich sagen kannst: »Ich gehe bis zum Griff.«"
+      }
+     ]
+    },
+    {
+     "id": "tp-sturz",
+     "name_de": "Sicher fallen",
+     "skills": [
+      "sturzangst-beim-bouldern"
+     ],
+     "cue_de": "Den Sturz vorher denken: Landezone ansehen, auf den Füßen landen, abrollen statt abstützen.",
+     "check_de": "Du landest leise, ohne Hand am Boden.",
+     "fine_de": [
+      "Wissen, wohin du bei welchem Zug fällst: im Steilen weiter hinten als gedacht, bei Sprüngen seitlich.",
+      "Beim Fallen den Blick zur Landestelle, Füße etwa schulterbreit, sofort weich und tief in die Knie.",
+      "Den Schwung über Gesäß und runden Rücken nach hinten weiterrollen, Kinn zur Brust, Arme vor dem Körper.",
+      "Vor dem unsicheren Zug einmal ausatmen – das nimmt die Verkrampfung.",
+      "Am Fels mit dem Spotter vorher absprechen, was er tut: Hüfte führen, Kopf schützen, Pad nachziehen."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Die Pads liegen, wo du startest, nicht wo du landest.",
+       "fix_de": "Nach dem ersten Sturz nachschieben, Lücken und Kanten neben den Pads schließen."
+      },
+      {
+       "sign_de": "Die Angst kommt bei einem bestimmten Zug, etwa einem hohen Heel Hook.",
+       "fix_de": "Klären, in welche Richtung du dort fällst, und das Pad genau dorthin legen."
+      },
+      {
+       "sign_de": "Die Angst ist riesig oder die Landung wirklich gefährlich.",
+       "fix_de": "Absteigen ist dann die richtige Entscheidung, nicht mit Gewalt durchziehen."
+      }
+     ]
+    },
+    {
+     "id": "tp-atmung",
+     "name_de": "Atmen",
+     "skills": [
+      "atmung-und-koerperspannung"
+     ],
+     "cue_de": "In leichten Passagen ruhig ausatmen, beim harten Zug kurz und kräftig.",
+     "check_de": "Du hörst dich beim harten Zug ausatmen.",
+     "fine_de": [
+      "In der Position vor dem harten Zug einatmen, während du Füße und Hüfte einrichtest.",
+      "Den Ausatmer genau auf den Moment legen, in dem die Hand den Griff trifft.",
+      "Gegen fast geschlossene Lippen oder Zähne ausatmen (»tss«) – das hält den Druck im Bauch. Offen ausatmen macht weich.",
+      "Sobald der Griff sitzt, sofort wieder einatmen – nicht bis zum nächsten Zug die Luft anhalten.",
+      "Atempunkte gehören in die Beta: An welchem Griff atmest du bewusst durch?"
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Der Atem wird flach und schnell, du wirst hektisch.",
+       "fix_de": "An der nächsten guten Stelle einmal lang ausatmen – das bringt die Erregung runter."
+      },
+      {
+       "sign_de": "Nach ein paar Zügen hast du einen roten Kopf und hältst die Luft an.",
+       "fix_de": "Kurzes Pressen nur für einen einzelnen Maximalzug, danach sofort weiteratmen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outdoor",
+   "name_de": "Fels",
+   "one_de": "Am Fels entscheiden Tritte, Haut und Bedingungen.",
+   "points": [
+    {
+     "id": "tp-fels",
+     "name_de": "Fels lesen, kleine Tritte",
+     "skills": [
+      "outdoor-session-und-fels-lesen",
+      "kleine-tritte-am-fels"
+     ],
+     "cue_de": "Vor dem ersten Versuch alle Tritte suchen und putzen. Die Schuhkante genau auf kleinste Strukturen setzen und voll belasten.",
+     "check_de": "Der Fuß bleibt beim Weitergreifen stehen.",
+     "fine_de": [
+      "Tritte mit Auge und Fingerkuppe untersuchen: Wo ist die Kante am schärfsten, die Fläche am flachsten, wohin zeigt sie?",
+      "Tritte sind am Fels oft tiefer, seitlicher und kleiner als gesucht – die halbe Beta ist die Fußfolge.",
+      "Die Hüfte bestimmt die Druckrichtung: im leichten Überhang ran und mit der Zehe ziehen, auf der Platte über den Fuß.",
+      "Fester ist nicht immer besser: Auf winzigen Kanten schert zu viel Druck nach außen das Gummi ab.",
+      "In Mulden und Dellen den Schuh tiefer in die Struktur schieben, damit Gummi flächig aufliegt statt nur die Spitze."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Der Fuß rollt oder springt von der kleinen Leiste.",
+       "fix_de": "Ferse und Knie unter Last absolut ruhig halten – jede Fersenbewegung dreht die Kante weg."
+      },
+      {
+       "sign_de": "Beim Aufstehen schrammt der Fuß über den Tritt.",
+       "fix_de": "Ferse senken und aktiv in den Fels drücken – das ist die sichere Grundeinstellung."
+      },
+      {
+       "sign_de": "Spät in der Session rutschen Tritte, die vorher hielten.",
+       "fix_de": "Die schwersten Fußzüge früh legen, solange Zehenkraft und Schuhkante frisch sind."
+      }
+     ]
+    },
+    {
+     "id": "tp-haut",
+     "name_de": "Haut und Bedingungen",
+     "skills": [
+      "haut-und-conditions"
+     ],
+     "cue_de": "Kühl klettern, Griffe bürsten, zwischen den Versuchen die Hände abkühlen und aufhören, bevor die Haut dünn wird.",
+     "check_de": "Du rutschst nicht wegen Schweiß ab.",
+     "fine_de": [
+      "Die Hauttemperatur zählt mehr als die Luft: Länger warten, bis die Finger kühl sind, bringt mehr als mehr Chalk.",
+      "Rosa, glänzende oder brennende Kuppen sind das Warnsignal: restliche Versuche festlegen oder die Griffart wechseln.",
+      "Haut ist ein Budget: Am scharfen Griff nur Versuche mit echter Durchstiegschance machen.",
+      "Zu trockene, glasige Haut rutscht auch, vor allem bei Kälte – die Kuppen vor dem Chalken kurz anhauchen.",
+      "Harte Versuche in die kühlste, trockenste Phase legen; Sonne, Wind und Temperatur am Block vorher prüfen."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Die Kuppen sind weich und rutschen trotz frischem Chalk.",
+       "fix_de": "Hände trocken halten, vor der Session kein langes Wasser und nicht eincremen."
+      },
+      {
+       "sign_de": "Eine lose Hautkante reißt am Griff ein.",
+       "fix_de": "Lose Kanten und harte Ränder vor der Session flach feilen."
+      },
+      {
+       "sign_de": "Bei warmen, feuchten Bedingungen verheizt du Haut am Projekt.",
+       "fix_de": "Dann andere Griffarten klettern und das Projekt für kühle Bedingungen aufheben."
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
