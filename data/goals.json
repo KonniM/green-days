@@ -456,7 +456,7 @@
      "criterion_de": "3 × 8 s pro Seite oben blockiert (Kinn über der Stange) mit höchstens 10 kg Unterstützung durch Gegengewicht oder Band.",
      "metric": "seconds",
      "target": 8,
-     "dose_de": "3–4 × 5–8 s pro Seite in zwei Winkeln (ganz oben und 90°), 2–3 min Pause, 2× pro Woche",
+     "dose_de": "Pro Seite 3–4 Sätze, 2–3 min Pause, 2× pro Woche. Ein Satz: mit Band oder Gegengewicht hochziehen, 5–8 s ganz oben halten (Kinn über der Stange), dann langsam auf 90° Ellbogenwinkel absinken und dort noch 5–8 s halten.",
      "cues_de": [
       "Schulter weg vom Ohr",
       "Ellbogen eng am Körper",
@@ -473,15 +473,16 @@
       "start_s": 194,
       "end_s": 254,
       "needs_sound": true
-     }
+     },
+     "log_de": "Eintragen: die Haltezeit ganz oben."
     },
     {
      "n": 4,
      "name_de": "Freies einarmiges Blockieren",
-     "criterion_de": "5 s pro Seite ohne Hilfe ganz oben halten und zusätzlich 5 s bei 90° Ellbogenwinkel.",
+     "criterion_de": "In einem Satz pro Seite ohne Hilfe 5 s ganz oben und direkt danach 5 s bei 90° halten.",
      "metric": "seconds",
      "target": 5,
-     "dose_de": "4–5 × 3–5 s pro Seite, 3 min Pause, 2× pro Woche",
+     "dose_de": "Pro Seite 4–5 Sätze, 3 min Pause, 2× pro Woche. Ein Satz: beidarmig hochziehen, eine Hand lösen, 3–5 s ganz oben halten, dann langsam auf 90° Ellbogenwinkel absinken und dort noch 3–5 s halten.",
      "cues_de": [
       "Beidarmig hochziehen, dann eine Hand lösen",
       "Griffhand vor die Schulter, Brust zur Hand",
@@ -498,7 +499,8 @@
       "start_s": 85,
       "end_s": 94,
       "needs_sound": false
-     }
+     },
+     "log_de": "Eintragen: die kürzere der beiden Haltezeiten – meist die bei 90°."
     },
     {
      "n": 5,

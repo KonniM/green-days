@@ -54,7 +54,7 @@
         <p><b>Dosis:</b> ${e(st.dose_de || '')}</p><p><b>Weiter, wenn:</b> ${e(st.criterion_de || '')}</p>
         ${(st.cues_de || []).length ? `<ul class="cues">${st.cues_de.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}
         ${(st.mistakes_de || []).length ? `<ul class="points not">${st.mistakes_de.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}
-        <div class="form goal-log"><div class="grid2">${field(`Heute${unit ? ' (' + unit + ')' : ''}`, `<input type="number" name="value" step="0.5" inputmode="decimal" placeholder="${tgt(st) != null ? 'Ziel ' + num(tgt(st), 1) : ''}">`)}
+        <div class="form goal-log">${st.log_de ? `<p class="hint">${e(st.log_de)}</p>` : ''}<div class="grid2">${field(`Heute${unit ? ' (' + unit + ')' : ''}`, `<input type="number" name="value" step="0.5" inputmode="decimal" placeholder="${tgt(st) != null ? 'Ziel ' + num(tgt(st), 1) : ''}">`)}
           <div class="field"><label>&nbsp;</label><button class="btn btn-primary" data-act="goal-log" data-id="${e(g.id)}">Eintragen</button></div></div>
           ${c.done ? '' : `<button class="btn btn-ghost btn-block" data-act="goal-up" data-id="${e(g.id)}">Kriterium erfüllt – nächste Stufe ✓</button>`}</div>
         ${hist.length ? `<p class="meta">Zuletzt: ${hist.map(l => `${num(l.value, 1)} ${e(UNIT[(g.steps[l.step - 1] || st).metric] || '')} (${e(D.fmt(l.date))})`).join(' · ')}</p>` : ''}
