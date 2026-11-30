@@ -249,7 +249,7 @@ input[type=date] { min-width: 0; display: block; }
 .cal { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 8px; }
 .cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .cal-dow span { text-align: center; font-size: 11px; color: var(--muted); font-weight: 600; padding-bottom: 6px; }
-.cal-day { aspect-ratio: 1 / 1.08; border-radius: 11px; display: grid; grid-template-rows: auto 1fr; justify-items: center; padding: 6px 0 4px; font-size: 14px; font-variant-numeric: tabular-nums; position: relative; }
+.cal-day { height: clamp(50px, calc((min(100vw, 560px) - 66px) / 7 * 1.08), 66px); min-width: 0; border-radius: 11px; display: grid; grid-template-rows: auto 1fr; justify-items: center; padding: 6px 0 4px; font-size: 14px; font-variant-numeric: tabular-nums; position: relative; }
 .cal-day.out { opacity: .32; }
 .cal-day.deload { background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(255, 255, 255, .028) 5px 10px); }
 .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--chalk); font-weight: 800; }
@@ -496,8 +496,8 @@ details.more .field + .field { margin-top: 10px; }
 .fx-item .steps { margin: 6px 0; } .fx-item details.more { margin-top: 2px; }
 .fx-test { display: grid; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); } .fx-test p { color: var(--text-2); font-size: 14.5px; }
 .opts { display: grid; gap: 6px; }
-.opt { text-align: left; min-height: 44px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font-size: 14.5px; border: 1px solid transparent; }
-.opt[aria-pressed=true] { background: var(--chalk); color: var(--ink); font-weight: 650; }
+.opts .opt { text-align: left; min-height: 44px; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font-size: 14.5px; border: 1px solid transparent; }
+.opts .opt[aria-pressed=true] { background: var(--chalk); color: var(--ink); font-weight: 650; }
 .fx-val { font-size: 15px; color: var(--text-2); } .fx-val b { font: 700 24px/1 var(--display); color: var(--text); margin-right: 4px; } .fx-val .meta { display: block; margin-top: 2px; }
 .fx-bars { display: grid; gap: 6px; } .fx-bars li { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr auto; gap: 10px; align-items: center; font-size: 13px; color: var(--text-2); } .fx-bars em { font-style: normal; color: var(--muted); font-size: 12px; min-width: 64px; text-align: right; }
 
