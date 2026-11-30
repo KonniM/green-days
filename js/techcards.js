@@ -81,6 +81,12 @@
       ${list.length > 1 ? `<div class="tc-dots" aria-hidden="true">${list.map((c, i) => `<i class="${i === (start || 0) ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>`;
   }
   const deckFor = (w, ctx, start) => deck(cards(w, ctx), start);
+  // Einklappbar: eine Zeile mit den Kartentiteln, aufgeklappt der Stapel. Der Zustand bleibt gespeichert.
+  function fold(list, inner) {
+    if (!list.length) return '';
+    const open = !!S().settings.tcOpen;
+    return `<details class="tc-fold"${open ? ' open' : ''}><summary><span><b>${list.length} Technik-Karten</b><em>${e(list.map(c => content(c).title).join(' · '))}</em></span><i aria-hidden="true">›</i></summary>${inner}</details>`;
+  }
   // Zeile, die eine bestimmte Karte des Stapels öffnet (in Blöcken, die nicht den ganzen Stapel zeigen)
   function openRow(w, ctx, key, label) {
     const list = cards(w, ctx), i = list.findIndex(c => (key === 'skill' ? c.k === 'skill' : key === 'prin' ? c.k === 'prin' : c.ctx === key));
@@ -113,8 +119,17 @@
   // Startkarte nach dem Rendern ansteuern
   const settle = () => document.querySelectorAll('.tc-deck[data-start]').forEach(d => { const i = +d.dataset.start; d.removeAttribute('data-start'); if (i) jump(d, i); else { const tr = d.querySelector('.tc-track'); if (tr) dots(tr); } });
   // Aufgeklappte Videos ändern die Kartenhöhe
-  document.addEventListener('toggle', (ev) => { const tr = ev.target && ev.target.closest && ev.target.closest('.tc-track'); if (tr) dots(tr); }, true);
+  document.addEventListener('toggle', (ev) => {
+    const t = ev.target; if (!t || !t.closest) return;
+    if (t.classList && t.classList.contains('tc-fold')) {
+      S().settings.tcOpen = t.open; Store.save();
+      document.querySelectorAll('.tc-fold').forEach(f => { if (f !== t && f.open !== t.open) f.open = t.open; });
+      const tr = t.querySelector('.tc-track'); if (t.open && tr) { tr._h = null; dots(tr); }
+      return;
+    }
+    const tr = t.closest('.tc-track'); if (tr) dots(tr);
+  }, true);
   new MutationObserver(() => settle()).observe(document.documentElement, { childList: true, subtree: true });
 
-  window.TC = { cards, ctxOf, deck, deckFor, openRow, content };
+  window.TC = { cards, ctxOf, deck, deckFor, fold, openRow, content };
 })();

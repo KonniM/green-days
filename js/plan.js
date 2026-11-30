@@ -45,19 +45,39 @@
   // dazwischen liegt oft der Technik-Block, und die Finger sollen warm sein, wenn die Hänger beginnen.
   const warm = (min, extra) => {
     const rest = (extra || []).filter(l => !/Leiter|Aufwärmhänge/.test(l)), mob = min >= 18 ? 5 : 4, bould = Math.max(4, min - 3 - mob);
-    return { t: 'warmup', title: 'Aufwärmen', min, routine: RT.warmup, lines: [
+    return { t: 'warmup', title: 'Aufwärmen', min, routine: RT.warmup, extra: rest, lines: [
       `1) 3 min Puls hoch: Seilspringen, lockeres Rudern oder leichtes Traversieren.`,
       `2) ${mob} min mobilisieren: Sehnengleiten, Schultern mit Band (Außenrotation), Hüfte und Beine dynamisch.`,
       `3) ${bould} min leichte Boulder {g:warm}, langsam steigend – große Griffe, offene Hand.`].concat(rest) };
   };
+  // Ausführliche Fassung, sobald die ganze Einheit bekannt ist: dieselben Teile wie die verlinkte Routine (Lattice),
+  // an die Blockzeit angepasst. Finger-Leiter nur, wo harte Fingerarbeit ohne eigenen Hang-Block kommt; Pyramide nur vor dem Board.
+  function warmDetail(s, wb) {
+    const M = wb.min, hang = s.blocks.some(b => b.t === 'hang' && b.ex2);
+    const finger = !hang && s.blocks.some(b => b.log === 'hang' && b.hang && !b.hang.lift);
+    const board = s.blocks.find(b => b.t === 'board' && b.count && !/^Benchmark/.test(b.title)), hard = board && /Limit|Versuche|Triples|Lange/.test(board.title);
+    const dyn = M >= 18 ? 4 : 3, ladder = finger ? 3 : 0, pyr = board ? (hard ? 6 : 4) : 0;
+    const easy = Math.max(3, Math.round(M - 3 - 1.5 - dyn - 2 - ladder - pyr));
+    const L = [
+      `1) 3 min Puls hoch: Seilspringen, Hampelmänner oder Rudern – Arme mitnehmen, bis dir warm ist, aber nicht müde.`,
+      `2) Sehnengleiten 2 × 45 s: Tischplatte, gerade Faust, Hakenfaust, volle Faust – nach jeder Position ganz öffnen.`,
+      `3) ${dyn} min dynamisch dehnen: Beinschwünge vor/zurück und seitlich, Ausfallschritt mit Rotation, Hüftkreise, Armkreisen – je 6 pro Seite.`,
+      `4) 2 min Schultern: Außenrotation mit Band 1 × 10–12 (1 s halten), dann Scap Pulls 2 × 6 an großen Griffen.`,
+      `5) ${easy} min leichte Boulder {g:warm}, langsam steigend. Darin 2 min Wand-Drill: offene Hüfte, High Step, Drop-Knee.`];
+    let n = 6;
+    if (finger) L.push(`${n++}) ${ladder} min Finger-Leiter am Block (No-Hangs, Füße am Boden): pro Hand 4 × 10 s, Kraft über 2–3 s aufbauen, 30 → 50 → 65 → 80 %. Offene Hand vor halber Leiste.`);
+    if (board) L.push(`${n++}) ${pyr} min Boulder-Pyramide: 2 mittlere Boulder ({g:mod}), dann ${hard ? '1 fordernder ({g:flash}) und 2 entschlossene Einzelzüge an guten Griffen' : '1 Boulder auf dem Niveau des Board-Blocks'}. Danach 3 min Pause.`);
+    if (hang) L.push('Die Finger-Leiter (No-Hangs am Block) machst du direkt vor den Max Hangs – sie steht dort im Block.');
+    wb.lines = L.concat((wb.extra || []).filter(l => !/Boulder|Bouldern/.test(l)));   // Bouldern steht schon in Schritt 5 und 7
+  }
   const hangs = (sets, o) => {
     o = o || {};
     const secs = o.secs || 7, rest = o.rest || 240;
     return {
-      t: 'hang', title: o.title || 'Max Hangs', min: Math.round((sets * (secs + rest)) / 60) + 6, ex: o.ex === null ? undefined : (o.ex || EX.maxHang), phy: o.phy, log: 'hang',
+      t: 'hang', title: o.title || 'Max Hangs', min: Math.round((sets * (secs + rest)) / 60) + (o.title ? 6 : 8), ex: o.ex === null ? undefined : (o.ex || EX.maxHang), phy: o.phy, log: 'hang',
       hang: { sets, secs, grip: o.grip || 'Half Crimp', edge: o.edge || 20, target: o.target || 8, step: o.step || 1.25, label: o.label, hold: o.hold, test: o.test },
       lines: [`${sets} × ${secs} s · ${o.grip || 'Half Crimp'} · ${o.edge || 20} mm · ${Math.round(rest / 60)} min Pause`]
-        .concat(!o.title ? ['Direkt davor die Finger-Leiter (Zeit ist im Block enthalten): 3–4 Hänge à 5–7 s mit etwa 50, 70 und 85 % deiner Ziellast, je 1 min Pause, dann 2–3 min Pause.'] : [])
+        .concat(!o.title ? ['Direkt davor die Finger-Leiter (Zeit ist im Block enthalten): erst am Block ohne Hängen (No-Hangs), pro Hand 5 × 10 s mit steigender Kraft 30 → 50 → 65 → 80 → 90 %, je 30 s Pause. Dann 1–2 kurze Hänge an der Hang-Kante mit etwa 80 % der Ziellast und 2–3 min Pause.'] : [])
         .concat(o.lines || []), ex2: !o.title ? EX.warmHang : undefined,
       timer: { label: o.title || 'Max Hangs', prep: 10, work: secs, rest, reps: sets, repName: 'Hang', workName: 'Hängen', repLabel: 'Hangs' },
       // Hangs werden nie hochskaliert – nur bei Warnsignalen reduziert.
@@ -586,6 +606,7 @@
       const i = Math.round(D.diff(mon, ph.start) / 7);
       const w = ph.week(i, ph.weeks);
       w.sessions.forEach(s => {
+        const wb = s.blocks.find(b => b.t === 'warmup'); if (wb && wb.extra) warmDetail(s, wb);
         // Technik-Karten in jeder Trainingseinheit (nicht an Mobility-, Test-, Leistungs- und Felstagen)
         if (s.kind !== 'mobility' && !NO_FILL[s.kind] && !s.blocks.some(b => b.t === 'prin')) {
           const k = s.blocks.findIndex(b => b.t === 'warmup'); if (k >= 0) s.blocks.splice(k + 1, 0, prin());

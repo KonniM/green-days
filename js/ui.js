@@ -168,7 +168,7 @@
     const tw = window.TC ? Plan.weekAt(dt) : null, tctx = live && window.TC ? TC.ctxOf(curS()) : (b.ctx || []);
     if (b.t === 'prin' && tw) {
       const list = TC.cards(tw, b.ctx || tctx);
-      if (live) { lines = []; extra += TC.deck(list, 0); }
+      if (live) { lines = []; extra += TC.fold(list, TC.deck(list, 0)); }
       else if (list.length) { lines = [`${list.length} Karten: ${list.map(c => TC.content(c).title).join(' · ')}`]; extra += `<button class="link-row" data-act="tc-open" data-mon="${tw.monday}" data-ctx="${(b.ctx || []).join(',')}" data-i="0"><span>Technik-Karten ansehen</span><span>›</span></button>`; }
     }
     if (live && tw && b.t === 'tech') extra += TC.openRow(tw, tctx, 'skill', 'Karte');
@@ -281,7 +281,7 @@
   const skillRate = (sk) => { const lvl = S().skillLevels[sk.id] || 0; return `<div class="scale scale-wide skill-lv"><input type="hidden" name="lv" value="${lvl}">${SKILL_LV.map((t, i) => `<button type="button" data-act="skill-lv" data-id="${e(sk.id)}" data-v="${i + 1}" aria-checked="${lvl === i + 1}">${t}</button>`).join('')}</div>`; };
   function skillCard(w) {
     const sk = skillOfWeek(w); if (!sk) return '';
-    if (window.TC) return `<section class="tc-week"><header><span class="eyebrow">Technik diese Woche</span><button class="btn btn-ghost btn-sm" data-act="skill-swap" data-mon="${w.monday}">Anderer Skill</button></header>${TC.deckFor(w, [])}</section>`;
+    if (window.TC) return `<section class="tc-week"><header><span class="eyebrow">Technik diese Woche</span><button class="btn btn-ghost btn-sm" data-act="skill-swap" data-mon="${w.monday}">Anderer Skill</button></header>${TC.fold(TC.cards(w, []), TC.deckFor(w, []))}</section>`;
     return `<article class="card skill"><header class="card-head"><span class="eyebrow">Technik-Fokus der Woche</span><span class="meta">${e(THEMES[sk.theme] || sk.theme)}</span></header>
       <h3>${e(sk.name_de)}</h3><p class="one">${e(sk.one_de || firstSentence(sk.concept_de))}</p>
       ${clipHTML(sk)}
