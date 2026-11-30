@@ -200,7 +200,8 @@
     if (S().adaptOff[s.planId]) return `<button class="adapt tone-muted" data-act="adapt-toggle" data-plan="${s.planId}"><b>Original-Plan gewählt</b><span>Tippen, um die Anpassung wieder einzuschalten.</span></button>`;
     const a = s.adapt; if (!a || !a.reasons.length) return '';
     const pct = Math.round((a.f - 1) * 100);
-    return `<button class="adapt tone-${pct < 0 ? 'orange' : pct > 0 ? 'green' : 'muted'}" data-act="adapt-info" data-plan="${s.planId}"><b>${pct < 0 ? '▼ An dich angepasst: −' + Math.abs(pct) + ' %' : pct > 0 ? '▲ An dich angepasst: +' + pct + ' %' : a.bf ? 'Einzelne Blöcke angepasst' : 'Hinweis für heute'}</b><span>${e(a.reasons[0].text)}</span></button>`;
+    const head = pct ? `${pct < 0 ? '▼' : '▲'} Einheit ${pct < 0 ? '−' : '+'}${Math.abs(pct)} %${a.bf ? ' · einzelne Blöcke angepasst' : ''}` : a.bf ? 'Einzelne Blöcke angepasst' : 'Hinweis für heute';
+    return `<button class="adapt tone-${pct < 0 ? 'orange' : pct > 0 ? 'green' : a.bf ? 'green' : 'muted'}" data-act="adapt-info" data-plan="${s.planId}"><b>${head}</b><span>${e(a.reasons.map(r => r.text).join(' '))}</span></button>`;
   }
   function sessionCard(s0, date) {
     const s = Adapt.today(s0.planId, date) || s0;
@@ -392,16 +393,16 @@
   // ---------- Log ----------
   const moreFields = (v, o) => `<details class="more"><summary>Mehr notieren (optional)</summary>
       ${o && o.noMin ? '' : field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minSrc === 'u' ? v.minutes : ''}" placeholder="automatisch" inputmode="numeric">`, 'Leer lassen: die App misst oder schätzt die Dauer. Der Dehnblock zählt nicht mit.')}
-      ${field('Maximaler Pump', scale('pump', 0, 10, v.pump == null ? null : v.pump))}
       ${field('Board, Winkel, Grade', `<input type="text" name="board" value="${e(v.board || '')}" placeholder="z. B. TB2 40°, V2–V3">`)}
       ${field('Eine Sache, die besser wurde', `<textarea name="improved" rows="2">${e(v.improved || '')}</textarea>`)}
       ${field('Eine Sache, die ich gelernt habe', `<textarea name="learned" rows="2">${e(v.learned || '')}</textarea>`)}
       ${field('Warum das wichtig ist', `<textarea name="why" rows="2">${e(v.why || '')}</textarea>`)}</details>`;
   const rpeField = (v) => field('Wie anstrengend war es insgesamt?', scale('rpe', 1, 10, v || null, { ends: ['sehr leicht', 'maximal'] }));
   const fingerField = (v) => field('Finger am Ende', scale('fingerEnd', 0, 10, v == null ? 0 : v, { ends: ['ruhig', 'schmerzhaft'] }));
+  const pumpField = (v) => field('Maximaler Pump', scale('pump', 0, 10, v == null ? null : v, { ends: ['kein', 'maximal'] }), 'Fließt in deinen Kapazitäts-Wert unter Fortschritt, wenn du für den Block keinen RPE einträgst.');
   // Einzelne Blöcke bewerten (optional): RPE für die Kletter-Hauptblöcke, Gewicht + RPE für alles mit Gewichts-Log.
   const rpeSel = (name, val) => `<select name="${name}" data-num aria-label="Anstrengung 1 bis 10"><option value="">RPE –</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<option value="${v}"${val === v ? ' selected' : ''}>RPE ${v}</option>`).join('')}</select>`;
-  const rated = (c) => (c.t === 'board' || c.t === 'cap') && !/^Leichtes Klettern/.test(c.title);
+  const rated = (c) => (c.t === 'board' || c.t === 'cap' || c.t === 'tech') && !/^Leichtes Klettern/.test(c.title);
   const brpe = (c) => rated(c) ? `<label class="brpe"><span>Wie anstrengend war dieser Block? (optional)</span>${rpeSel('brpe_' + c.i)}</label>` : '';
   function hangRows(s, d, date, pre) {
     const rows = s.blocks.map((b, i) => {
@@ -419,7 +420,7 @@
     const cs = Plan.counts(s);
     return `<div class="card form" id="post" data-mode="plan"><span class="eyebrow">Nach der Session</span><h3>Was hast du geschafft?</h3>
       ${cs.length ? cs.map(c => field(c.title, stepper('cnt_' + c.i, d.done && d.done[c.i] != null ? d.done[c.i] : c.plan, c.unit, 'Plan ' + c.range) + brpe(c))).join('') : '<p class="hint">Diese Einheit hat nichts zum Zählen – RPE genügt.</p>'}${hangRows(s, d, d.date)}${gradeForm(cs, {}, d.date)}
-      ${rpeField()}<p class="load-preview" id="load-preview"></p>${fingerField()}${moreFields({})}
+      ${rpeField()}<p class="load-preview" id="load-preview"></p>${fingerField()}${pumpField()}${moreFields({})}
       <button class="btn btn-primary btn-block" data-act="post-save">Speichern</button>
       <button class="btn btn-ghost btn-block" data-act="back-run">Zurück zu den Blöcken</button></div>`;
   }
@@ -429,7 +430,7 @@
     return `<div class="form" id="post" data-mode="late" data-plan="${s.planId}"><p class="hint">Trag ein, was du geschafft hast – die Dauer schätzt die App aus deinen Zahlen.</p>
       ${field('Datum', `<input type="date" name="date" value="${date}" max="${D.today()}">`)}
       ${cs.map(c => field(c.title, stepper('cnt_' + c.i, c.plan, c.unit, 'Plan ' + c.range) + brpe(c))).join('')}${hangRows(s, null, date)}${gradeForm(cs, {}, date)}
-      ${rpeField()}<p class="load-preview" id="load-preview"></p>${fingerField()}${moreFields({})}
+      ${rpeField()}<p class="load-preview" id="load-preview"></p>${fingerField()}${pumpField()}${moreFields({})}
       <button class="btn btn-primary btn-block" data-act="late-save" data-plan="${s.planId}">Speichern</button></div>`;
   }
   const FREE_KINDS = [['outdoor', 'Fels'], ['gym', 'Bouldern Halle'], ['limit', 'Board / Limit'], ['strength', 'Kraft'], ['skill', 'Technik locker'], ['other', 'Sonstiges']];
@@ -456,7 +457,7 @@
     return `<div class="form" id="post" data-mode="edit"${pl ? ` data-plan="${e(v.planId)}"` : ''}>
       ${v.planId ? '' : `${field('Titel', `<input type="text" name="title" value="${e(v.title || '')}">`)}${field('Datum', `<input type="date" name="date" value="${v.date}" max="${D.today()}">`)}`}
       <div class="grid2">${field('Climbs', `<input type="number" name="climbs" min="0" max="300" value="${v.climbs == null ? '' : v.climbs}" inputmode="numeric">`)}${field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minutes || ''}" inputmode="numeric">`)}</div>
-      ${rpeField(v.rpe)}<p class="load-preview" id="load-preview"></p>${fingerField(v.fingerEnd)}
+      ${rpeField(v.rpe)}<p class="load-preview" id="load-preview"></p>${fingerField(v.fingerEnd)}${pumpField(v.pump)}
       ${field('Green-Day-Farbe', `<select name="color"><option value="">Offen</option>${GD.map(g => `<option value="${g.k}"${v.color === g.k ? ' selected' : ''}>${g.label} – ${e(g.sub)}</option>`).join('')}</select>`)}
       ${window.Grades ? Grades.formHTML(v, v.date, Grades.has(v.grades, v.tries)) : ''}
       ${blocks}

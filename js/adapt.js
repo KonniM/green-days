@@ -88,12 +88,6 @@
     const w = Plan.weekAt(s.baseDate), easyWeek = w && (w.week.deload || w.week.test);
     let f = 1;
 
-    // 1) Dein übliches Pensum bei dieser Art Session
-    const pr = Store.learned('ratio', s.kind, 2);
-    if (pr && Math.abs(pr.v - 1) >= 0.07) {
-      const k = clamp(1 + 0.6 * (pr.v - 1), 0.8, 1.15);
-      f *= k; why(k < 1 ? 'down' : 'up', `Du schaffst bei dieser Einheit im Schnitt ${Math.round(pr.v * 100)} % des Plans – deshalb ${k < 1 ? '−' : '+'}${Math.abs(Math.round((k - 1) * 100))} % Umfang.`, false);
-    }
     // 2) Bereit für mehr? Schon ein Green Day im RPE-Rahmen reicht für den ersten Schritt
     let fg = finger(date);
     if (pre && pre.finger != null && pre.finger >= fg.v) fg = { v: pre.finger, src: 'Finger vor der Session' };
@@ -107,19 +101,31 @@
       f *= k; why('up', `${two ? 'Zwei Green Days in Folge' : 'Letztes Mal ein Green Day'} bei dieser Einheit${two && easy ? ' und RPE unter dem Ziel' : ''} – +${Math.round((k - 1) * 100)} % Umfang.`);
     }
     // 2b) Einzelne Blöcke nach deinem Block-RPE vom letzten Mal: unter dem Ziel wächst nur dieser Block, darüber schrumpft nur er
-    const bf = {};
+    const bf = {}, mul = (i, k) => { bf[i] = (bf[i] == null ? 1 : bf[i]) * k; };
+    // 1) Pensum pro Block: wie viel du bei genau diesem Block in den letzten Einheiten geschafft hast.
+    //    Weniger Runden bei den Circuits kürzen nur die Circuits, nicht die ganze Einheit.
+    const last3 = real().filter(x => x.kind === s.kind && x.planId && x.counts && x.date < date).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 3);
+    s.blocks.forEach((b, i) => {
+      if (!b.count || !b.re) return;
+      const rs = [];
+      last3.forEach(x => { const pl = Plan.findPlan(x.planId), k = Plan.logIdx(x, b.title); if (!pl || k < 0 || x.counts[k] == null) return; const pb = pl.blocks[k]; if (!pb || !pb.count) return; const planned = mid(pb.count.n) * (x.adaptF || 1); if (planned > 0) rs.push(x.counts[k] / planned); });
+      if (rs.length < 2) return;
+      const v = rs.reduce((a, y) => a + y, 0) / rs.length; if (Math.abs(v - 1) < 0.1) return;
+      const k = clamp(1 + 0.6 * (v - 1), 0.85, 1.15); mul(i, k);
+      why(k < 1 ? 'down' : 'up', `${b.title}: zuletzt im Schnitt ${Math.round(v * 100)} % des Plans geschafft – dieser Block ${k < 1 ? '−' : '+'}${Math.abs(Math.round((k - 1) * 100))} %.`, false);
+    });
     if (same.length) {
       const pp = [same[0], same[1]].map(x => x && x.blockRpe ? { x, pl: Plan.findPlan(x.planId) } : null);
       const lastOf = (q, title) => { if (!q || !q.pl) return null; const j = Plan.logIdx(q.x, title); return j >= 0 && q.x.blockRpe[j] != null ? q.x.blockRpe[j] : null; };
       const canUp = !easyWeek && fg.v <= 2 && (a0.ratio == null || a0.ratio <= 1.3) && same[0].color !== 'orange' && same[0].color !== 'red' && same[0].color !== 'black';
       s.blocks.forEach((b, i) => {
-        if (!b.count || !b.re || !(b.t === 'board' || b.log === 'cap')) return;
+        if (!b.count || !b.re || !(b.t === 'board' || b.t === 'tech' || b.log === 'cap')) return;
         const r0 = lastOf(pp[0], b.title); if (r0 == null) return;
         const tg = b.rpeT || s.rpe, r1 = lastOf(pp[1], b.title);
         // ARC ist über die Intensität definiert: war es zu hart, bleibt die Dauer – geklettert wird leichter
         if (r0 > tg[1] && tg[1] <= 3) { why('down', `${b.title}: letztes Mal RPE ${r0}, Ziel ${tg[0]}–${tg[1]} – das war zu hart für ARC. Gleiche Dauer, aber leichter klettern: größere Griffe oder flachere Wand, Pump höchstens 2/10.`, false); return; }
-        if (r0 > tg[1]) { const k = r0 >= tg[1] + 2 ? 0.8 : 0.9; bf[i] = k; why('down', `${b.title}: letztes Mal RPE ${r0}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute −${Math.round((1 - k) * 100)} %.`, false); }
-        else if ((tg[1] <= 3 ? r0 < tg[0] : r0 <= tg[0]) && canUp) { /* ARC: RPE 2 ist das Ziel, kein Zeichen für „zu leicht“ */ const k = r1 != null && r1 <= tg[0] ? 1.15 : 1.1; bf[i] = k; why('up', `${b.title}: letztes Mal RPE ${r0}${k > 1.1 ? ' und davor auch am unteren Rand' : ''}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute +${Math.round((k - 1) * 100)} %.`); }
+        if (r0 > tg[1]) { const k = r0 >= tg[1] + 2 ? 0.8 : 0.9; mul(i, k); why('down', `${b.title}: letztes Mal RPE ${r0}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute −${Math.round((1 - k) * 100)} %.`, false); }
+        else if ((tg[1] <= 3 ? r0 < tg[0] : r0 <= tg[0]) && canUp) { /* ARC: RPE 2 ist das Ziel, kein Zeichen für „zu leicht“ */ const k = r1 != null && r1 <= tg[0] ? 1.15 : 1.1; mul(i, k); why('up', `${b.title}: letztes Mal RPE ${r0}${k > 1.1 ? ' und davor auch am unteren Rand' : ''}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute +${Math.round((k - 1) * 100)} %.`); }
       });
     }
     // 3) Finger

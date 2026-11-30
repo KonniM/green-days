@@ -118,7 +118,7 @@
     delete b.n; delete b.unit;
     return b;
   };
-  const tech = (min, lines) => ({ t: 'tech', title: 'Technik-Fokus der Woche', min, count: { n: Math.max(3, Math.round(min / 4)), unit: 'Boulder' },
+  const tech = (min, lines) => ({ t: 'tech', title: 'Technik-Fokus der Woche', min, rpeT: [4, 6], count: { n: Math.max(3, Math.round(min / 4)), unit: 'Boulder' },
     lines: lines || ['Grad: {g:tech} – zwei bis drei Grade unter deinem Limit, damit Kopf und Körper Kapazität für die Bewegung haben.'],
     re: (f) => tech(Math.max(10, Math.round(min * f)), lines) });
   const str = (title, min, lines, ex) => ({ t: 'str', title, min, lines, ex });
