@@ -175,7 +175,8 @@
     if (live && tw && (b.log === 'cap' || (b.t === 'board' && b.count))) extra += TC.openRow(tw, tctx, b.t === 'board' ? 'board' : 'circuits', 'Technik-Karte');
     if (ex && !(b.t === 'goal' && window.Goals && Goals.cur(b.goal))) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex)}"><span>${e(ex.item.name_de)}</span><span>Cues & Video ›</span></button>`;
     (b.phyList || (b.phy ? [b.phy] : [])).forEach(x => { extra += `<button class="link-row" data-act="phy-ex" data-c="${e(x[0])}" data-p="${x[1]}" data-ex="${e(x[2])}"><span>${e(x[3] || 'So geht die Übung')}</span><span>Ablauf & Video ›</span></button>`; });
-    if (rt) extra += `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>${e(rt.item.name_de)}</span><span>Routine ›</span></button>`;
+    if (b.ex2 && find(b.ex2)) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex2)}"><span>${e(find(b.ex2).item.name_de)}</span><span>Cues & Video ›</span></button>`;
+    if (rt) extra += b.t === 'warmup' ? `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>Die Übungen dazu mit Video</span><span>Ansehen ›</span></button>` : `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>${e(rt.item.name_de)}</span><span>Routine ›</span></button>`;
     if (b.log === 'hang' && window.Loads) { const wl = Loads.line(b, dt); if (wl) lines = [wl].concat(lines); }
     let ctrl = '';
     if (live) {

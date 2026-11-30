@@ -41,14 +41,24 @@
   const mid = (v) => Array.isArray(v) ? (v[0] + v[1]) / 2 : v;
   const scaleN = (v, f) => { if (Array.isArray(v)) { const a = Math.max(1, Math.round(v[0] * f)), b = Math.max(a, Math.round(v[1] * f)); return a === b ? a : [a, b]; } return Math.max(1, Math.round(v * f)); };
   const fill = (tpl, n) => tpl.map(l => l.replace('{n}', rng(n)));
-  const warm = (min, extra) => ({ t: 'warmup', title: 'Aufwärmen', min, routine: RT.warmup, ex: extra && /Leiter|Aufwärmhänge/.test(extra.join(' ')) ? EX.warmHang : undefined, lines: ['Puls hoch, Schultern/Hüfte mobilisieren, leichte Boulder {g:warm} mit steigender Schwierigkeit.'].concat(extra || []) });
+  // Aufwärmen als eine Abfolge mit Minuten. Die Finger-Leiter steht nicht hier, sondern direkt im Hang-Block –
+  // dazwischen liegt oft der Technik-Block, und die Finger sollen warm sein, wenn die Hänger beginnen.
+  const warm = (min, extra) => {
+    const rest = (extra || []).filter(l => !/Leiter|Aufwärmhänge/.test(l)), mob = min >= 18 ? 5 : 4, bould = Math.max(4, min - 3 - mob);
+    return { t: 'warmup', title: 'Aufwärmen', min, routine: RT.warmup, lines: [
+      `1) 3 min Puls hoch: Seilspringen, lockeres Rudern oder leichtes Traversieren.`,
+      `2) ${mob} min mobilisieren: Sehnengleiten, Schultern mit Band (Außenrotation), Hüfte und Beine dynamisch.`,
+      `3) ${bould} min leichte Boulder {g:warm}, langsam steigend – große Griffe, offene Hand.`].concat(rest) };
+  };
   const hangs = (sets, o) => {
     o = o || {};
     const secs = o.secs || 7, rest = o.rest || 240;
     return {
       t: 'hang', title: o.title || 'Max Hangs', min: Math.round((sets * (secs + rest)) / 60) + 6, ex: o.ex === null ? undefined : (o.ex || EX.maxHang), phy: o.phy, log: 'hang',
       hang: { sets, secs, grip: o.grip || 'Half Crimp', edge: o.edge || 20, target: o.target || 8, step: o.step || 1.25, label: o.label, hold: o.hold, test: o.test },
-      lines: [`${sets} × ${secs} s · ${o.grip || 'Half Crimp'} · ${o.edge || 20} mm · ${Math.round(rest / 60)} min Pause`].concat(o.lines || []),
+      lines: [`${sets} × ${secs} s · ${o.grip || 'Half Crimp'} · ${o.edge || 20} mm · ${Math.round(rest / 60)} min Pause`]
+        .concat(!o.title ? ['Direkt davor die Finger-Leiter (Zeit ist im Block enthalten): 3–4 Hänge à 5–7 s mit etwa 50, 70 und 85 % deiner Ziellast, je 1 min Pause, dann 2–3 min Pause.'] : [])
+        .concat(o.lines || []), ex2: !o.title ? EX.warmHang : undefined,
       timer: { label: o.title || 'Max Hangs', prep: 10, work: secs, rest, reps: sets, repName: 'Hang', workName: 'Hängen', repLabel: 'Hangs' },
       // Hangs werden nie hochskaliert – nur bei Warnsignalen reduziert.
       re: (f) => f <= 0.65 ? hangs(1, Object.assign({}, o, { lines: ['Heute nur ein Erhaltungssatz mit der Last der Vorwoche – oder ganz weglassen.'] })) : f <= 0.85 && sets > 1 ? hangs(sets - 1, o) : hangs(sets, o)
