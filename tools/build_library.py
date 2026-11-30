@@ -112,6 +112,7 @@ for c in injury.get('conditions', []):
 lib['injury'] = injury
 # --- Beweglichkeit: Engpass-Check und Dehnblock für Pancake und Mittelspagat ---
 lib['flex'] = load('flex.json', {})
+lib['tcards'] = load('tech_cards.json', {'principles': {}, 'skills': {}})
 ids = {}
 for k in ('exercises', 'skills', 'mobility'):
     for x in lib[k]:

@@ -123,7 +123,7 @@
   const pockets = () => hangs(2, { title: 'Loch-Haltezüge', ex: null, phy: ['lumbrical-strain', 4, 'farmer-pockets', 'Loch-Haltezüge mit Gewicht'], grip: 'Dreifingerloch', secs: 10, rest: 120, target: 7, label: 'Gewicht am Block in kg',
     lines: ['Block oder Ring mit Gewicht vom Boden heben. RPE 6–7. Erst drei Finger (ohne kleinen Finger); nach zwei schmerzfreien Einheiten Zweifinger (Mittel + Ring).', 'Grundglieder parallel halten, freie Finger nicht maximal einrollen – das schont die Lumbrikales.', 'Zweck: Löcher dosiert trainieren, bevor du sie am Projekt brauchst.', 'Zieht es in der Handfläche oder schmerzt ein Finger über 2/10: Gewicht runter.'] });
   // Technik-Prinzip der Woche: lenkt die Aufmerksamkeit im Aufwärmen, kostet keine Extra-Zeit
-  const prin = () => ({ t: 'prin', title: 'Technik-Prinzip der Woche', min: 0, lines: ['Wende es auf zwei deiner Aufwärm-Boulder an: erst bewusst langsam, dann im normalen Tempo.', 'Kostet keine Extra-Zeit – es lenkt nur, worauf du beim Aufwärmen achtest. Wenn du magst: einen Versuch filmen.'] });
+  const prin = () => ({ t: 'prin', title: 'Technik heute', min: 0, lines: ['Wisch durch die Karten: Prinzip der Woche, Skill der Woche und wie du es in den Blöcken dieser Einheit anwendest.', 'Kostet keine Extra-Zeit – probier es in den Aufwärm-Bouldern aus und nimm es in die Blöcke mit.'] });
   // Reha im Capacity-Block: deckt Ringbandreizung, Ringbandverdickung, Sehnenscheide und Mittelgelenk gemeinsam ab
   const fprep = () => ({ t: 'str', title: 'Finger vorbereiten (Reha)', min: 5,
     phyList: [['pulley-thickening', 1, 'finger-rom-three-rows', 'Beweglichkeit in drei Positionen'], ['flexor-tenosynovitis', 1, 'tendon-glides', 'Sehnengleiten'], ['flexor-tenosynovitis', 1, 'wrist-tenodesis', 'Handgelenk-Tenodese'], ['pip-synovitis', 2, 'pip-joint-traction', 'Mittelgelenk mobilisieren'], ['pip-synovitis', 2, 'passive-finger-flexion', 'Passive Beugung mit Nachdruck'], ['pulley-thickening', 4, 'h-tape', 'H-Tape anlegen (freiwillig)']],
@@ -217,7 +217,6 @@
       fast(fq[0], fq[1], w.test ? 'Check: Wie hoch ist der Schmerz bei schnellen Zügen in halber Leiste? 0–1/10 heißt: bereit für dynamische Züge am Board im nächsten Block.' : w.deload ? 'Deload: leicht und locker.' : FAST_NOTE[Math.min(i, FAST_NOTE.length - 1)] + (i > 0 ? ' Nur weitergehen, wenn die letzte Woche bei höchstens 2/10 lag – sonst die Vorwoche wiederholen.' : ''), !!FAST_HOLD[Math.min(i, 7)]),
       oap(light ? 6 : 8, light ? 'Deload: 2 Sätze pro Seite, locker.' : 'Hauptreiz der Woche für dieses Ziel. Technisch sauber, RPE höchstens 7–8 – in dieser Phase kein Maximalversuch.'),
       circuits(w.mo, w.test ? { lines: ['Benchmark: derselbe Circuit wie in Woche 1 – gleicher Winkel, gleiche Griffe, gleiches Tempo. Runden, Pump nach Runde 5/10 und Erholung nach 5 min notieren.'] } : null),
-      info('Technik-Cues in den Circuits', ['Fußkraft in die passende Richtung · Hüfte vor der Greifhand vorbereiten', 'Zugrichtung der Haltehand nutzen · unnötige Griffspannung abbauen']),
       cool()
     ], { low: 'Hangs weglassen oder nur 1 Satz, Circuits auf 8–10 Runden kürzen und einen Grad leichter klettern.', bench: !!w.test });
     const mi = S(2, 'mi', 'arc', 'ARC + Movement Quality', 'Aerobe Basis und Bewegungsökonomie', w.rpe[1], [
@@ -577,7 +576,8 @@
       const i = Math.round(D.diff(mon, ph.start) / 7);
       const w = ph.week(i, ph.weeks);
       w.sessions.forEach(s => {
-        if ((s.key === 'mo' || s.key === 'fr') && s.kind !== 'mobility' && s.kind !== 'test' && !s.blocks.some(b => b.t === 'prin')) {
+        // Technik-Karten in jeder Trainingseinheit (nicht an Mobility-, Test-, Leistungs- und Felstagen)
+        if (s.kind !== 'mobility' && !NO_FILL[s.kind] && !s.blocks.some(b => b.t === 'prin')) {
           const k = s.blocks.findIndex(b => b.t === 'warmup'); if (k >= 0) s.blocks.splice(k + 1, 0, prin());
         }
         addFlex(s, !!(w.deload || w.test || ph.id === 'taper'));
@@ -585,6 +585,9 @@
         s.planId = ph.id + '-w' + (i + 1) + '-' + s.key;
         s.baseDate = D.add(mon, s.dow);
         s.phaseId = ph.id;
+        // Welche Anwendungs-Karten passen zu dieser Einheit: Circuits (Circuits, Long Circuits, ARC) und Board
+        const pb = s.blocks.find(b => b.t === 'prin');
+        if (pb) pb.ctx = [s.blocks.some(b => b.log === 'cap') ? 'circuits' : null, s.blocks.some(b => b.t === 'board' && b.count && !/^Benchmark/.test(b.title)) ? 'board' : null].filter(Boolean);
         // Harte Fingerbelastungen, wo die Einheit keine eigene Zahl nennt: schwere Sätze am Griff (Ziel-RPE ab 7), so wie das Log sie zählt
         if (s.hi == null) s.hi = s.blocks.reduce((a, b) => a + (b.hang && !b.hang.lift && b.hang.grip !== 'Weighted Pull-up' && (b.hang.target || 0) >= 7 ? (b.hang.sets || 1) : 0), 0);
       });

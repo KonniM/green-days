@@ -1,0 +1,671 @@
+{
+ "principles": {
+  "schwerpunkt-und-stuetzflaeche": {
+   "what_de": "Wo dein Becken relativ zu Händen und Füßen hängt, entscheidet, wie viel jeder Griff halten muss. Liegt es neben der Linie Haltehand–Standfuß, geht die Tür auf.",
+   "steps_de": [
+    "Wähl einen seitlichen Zug, bei dem Haltehand und Standfuß auf derselben Seite sind.",
+    "Lös die Greifhand und lass sie 2 s knapp über dem Griff schweben. Dreht etwas?",
+    "Jetzt den Gegenfuß belasten oder das freie Bein gestreckt flaggen – und neu testen."
+   ],
+   "notice_de": "Liegt die Greifhand schon lose auf, bevor du ziehst?",
+   "tip_de": "Pendelst du nach dem Fangen raus, lag das Becken beim Kontakt nicht unter der neuen Hand.",
+   "labels": [
+    "Tür geht auf",
+    "Flag hält"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: erst umlagern, dann greifen",
+    "steps_de": [
+     "Klettere jeden Zug möglichst diagonal: Haltehand und gegenüberliegender Fuß tragen.",
+     "Vor jedem Handzug das Becken über den Standfuß schieben – erst rüber, dann hoch.",
+     "Pendelst du nach dem Fangen, nächste Runde einen Tritt weiter in Zugrichtung wählen."
+    ],
+    "notice_de": "Hebt die Greifhand ab, ohne dass sich etwas dreht?"
+   },
+   "board": {
+    "title_de": "Am Board: Becken unter das Scharnier",
+    "steps_de": [
+     "Board-Boulder 3–4 Grade unter Limit: vor jedem Zug die Greifhand 2 s schweben lassen.",
+     "Dreht oder sackt etwas, zurück auf den Griff und Tritt, Flag oder Knie ändern.",
+     "Am Limitzug den Fuß für die Endposition setzen, nicht für den Start."
+    ],
+    "notice_de": "Hängt das Becken beim Fangen unter der Zielhand?"
+   }
+  },
+  "kraftrichtung": {
+   "what_de": "Jeder Griff und Tritt hält nur in einem Richtungsfenster. Die Richtung stellst du nicht mit den Fingern ein, sondern mit Becken und Füßen.",
+   "steps_de": [
+    "Nimm einen Seitgriff oder Sloper, der gerade so geht, und zwei feste Tritte.",
+    "Belaste ihn 5 s mit Becken direkt darunter, dann 20 cm zur Gegenseite versetzt.",
+    "Dritte Runde: Becken tief und nah an der Wand. Fingerdruck jeweils 1–10 bewerten."
+   ],
+   "notice_de": "Welcher Fuß drückt gegen diesen Griff?",
+   "tip_de": "Wandert der Ellbogen nach oben-außen (Chicken Wing), steht meist das Becken falsch, nicht der Arm.",
+   "labels": [
+    "Fuß drunter",
+    "Gegenlager"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: Gegenlager ansagen",
+    "steps_de": [
+     "Bei jedem Seitgriff, Gaston oder Untergriff still benennen, welcher Fuß gegendrückt.",
+     "Kein Gegenfuß? Erst umtreten oder einen Reibungstritt setzen, dann ziehen.",
+     "Nur so fest zudrücken, dass nichts rutscht – mehr Gegendruck kostet nur Unterarm."
+    ],
+    "notice_de": "Wird der Griff größer, wenn du das Becken versetzt?"
+   },
+   "board": {
+    "title_de": "Am Board: ein Griff, drei Becken",
+    "steps_de": [
+     "Aufwärmen: einen schlechten, fingerfreundlichen Griff 3× je 5 s mit anderem Becken halten.",
+     "Vor jedem Seitgriff oder Gaston prüfen: Welcher Fuß drückt in die Gegenrichtung?",
+     "Untergriff: erst Füße hoch und Becken ran, dann ziehen – nicht aus dem tiefen Hang."
+    ],
+    "notice_de": "Landet die Hand einmal, ohne dass die Finger nachkriechen?"
+   }
+  },
+  "beine-treiben": {
+   "what_de": "Die Beine bewegen das Becken, die Arme halten und lenken. Im Steilen drückt der Fuß auf den Tritt und zieht ihn zugleich heran – wer nicht drückt, kann nicht ziehen.",
+   "steps_de": [
+    "Wähl einen leichten Boulder im Überhang, mindestens 4 Grade unter Limit.",
+    "Vor jedem Handzug je 1 s: auf den Tritt drücken, Tritt heranziehen, Hand lösen.",
+    "Kommt ein Fuß, zurück zum letzten Griff und den Zug wiederholen."
+   ],
+   "notice_de": "Bewegt sich dein Becken, bevor die Ellbogen beugen?",
+   "tip_de": "Nach dem Board nur Unterarme müde, Beine frisch? Dann haben die Füße nur Kontakt gehalten.",
+   "labels": [
+    "Arme ziehen",
+    "Beine schieben"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: Beine treiben",
+    "steps_de": [
+     "Vor jedem Zug kurz absinken: Arme lang, Knie gebeugt – dann aus den Beinen starten.",
+     "Der Standfuß bleibt drauf und drückt nach, bis die Greifhand hält.",
+     "Wird es pumpig, mehr Druck unter den Großzeh geben statt fester zuzugreifen."
+    ],
+    "notice_de": "Spürst du Waden und Oberschenkelrückseite – oder nur Unterarme?"
+   },
+   "board": {
+    "title_de": "Am Board: drücken – heranziehen – lösen",
+    "steps_de": [
+     "Aufwärmen: 4–5 leichte Board-Boulder mit festem Ablauf drücken, heranziehen, lösen.",
+     "Limitnah: Großzehe auf die tiefste Stelle des Tritts, nicht auf die Vorderkante.",
+     "Deadpoint auf guten Griff: Der Standfuß verlässt den Tritt erst nach dem Handkontakt."
+    ],
+    "notice_de": "Ist das Knie beim Fangen noch leicht gebeugt?"
+   }
+  },
+  "hueft-und-schulterachse": {
+   "what_de": "Wie du Becken und Schultern drehst, bestimmt Wandabstand, Reichweite und Zugrichtung. Eingedreht bringt Länge, frontal Zug auf beiden Großzehen.",
+   "steps_de": [
+    "Wähl einen Board-Zug 3 Grade unter Limit.",
+    "Kletter ihn frontal (Knie raus), dann leicht eingedreht, dann mit vollem Drop Knee.",
+    "Notier Reichweite und Fingerlast 1–10 und wiederhol die beste Variante 2-mal."
+   ],
+   "notice_de": "Welche Hosennaht zeigt beim Greifen zur Wand?",
+   "tip_de": "Die Drehung startet am Knie, nicht an der Schulter. Instabile Halteschulter: Zug abbrechen.",
+   "labels": [
+    "Frontal gezogen",
+    "Eingedreht"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: Drehung statt Bizeps",
+    "steps_de": [
+     "Auf der Traverse eine Hand nur bewegen, wenn die Hüfte derselben Seite zur Wand zeigt.",
+     "Vor jedem Zug auf der Schuhspitze pivotieren, die Arme bleiben lang.",
+     "Bei schnellen Seitenwechseln frontal bleiben – das spart Fußwechsel."
+    ],
+    "notice_de": "Dreht der Standfuß auf der Spitze, ohne auf dem Tritt zu wandern?"
+   },
+   "board": {
+    "title_de": "Am Board: frontal zuerst, eindrehen gezielt",
+    "steps_de": [
+     "Bei Zügen nach unten an Leisten frontal: Knie raus, Becken zwischen die Füße.",
+     "Bei Seitgriffen und maximaler Reichweite eindrehen – erst Druck aufbauen, dann drehen.",
+     "Einen spiegelbildlichen Zug links und rechts klettern und im Video vergleichen."
+    ],
+    "notice_de": "Liegt dein Becken zwischen den Füßen oder hinter den Fersen?"
+   }
+  },
+  "spannung-dosieren": {
+   "what_de": "Körperspannung ist eine Kette vom Zeh bis in die Finger. So locker wie möglich, aber genau dann fest, wenn die Last kommt.",
+   "steps_de": [
+    "Wähl einen leichten Boulder im Überhang, Tempo frei.",
+    "Sprich mit: im Stand »drei«, vor dem Loslassen »sieben«, beim Kontakt »zehn«.",
+    "Nach jedem Fangen zurück auf »drei«: in lange Arme sinken und ausatmen."
+   ],
+   "notice_de": "Steht dein Regler zwischen den Zügen wirklich unten?",
+   "tip_de": "Auf der Platte ist zu viel Spannung der häufigere Fehler: nur Zehen, Fuß und Wade fest.",
+   "labels": [
+    "Drei",
+    "Sieben",
+    "Zehn"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: Regler runter",
+    "steps_de": [
+     "Zwischen den Zügen in lange Arme sinken und einmal hörbar ausatmen.",
+     "Gute Griffe mit Minimaldruck halten: lösen, bis die Hand fast rutscht.",
+     "Spannung nur vor dem Loslassen hochfahren – Greifarm und Gesicht bleiben locker."
+    ],
+    "notice_de": "Atmest du hörbar – oder hältst du über mehrere Züge die Luft an?"
+   },
+   "board": {
+    "title_de": "Am Board: leise fangen",
+    "steps_de": [
+     "Deadpoints auf gute Griffe, 3–4 Grade unter Limit: Zielgriff ohne Geräusch fangen.",
+     "Beim Kontakt in einem Impuls: Finger schließen, Standzeh krallen, Becken zur Wand.",
+     "Klatschen, Nachfassen oder Fußkommen = Fehlversuch; nach 3 sauberen der nächste Zug."
+    ],
+    "notice_de": "Bleibt der Abstand Becken–Wand beim Fangen gleich?"
+   }
+  },
+  "position-vor-bewegung": {
+   "what_de": "Ein Zug wird in der Startposition entschieden und in der Endposition gehalten. Die Bewegung dazwischen verbindet nur zwei Stellungen.",
+   "steps_de": [
+    "Nimm einen Board-Boulder 2–3 Grade unter Limit.",
+    "Startposition einnehmen, Zughand 1–2 s knapp über dem Griff schweben lassen.",
+    "Kippst du sofort weg, Hüfte, Tritt oder Flag ändern – erst dann ziehen."
+   ],
+   "notice_de": "Bleibt der Haltegriff ruhig, wenn die andere Hand geht?",
+   "tip_de": "Für statische Züge hoch und nah antreten, für dynamische tiefer bleiben, Arme lang.",
+   "labels": [
+    "Unsortiert",
+    "Vorbereitet"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: Tritte von der Endposition her",
+    "steps_de": [
+     "Vor jedem Zug den Tritt wählen, auf dem du nach dem Zug stehen willst.",
+     "Jeden Griff gleich so fassen, wie er am Ende belastet wird – kein Nachfassen.",
+     "Musst du nach einem Zug erst Füße sortieren, ihn in der nächsten Runde anders setzen."
+    ],
+    "notice_de": "Kannst du nach jedem Zug direkt weiterklettern?"
+   },
+   "board": {
+    "title_de": "Am Board: Ende zuerst",
+    "steps_de": [
+     "Einen harten Einzelzug von einem Griff nah am Ziel starten und den Zielgriff fangen.",
+     "Den Startgriff in 3–4 Schritten Richtung Originalstart verlegen.",
+     "In der Endposition jedes Mal bewusst einen Fuß stehen lassen."
+    ],
+    "notice_de": "Hängt der Zielgriff beim Kontakt genau über deiner Hüfte?"
+   }
+  },
+  "momentum-und-timing": {
+   "what_de": "Schwung kommt aus Beinen und Hüfte, gegriffen wird im Totpunkt – mit genau so viel Schwung, dass der Körper am Griff kurz stillsteht.",
+   "steps_de": [
+    "Wähl am Board einen Zug auf einen guten Griff, den du statisch gerade noch schaffst.",
+    "3 Versuche mit zu wenig Schwung, 3 mit zu viel – Hand unter, dann über dem Griff.",
+    "Dann 5 mit passendem Schwung: ein Kontakt, kein Nachfassen."
+   ],
+   "notice_de": "Bewegt sich zuerst die Hüfte – oder der Ellbogen?",
+   "tip_de": "Nur auf guten Griffen üben. Am 40°-Board liegt der Totpunkt dort, wo die Hüfte der Wand am nächsten ist.",
+   "labels": [
+    "Ausholen",
+    "Totpunkt",
+    "Ankommen"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: kleiner Hüftimpuls",
+    "steps_de": [
+     "Jeden Zug mit einem Hüftimpuls von wenigen Zentimetern starten statt zu blockieren.",
+     "Ausholen und Zug ohne Pause verbinden – kein Stopp am tiefsten Punkt.",
+     "Wenn der Pump kommt: Haltearm lang lassen, bis die Hüfte an der Wand ist."
+    ],
+    "notice_de": "Wird die Haltehand im Moment des Greifens leichter?"
+   },
+   "board": {
+    "title_de": "Am Board: lange Arme, dann Schub",
+    "steps_de": [
+     "2–3 Grade unter Limit: Der Haltearm darf beim Auslösen nicht beugen.",
+     "Füße ziehen den Tritt heran, Hüfte schnappt zur Wand, Hand geht am innersten Punkt.",
+     "Drei Züge auf guten Griffen je 3× statisch und 3× dynamisch: Was kostet weniger?"
+    ],
+    "notice_de": "Haben die Füße noch Druck, wenn die Hand ankommt?"
+   }
+  },
+  "rhythmus-und-tempo": {
+   "what_de": "Jeder Abschnitt hat sein Tempo: zügig, wo Halten teuer ist, langsam, wo ein Kontakt genau sitzen muss. Ungeplantes Stehenbleiben kostet nur Kraft.",
+   "steps_de": [
+    "Wähl einen bekannten Boulder und film einen Versuch.",
+    "Stopp die Zeit vom ersten bis zum letzten Crux-Zug und zähl Stopps über 1 s.",
+    "Nächster Versuch, gleiche Beta: einen Stopp streichen – die Füße bleiben leise."
+   ],
+   "notice_de": "Wechselt dein Tempo zwischen den Abschnitten – oder ist alles gleich?",
+   "tip_de": "Kleine Griffe: Tempo rauf. Kleine Tritte: Tempo raus.",
+   "labels": [
+    "Stop-and-go",
+    "Drei Gänge"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: Gänge statt Dauerlauf",
+    "steps_de": [
+     "Teil den Circuit in Abschnitte: zügig an schlechten Griffen, Pause nur an Henkeln.",
+     "Schüttel nur, wo die Füße gut tragen – sonst kostet der Haltearm mehr.",
+     "Leg fest, auf welchem Zug du ausatmest, und bleib dabei, auch wenn es pumpt."
+    ],
+    "notice_de": "Bleibst du an schlechten Griffen ohne Plan stehen?"
+   },
+   "board": {
+    "title_de": "Am Board: Kontaktzeit sparen",
+    "steps_de": [
+     "Vor dem Einstieg festlegen: welcher Fuß auf welchen Tritt, mit welcher Kante.",
+     "Für den Zug, vor dem du zögerst, einen Auslöser setzen: »linker Fuß steht – los«.",
+     "Pausen so lang, dass jeder Versuch volle Qualität hat; zwei schlechtere = Schluss."
+    ],
+    "notice_de": "Wie viele Sekunden hängst du an jedem Board-Griff?"
+   }
+  },
+  "praezision-und-blick": {
+   "what_de": "Die Augen führen jeden Kontakt. Der Blick bleibt am Tritt, bis Druck da ist – und der erste Kontakt ist der endgültige.",
+   "steps_de": [
+    "Nimm einen leichten bis mittleren Boulder.",
+    "Sag leise »drauf«, sobald du Druck unter dem Zeh spürst.",
+    "Erst nach dem Wort darf der Kopf zum nächsten Griff. Von der Seite filmen."
+   ],
+   "notice_de": "Dreht dein Kopf weg, bevor die Ferse ruhig ist?",
+   "tip_de": "Mach das Ziel klein: nicht »der Tritt«, sondern »die obere linke Ecke«.",
+   "labels": [
+    "Blick weg",
+    "Blick bleibt"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: ein Kontakt pro Tritt",
+    "steps_de": [
+     "Jeden Fuß einmal setzen – Antippen oder Nachrutschen zählt als Fehler.",
+     "An Henkeln und großen Tritten dürfen die Augen schon weiter, an kleinen nicht.",
+     "Werden die Füße mit dem Pump lauter, das Tempo eine Stufe rausnehmen."
+    ],
+    "notice_de": "Hörst du deine Füße, wenn der Pump kommt?"
+   },
+   "board": {
+    "title_de": "Am Board: früh schauen, blind setzen",
+    "steps_de": [
+     "Den nächsten Tritt vor dem Handzug ansehen, solange die Hüfte ihn nicht verdeckt.",
+     "Pro Board-Tritt einmal festlegen: welche Stelle, welche Schuhkante.",
+     "Nach einem Cut geht der Blick sofort zum Tritt: ein Schwung, ein Aufsetzer."
+    ],
+    "notice_de": "Ist der Tritt dort, wo du ihn zuletzt gesehen hast?"
+   }
+  },
+  "reibung-und-druck": {
+   "what_de": "Ein Fuß hält, solange deine Kraft steil genug in die Trittfläche zeigt. Das steuerst du über Schwerpunkt und Hände, nicht über Kraft.",
+   "steps_de": [
+    "Leichte Platte: vor jedem Schritt beide Hände 1 s einen Zentimeter von der Wand lösen.",
+    "Geht das nicht, die Hüfte korrigieren, bis der Standfuß alles trägt.",
+    "Dann aus einem hohen Tritt aufstehen: erst Knie über die Zehen, dann strecken."
+   ],
+   "notice_de": "Wird dein Fuß sicherer, je aufrechter du stehst?",
+   "tip_de": "Zittert das Bein: Ferse senken, lang ausatmen, die Verlagerung zügig zu Ende führen.",
+   "labels": [
+    "Angelehnt",
+    "Aufrecht"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: Füße tragen lassen",
+    "steps_de": [
+     "Vor jedem Handzug prüfen, ob die Hände leicht sind – sonst Hüfte neu setzen.",
+     "Kleine Schritte statt weiter Spreizer: den Fuß nah unter die Hüfte setzen.",
+     "Im Steilen erst Druck in den Tritt, dann Zehen krallen und heranziehen."
+    ],
+    "notice_de": "Rutscht ein Fuß, wenn du eine Hand weiterbewegst?"
+   },
+   "board": {
+    "title_de": "Am Board: Druck vor Zug",
+    "steps_de": [
+     "2–3 Grade unter Limit: vor jedem Handzug 1 s den Fuß eindrücken und heranziehen.",
+     "Die Zughand muss sich vor dem Lösen sichtbar einen Zentimeter öffnen können.",
+     "Auf runden Tritten hilft Krallen wenig: höheren Tritt wählen oder Bein aktiver strecken."
+    ],
+    "notice_de": "Wird der Griff leicht, wenn du den Tritt heranziehst?"
+   }
+  },
+  "beta-und-entscheidung": {
+   "what_de": "Erst mehrere Lösungen sehen, dann eine wählen: Sequenz vor Körperposition vor Feindetail. Nach jedem Sturz Beta und Ausführung trennen.",
+   "steps_de": [
+    "Wähl einen neuen Boulder nahe am Limit.",
+    "Leg vor dem ersten Versuch für den schwersten Zug drei Varianten fest.",
+    "Teste jede 2-mal isoliert, bevor du eine wiederholst – erst dann Durchstieg."
+   ],
+   "notice_de": "Änderst du pro Versuch genau eine Sache?",
+   "tip_de": "Dreimal dieselbe Sturzrichtung? Dann liegt es an Beta oder Position, nicht an fehlender Kraft.",
+   "labels": [
+    "Drei Varianten",
+    "Eine Stellschraube"
+   ],
+   "circuits": {
+    "title_de": "In den Circuits: Beta fix, dann laufen",
+    "steps_de": [
+     "Vor der ersten Runde jede Hand und jeden Fuß festlegen – auch die Ruhepunkte.",
+     "Wo du in der Runde Tritte suchst, danach eine bessere Variante festlegen.",
+     "Ab Runde 2 die Beta nicht mehr wechseln – jetzt zählt die Ausführung."
+    ],
+    "notice_de": "Gibt es eine Stelle im Circuit, an der du noch Füße suchst?"
+   },
+   "board": {
+    "title_de": "Am Board: Die Lösung liegt in den Füßen",
+    "steps_de": [
+     "Für die Crux bewusst einen höheren und einen tieferen Tritt testen.",
+     "Jeden Zug als Diagonale lesen; wo sie fehlt, Flag, Drop Knee oder Cut einplanen.",
+     "Am Boden entscheiden: Füße bleiben oder Füße kommen – kein »mal sehen«."
+    ],
+    "notice_de": "Schaust du in Beta-Videos auf Hüfte und Füße statt auf die Hände?"
+   }
+  }
+ },
+ "skills": {
+  "praezise-leise-tritte": {
+   "what_de": "Du setzt jeden Fuß genau einmal, gezielt und lautlos auf die beste Stelle des Tritts. Dann trägt er sofort, und nichts rutscht nach.",
+   "steps_de": [
+    "Wähl einen Boulder 2–4 Grade unter Limit.",
+    "Fuß 2–3 s knapp über dem Tritt halten, einen Punkt so groß wie ein Daumennagel fixieren.",
+    "Dann langsam und endgültig aufsetzen. Jedes Geräusch oder Nachrutschen ist ein Fehler."
+   ],
+   "notice_de": "Kannst du sagen, welcher Teil der Zehe auf welcher Stelle stand?",
+   "tip_de": "Nur bei Sprüngen und Anläufen ist Tempo wichtiger als lautloses Setzen.",
+   "labels": [
+    "Schleifen",
+    "Von oben"
+   ]
+  },
+  "slab-vertrauen-und-gewichtsverlagerung": {
+   "what_de": "Auf der Platte hält ein Tritt nur, wenn das Gewicht voll darauf steht. Die Hüfte wandert ganz über den Standfuß, bevor der andere Fuß sich bewegt.",
+   "steps_de": [
+    "Leichte Platte: Hüfte seitlich schieben, bis der Hüftknochen über der Großzehe steht.",
+    "Test: freien Fuß 1 cm anheben. Musst du fester greifen, ist die Hüfte nicht drüber.",
+    "Dann die Platte so langsam klettern, dass jede Verlagerung 2–3 s dauert."
+   ],
+   "notice_de": "Kannst du in jeder Position eine Hand lösen?",
+   "tip_de": "Wo ein Tritt nur kurz hält, ist langsam falsch – dann mit Tempo drüberlaufen.",
+   "labels": [
+    "Hüfte an der Wand",
+    "Hüfte drüber"
+   ]
+  },
+  "koerperspannung-ueber-die-fuesse": {
+   "what_de": "Im Überhang bleiben die Füße nur, wenn sie aktiv ziehen: Zehen krallen, Bein und Gesäß ziehen die Hüfte zur Wand. Das nimmt den Fingern Last ab.",
+   "steps_de": [
+    "Häng dich im Überhang an zwei gute Griffe, Füße auf zwei Tritten.",
+    "Schalt den Zug am Fuß an und aus: Zehen krallen, Tritt zur Hüfte ziehen, lockerlassen.",
+    "Dann einen Zug klettern und den Zug am Fuß beim Greifen noch verstärken."
+   ],
+   "notice_de": "Wird die Haltehand leichter, sobald du am Fuß ziehst?",
+   "tip_de": "Ist ein Tritt so weit weg, dass er dich vom Zielgriff zurückhält, ist ein geplanter Cut besser.",
+   "labels": [
+    "Passive Füße",
+    "Füße ziehen"
+   ]
+  },
+  "kantenwahl-und-zehendruck": {
+   "what_de": "Du wählst bewusst Innenkante, Spitze oder Außenkante und drückst in den Tritt. Die Kante legt fest, wohin die Hüfte drehen kann; die Druckrichtung, ob der Fuß hält.",
+   "steps_de": [
+    "Wähl einen Boulder unter Limit mit weiten und seitlichen Zügen.",
+    "Kletter ihn nur auf Innenkanten (frontal), dann so oft wie möglich auf Außenkanten.",
+    "Notier, welcher Zug mit welcher Kante leichter ging, und kletter die beste Mischung."
+   ],
+   "notice_de": "Passt die Kante am Anfang und am Ende des Zugs?",
+   "tip_de": "Steht der halbe Vorfuß auf dem Tritt, blockiert der Schuh die Drehung.",
+   "labels": [
+    "Innenkante",
+    "Außenkante"
+   ]
+  },
+  "no-hands-klettern": {
+   "what_de": "Du kletterst leichte Platten oder einzelne Züge ganz ohne Hände. Ohne Ziehen muss stimmen, was sonst die Arme ausgleichen: Hüfte, Schwerpunkt, Fußdruck.",
+   "steps_de": [
+    "Such dir eine flache Platte oder ein Volumen in Bodennähe.",
+    "Fuß setzen, Knie über die Zehe, Hüfte drüber – erst dann das Bein strecken.",
+    "Oben einen Atemzug stehen. Dann dieselbe Sequenz rückwärts absteigen."
+   ],
+   "notice_de": "Kannst du in jeder Position 3 s stehen, ohne zu rudern?",
+   "tip_de": "Nur in Bodennähe üben – als Vorbereitung auf harte Platten, nicht als Ersatz.",
+   "labels": [
+    "Schultern vor",
+    "Hüfte führt"
+   ]
+  },
+  "toe-hook": {
+   "what_de": "Du hakst den Fußrücken hinter eine Kante oder ein Volumen und ziehst die Zehen zum Schienbein. Der Haken hält dich gegen das Aufschwingen – er hält, er schiebt nicht.",
+   "steps_de": [
+    "Setz einen Toe Hook an einer Kante oder einem Volumen im Steilen.",
+    "Häng ihn erst nur passiv ein und lös eine Hand. Dreht der Körper weg?",
+    "Jetzt Zehen zum Schienbein, Bein lang, Gesäß fest – Hand lösen, 3 s halten."
+   ],
+   "notice_de": "Arbeitet vorn das Schienbein – oder nur die Hände?",
+   "tip_de": "Ohne Gegenlager dreht der Körper mit: eine Hand oder der andere Fuß drückt dagegen.",
+   "labels": [
+    "Eingehängt",
+    "Aktiver Haken"
+   ]
+  },
+  "gestreckte-arme": {
+   "what_de": "Zwischen den Zügen hängst du am langen Arm, die Höhe kommt aus Beinen und Hüftdrehung. So trägt das Skelett statt des Bizeps; gebeugt wird nur für den Zug.",
+   "steps_de": [
+    "Wähl einen leichten, leicht überhängenden Boulder auf Aufwärmniveau.",
+    "Vor jedem Handzug beide Füße höher setzen, die Arme bleiben dabei lang.",
+    "Der Ellbogen beugt erst, wenn die Beine nicht mehr schieben – sonst Zug wiederholen."
+   ],
+   "notice_de": "Steigt deine Hüfte vor der Schulter?",
+   "tip_de": "Lang heißt nicht schlaff: Schulterblatt leicht nach unten, Kopf nicht zwischen die Schultern.",
+   "labels": [
+    "Blockiert",
+    "Langer Arm"
+   ]
+  },
+  "mantle": {
+   "what_de": "Mit dem Mantle kommst du über eine Kante, über der keine Griffe mehr sind. Du wechselst vom Ziehen ins Stützen – wie beim Aussteigen aus dem Schwimmbecken.",
+   "steps_de": [
+    "Such eine Topout-Kante, einen Kasten oder ein großes Volumen ohne Griffe darüber.",
+    "Hochziehen, bis die Brust über der Kante ist, dann eine Hand in den Stütz drehen.",
+    "Ellbogen über das Handgelenk, Fuß neben die Hand, aufstehen. 4× pro Seite."
+   ],
+   "notice_de": "Ist der Ellbogen über dem Handgelenk, bevor der Fuß kommt?",
+   "tip_de": "Am Fels den Ausstieg vorher isoliert klettern – oben kannst du kaum noch korrigieren.",
+   "labels": [
+    "Ziehen",
+    "Stützen",
+    "Aufstehen"
+   ]
+  },
+  "route-reading": {
+   "what_de": "Du planst den Boulder vom Boden: welche Hand an welchen Griff, welche Füße, welche Hüftposition – und wo es schwer wird. Das spart Versuche, Haut und Kraft.",
+   "steps_de": [
+    "Such einen neuen Boulder und nimm dir vor dem Einstieg zwei Minuten.",
+    "Plan rückwärts vom Top und sag die Sequenz samt Füßen laut an.",
+    "Kletter ihn und notier danach jede Stelle, an der du abgewichen bist."
+   ],
+   "notice_de": "Gibt es an der Wand eine Stelle, an der du Tritte suchst?",
+   "tip_de": "Weit unter Limit kürzer lesen – dort ist schnelles Lesen im Klettern das bessere Training.",
+   "labels": [
+    "Rückwärts lesen",
+    "Crux nachstellen"
+   ]
+  },
+  "projektieren": {
+   "what_de": "Projektieren ist die Arbeit an einem Boulder, der mehr als eine Session braucht: zerlegen, jeden Zug lösen, Links von oben nach unten verlängern – dann erst Durchstieg.",
+   "steps_de": [
+    "Probier jeden Zug einzeln, auch die obersten: geht, geht fast oder geht nicht.",
+    "Sichere das Top: letzten Abschnitt klettern, bis er auch müde zuverlässig geht.",
+    "Dann je einen Zug tiefer einsteigen und bis zum Top klettern."
+   ],
+   "notice_de": "Stürzt du an neuen Stellen – oder immer am selben ungelösten Zug?",
+   "tip_de": "Durchstiegsversuche: höchstens 4–6, mit 4–6 Minuten Pause, jeder mit klarem Fokus.",
+   "labels": [
+    "Zerlegen",
+    "Links bauen"
+   ]
+  },
+  "heel-hook": {
+   "what_de": "Du setzt die Ferse auf einen Tritt und ziehst mit der Beinrückseite, als wolltest du sie zum Gesäß holen. Das Bein wird zum dritten Arm und entlastet die Hände.",
+   "steps_de": [
+    "Setz eine Ferse auf Hüfthöhe, Zehen nach außen, Sprunggelenk fest.",
+    "Becken zur Ferse drehen und heranschieben, dann die Ferse zum Gesäß ziehen.",
+    "Über die Ferse auf den Fuß abrollen, bis du stehst. Langsam zurück, 5× pro Seite."
+   ],
+   "notice_de": "Steigt die Hüfte beim Ziehen – oder blockiert nur der Arm?",
+   "tip_de": "Bei Tritten weit unter dir und auf sehr kleinen Leisten ist die Zehe präziser.",
+   "labels": [
+    "Abgelegt",
+    "Gezogen"
+   ]
+  },
+  "versuchsqualitaet-und-pausen": {
+   "what_de": "Jeder Versuch findet mit voller Kraft, klarem Fokus und genug Pause davor statt. Wenige gute Versuche bringen mehr als viele müde – und schonen Haut und Finger.",
+   "steps_de": [
+    "Wähl 6–8 Boulder knapp unter Limit, höchstens 4 Versuche pro Boulder.",
+    "Nach jedem Versuch Timer: mindestens 3 Minuten, bei Maximalversuchen 4–6.",
+    "In der Pause einen Fokus-Satz für den nächsten Versuch formulieren."
+   ],
+   "notice_de": "Liegen deine besten Versuche nicht nur am Anfang der Session?",
+   "tip_de": "Fällt die Leistung sichtbar ab, endet der harte Teil der Session.",
+   "labels": [
+    "Pause",
+    "Bereit"
+   ]
+  },
+  "kneebar": {
+   "what_de": "Du verkeilst den Unterschenkel zwischen Tritt und einer Struktur darüber, die am Oberschenkel überm Knie anliegt. Die Wade drückt die Klemme fest, die Hände werden frei.",
+   "steps_de": [
+    "Such an Volumen oder Dachkanten eine Lücke etwa so lang wie dein Unterschenkel.",
+    "Erst den Fuß präzise setzen, dann das Knie einschieben und die Ferse hochdrücken.",
+    "Rumpf fest, eine Hand langsam lösen, 3 s halten. Sonst Fuß zentimeterweise verschieben."
+   ],
+   "notice_de": "Wird die Klemme fester, wenn du die Ferse hebst?",
+   "tip_de": "Mit Kniepad oder langer Hose üben. Am Board fast nie sinnvoll.",
+   "labels": [
+    "Verkeilt"
+   ]
+  },
+  "flash-strategie": {
+   "what_de": "Flash heißt: im allerersten Versuch. Vorher sammelst du alle Infos und legst eine komplette Sequenz samt Plan B fest – dann kletterst du wie im Durchstieg.",
+   "steps_de": [
+    "Wähl einen Boulder 1–3 Grade unter deinem Maximum.",
+    "3–5 Minuten: Griffe von unten und von der Seite ansehen, bürsten, Füße festlegen.",
+    "Zweimal in Echtzeit visualisieren, dann genau ein Versuch. Trefferquote notieren."
+   ],
+   "notice_de": "Hast du an der Wand etwas entschieden, das nicht vorbereitet war?",
+   "tip_de": "Wenn du stürzt, dann im vollen Zug – nicht beim Zögern.",
+   "labels": [
+    "Vorbereiten",
+    "Einsteigen"
+   ]
+  },
+  "hueftposition-offen-geschlossen": {
+   "what_de": "Offen: beide Knie nach außen, Becken frontal an der Wand. Geschlossen: eine Hüftseite zur Wand gedreht. Die Wahl bestimmt Reichweite, Balance und Fingerlast.",
+   "steps_de": [
+    "Wähl einen Boulder unter Limit mit unterschiedlichen Zügen.",
+    "Kletter jeden Zug einmal mit offener und einmal mit geschlossener Hüfte.",
+    "Merk dir pro Zug, welche Variante weniger Fingerkraft gebraucht hat."
+   ],
+   "notice_de": "Entscheidest du offen oder geschlossen, bevor die Füße stehen?",
+   "tip_de": "Falsch ist jede Variante, die dich zum Umtreten zwingt.",
+   "labels": [
+    "Offen",
+    "Geschlossen"
+   ]
+  },
+  "momentum-aus-huefte-und-beinen": {
+   "what_de": "Du bringst den Körper mit Beinen und Hüfte in Bewegung und nutzt den Schwung, um den Griff zu erreichen. Kurz wirst du leicht, und der Arm muss nicht alles ziehen.",
+   "steps_de": [
+    "Leichter Boulder: jeden Zug mit einem kleinen Hüftimpuls statt mit Blockieren starten.",
+    "Dann einen weiten Zug auf guten Griffen wählen und die Distanz schrittweise steigern.",
+    "Zug mit nur einem Tritt: einmal mit, einmal ohne Pogo-Kick des freien Beins."
+   ],
+   "notice_de": "Bewegt sich im Video zuerst die Hüfte und zuletzt die Hand?",
+   "tip_de": "Bei engen Löchern oder sehr kleinen Leisten so wenig Schwung wie möglich.",
+   "labels": [
+    "Ausholen",
+    "Hüfte treibt",
+    "Leicht"
+   ]
+  },
+  "klettern-mit-intention": {
+   "what_de": "Du gehst mit einem konkreten Ziel in Session und Versuch, wertest jeden Sturz aus und legst dich bei harten Zügen voll fest. Try-Hard ist übbar.",
+   "steps_de": [
+    "Schreib vor dem Schuhe-Anziehen ein Ziel als Handlung auf, nicht als Ergebnis.",
+    "Am Einstieg sagen: »Ich gehe bis zum Griff.« Geht das nicht ehrlich, noch nicht los.",
+    "Nach jedem Sturz eine Antwort geben: Spannung, Momentum, Füße oder Position?"
+   ],
+   "notice_de": "Fällst du im vollen Zug – oder springst du ab?",
+   "tip_de": "Voller Einsatz ist falsch bei unsicherer Landung und bei Schmerz in Fingern oder Schulter.",
+   "labels": [
+    "Ziel notieren",
+    "Bis zum Griff"
+   ]
+  },
+  "deadpoint-timing": {
+   "what_de": "Beim Deadpoint kommt die Hand genau dann am Griff an, wenn dein Körper am höchsten Punkt kurz stillsteht. In dem Moment bist du fast schwerelos.",
+   "steps_de": [
+    "Wähl einen Zug auf einen guten Griff, der statisch gerade nicht mehr geht.",
+    "Hüfte führt: Die Greifhand bleibt am alten Griff, bis die Hüfte fast oben ist.",
+    "5 Wiederholungen mit dem Ziel, völlig lautlos anzukommen."
+   ],
+   "notice_de": "Ziehen die Zehen im Moment des Kontakts am stärksten?",
+   "tip_de": "Auf guten Griffen üben, nicht an kleinen Leisten – mehr Schwung als nötig überschießt den Griff.",
+   "labels": [
+    "Setup",
+    "Totpunkt",
+    "Kontakt"
+   ]
+  },
+  "commitment-drill": {
+   "what_de": "Du löst einen einschüchternden Zug ohne Zögern aus. Geübt wird mit einem festen Ritual – Erfolg ist der entschlossene Start, nicht das Halten.",
+   "steps_de": [
+    "Wähl einen einschüchternden Zug auf gute Griffe mit sicherer Landung.",
+    "Ritual: Setup prüfen (max. 3 s), kurz visualisieren, ausatmen, »los« – und gehen.",
+    "Nach jedem Versuch Commitment 1–10 bewerten, 2–3 Minuten Pause, gleiches Ritual."
+   ],
+   "notice_de": "Ist die Zeit bis zum Auslösen bei jedem Versuch gleich kurz?",
+   "tip_de": "Ist Angst der eigentliche Engpass oder die Landung unsicher, zuerst Sturztraining.",
+   "labels": [
+    "Ritual",
+    "Los"
+   ]
+  },
+  "dyno": {
+   "what_de": "Ein Dyno ist ein Sprung, bei dem die Hände oder alle Kontaktpunkte kurz die Wand verlassen. Die Höhe kommt aus den Beinen, die Arme führen die Bahn und fangen.",
+   "steps_de": [
+    "Wähl einen Dyno zwischen guten Griffen mit sicherer Landung.",
+    "Erst 3× nur den Zielgriff berühren – so trennst du Reichweite vom Fangen.",
+    "Dann 5 Halteversuche, jeder mit einem Fokus: Start, Beinabdruck oder Fangen."
+   ],
+   "notice_de": "Sind die Beine gestreckt, bevor die Hände loslassen?",
+   "tip_de": "Geht der Zug mit höheren Füßen statisch oder als Deadpoint, ist das die bessere Lösung.",
+   "labels": [
+    "Hocke",
+    "Absprung",
+    "Fangen"
+   ]
+  },
+  "outdoor-session-und-fels-lesen": {
+   "what_de": "Am Fels gibt es keine markierten Tritte, keinen weichen Boden und wechselnde Bedingungen. Du bereitest selbst vor: aufwärmen, putzen, Tritte suchen, Pads legen.",
+   "steps_de": [
+    "Schau dir Linie, Ausstieg, Abstieg und Landezone an, bevor du einsteigst.",
+    "Tast jeden möglichen Tritt ab, bürste ihn und merk dir die besten.",
+    "Leg die Pads an den wahrscheinlichsten Sturzpunkt und justier nach dem ersten Sturz."
+   ],
+   "notice_de": "Kennst du vor dem ersten harten Versuch alle Tritte, die du nutzt?",
+   "tip_de": "Abkürzen nur bei niedrigen, bekannten Bouldern – nie beim Aufwärmen und bei den Pads.",
+   "labels": [
+    "Tritte suchen",
+    "Pads legen"
+   ]
+  },
+  "haut-und-conditions": {
+   "what_de": "Am Limit entscheidet oft die Reibung zwischen Haut und Griff. Du steuerst sie über deine Haut (fest, glatt, trocken) und über kühle, trockene Bedingungen.",
+   "steps_de": [
+    "Vor der Session die Kuppen prüfen und lose Hautkanten flach feilen.",
+    "Zwischen den Versuchen Chalk abklopfen, Hände an der Luft trocknen und kühlen lassen.",
+    "Erst einsteigen, wenn die Haut kühl und trocken ist. Harte Versuche in die kühlste Phase."
+   ],
+   "notice_de": "Sind deine Kuppen rosa, glänzend oder brennend?",
+   "tip_de": "Aufhören, bevor die Haut durch ist. Risse sofort versorgen, nicht erst am nächsten Klettertag.",
+   "labels": [
+    "Haut-Check",
+    "Abkühlen"
+   ]
+  }
+ }
+}
