@@ -99,13 +99,17 @@
     dots(tr);
   }
   function dots(tr) {
+    const w = tr.children[0] ? tr.children[0].offsetWidth + 12 : 1, i = Math.max(0, Math.min(tr.children.length - 1, Math.round(tr.scrollLeft / w)));
+    // Höhe des Stapels folgt der sichtbaren Karte – kein Leerraum unter kürzeren Karten
+    const c = tr.children[i]; if (c && c.offsetHeight) tr.style.height = (c.offsetHeight + 8) + 'px';
     const d = tr.parentNode.querySelector('.tc-dots'); if (!d) return;
-    const w = tr.children[0] ? tr.children[0].offsetWidth + 12 : 1, i = Math.round(tr.scrollLeft / w);
     [].forEach.call(d.children, (x, k) => x.classList.toggle('on', k === i));
   }
   document.addEventListener('scroll', (ev) => { const t = ev.target; if (t && t.classList && t.classList.contains('tc-track')) dots(t); }, true);
   // Startkarte nach dem Rendern ansteuern
-  const settle = () => document.querySelectorAll('.tc-deck[data-start]').forEach(d => { const i = +d.dataset.start; d.removeAttribute('data-start'); if (i) jump(d, i); });
+  const settle = () => document.querySelectorAll('.tc-deck[data-start]').forEach(d => { const i = +d.dataset.start; d.removeAttribute('data-start'); if (i) jump(d, i); else { const tr = d.querySelector('.tc-track'); if (tr) dots(tr); } });
+  // Aufgeklappte Videos ändern die Kartenhöhe
+  document.addEventListener('toggle', (ev) => { const tr = ev.target && ev.target.closest && ev.target.closest('.tc-track'); if (tr) dots(tr); }, true);
   new MutationObserver(() => settle()).observe(document.documentElement, { childList: true, subtree: true });
 
   window.TC = { cards, ctxOf, deck, deckFor, openRow, content };
