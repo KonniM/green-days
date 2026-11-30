@@ -534,7 +534,7 @@ details.more .field + .field { margin-top: 10px; }
 
 /* Technik-Karten: swipebarer Stapel im Karten-Look (helles Papier auf dunklem Grund) */
 .tc-deck { margin: 2px 0 0; min-width: 0; max-width: 100%; }
-.tc-track { width: 100%; display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; overflow-y: hidden; transition: height .2s ease; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.tc-track { width: 100%; display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .tc-track::-webkit-scrollbar { display: none; }
 .tc { flex: 0 0 calc(100% - 26px); scroll-snap-align: start; position: relative; overflow: hidden; background: #f5f2ea; color: #1d201f; border-radius: 22px; padding: 18px 16px 14px; }
 .tc-track > .tc:only-child { flex-basis: 100%; }

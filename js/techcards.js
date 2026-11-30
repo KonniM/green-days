@@ -99,9 +99,13 @@
     dots(tr);
   }
   function dots(tr) {
-    const w = tr.children[0] ? tr.children[0].offsetWidth + 12 : 1, i = Math.max(0, Math.min(tr.children.length - 1, Math.round(tr.scrollLeft / w)));
-    // Höhe des Stapels folgt der sichtbaren Karte – kein Leerraum unter kürzeren Karten
-    const c = tr.children[i]; if (c && c.offsetHeight) tr.style.height = (c.offsetHeight + 8) + 'px';
+    const w = tr.children[0] ? tr.children[0].offsetWidth + 12 : 1, x = tr.scrollLeft / w, n = tr.children.length - 1;
+    const i = Math.max(0, Math.min(n, Math.round(x)));
+    // Höhe: während des Wischens die größere der beiden sichtbaren Karten (nichts wird abgeschnitten, nichts springt),
+    // im Stillstand die sichtbare Karte. Geändert wird nur, wenn sich der Wert wirklich ändert.
+    const a = tr.children[Math.max(0, Math.floor(x + 0.02))], b = tr.children[Math.min(n, Math.ceil(x - 0.02))];
+    const h = Math.max(a ? a.offsetHeight : 0, b ? b.offsetHeight : 0) + 8;
+    if (h > 8 && tr._h !== h) { tr._h = h; tr.style.height = h + 'px'; }
     const d = tr.parentNode.querySelector('.tc-dots'); if (!d) return;
     [].forEach.call(d.children, (x, k) => x.classList.toggle('on', k === i));
   }

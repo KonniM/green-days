@@ -49,6 +49,11 @@
       <path d="M1.2 -3.4 L5.8 2.6" stroke="${C.strap}" stroke-width="3.4" stroke-linecap="round"/>
     </g>`;
   }
+  const STYLE = { picto: false }, PK = { ink: '#2c3036', far: '#a3a8ae', bg: '#f3f0e9' };
+  function pshoe(ankle, dir, flip, col) {
+    const a = Math.atan2(dir[1], dir[0]) * 180 / Math.PI, f = flip ? -1 : 1;
+    return `<g transform="translate(${P(ankle)}) rotate(${r1(a)}) scale(1 ${f})"><path d="M-6 -4 C-9 -2 -9 4 -7 6.6 C-3 8 6 8.2 12.5 7.6 C16.6 7.2 18.6 5.6 18 3.2 C17.4 1 14 -0.4 9 -1.4 C6 -2 4.5 -4.6 3.6 -6 Z" fill="${col}"/><path d="M-6.4 7.4 C-2 8.8 7 9 13 8.4" stroke="${PK.acc || '#6a5bd6'}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/></g>`;
+  }
   function hand(wrist, dir, grip, far) {
     const a = Math.atan2(dir[1], dir[0]) * 180 / Math.PI, col = far ? C.skinF : C.skin;
     const st = `fill="${col}" stroke="${C.ink}" stroke-width="${OW}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -168,7 +173,19 @@
     }
     const near = side ? (far === 'L' ? 'R' : 'L') : null;
     let out;
-    if (side) out = legSVG(legs[far]) + armSVG(arms[far]) + torso + neck + head + legSVG(legs[near]) + armSVG(arms[near]);
+    if (STYLE.picto) {
+      // Piktogramm: eine Farbe, dicke runde Linien, Kopf frei stehend. Hintere Glieder heller.
+      const col = (fa) => fa ? PK.far : PK.ink;
+      const ln0 = (pts, w, c) => `<polyline points="${pts.map(P).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const ln = (pts, w, c) => ln0(pts, w + 5, PK.bg) + ln0(pts, w, c);     // heller Spalt trennt überlappende Teile
+      const pArm = (a) => a ? ln([a.A, a.J, a.E, add(a.E, mul(a.dir, 5))], 10, col(a.far)) : '';
+      const pLeg = (g) => g ? ln([g.A, g.J, g.E], 12.5, col(g.far)) + pshoe(g.E, g.dir, g.flip, col(g.far)) : '';
+      const pTorso = side ? ln([add(S, mul(axis, -1)), add(Pv, mul(axis, 2))], 23, PK.ink)
+        : ln([add(S, mul(perp, -L.sh)), add(S, mul(perp, L.sh))], 13, PK.ink) + ln([add(S, mul(axis, -3)), add(Pv, mul(axis, 6))], 25, PK.ink) + ln([add(Pv, mul(perp, -L.hip)), add(Pv, mul(perp, L.hip))], 14, PK.ink);
+      const pHead = `<circle cx="${r1(Hc[0])}" cy="${r1(Hc[1])}" r="${L.head + 2.5}" fill="${PK.bg}"/><circle cx="${r1(Hc[0])}" cy="${r1(Hc[1])}" r="${L.head}" fill="${PK.ink}"/>`;
+      out = side ? pLeg(legs[far]) + pArm(arms[far]) + pTorso + pHead + pLeg(legs[near]) + pArm(arms[near])
+        : pLeg(legs.L) + pLeg(legs.R) + pTorso + pHead + pArm(arms.L) + pArm(arms.R);
+    } else if (side) out = legSVG(legs[far]) + armSVG(arms[far]) + torso + neck + head + legSVG(legs[near]) + armSVG(arms[near]);
     else out = legSVG(legs.L) + legSVG(legs.R) + torso + neck + head + armSVG(arms.L) + armSVG(arms.R);
     // Ankerpunkte für Markierungen: Gelenke und Mitten der Glieder
     const J = { pelvis: Pv, chest: add(Pv, mul(axis, L.torso * 0.62)), head: Hc, sh: S, butt: add(Pv, mul(perp, side ? -9 : 0)), back: add(add(Pv, mul(axis, 24)), mul(perp, side ? -11 : 0)) };
@@ -177,7 +194,7 @@
       if (a) Object.assign(J, { ['sh' + sd]: a.A, ['el' + sd]: a.J, ['wr' + sd]: a.E, ['bi' + sd]: mul(add(a.A, a.J), 0.5), ['fa' + sd]: mul(add(a.J, a.E), 0.5), ['hand' + sd]: add(a.E, mul(a.dir, 7)) });
       if (g) Object.assign(J, { ['hip' + sd]: g.A, ['kn' + sd]: g.J, ['an' + sd]: g.E, ['th' + sd]: mul(add(g.A, g.J), 0.5), ['calf' + sd]: mul(add(g.J, g.E), 0.5), ['toe' + sd]: add(add(g.E, mul(g.dir, 15)), mul(rot(g.dir, g.flip ? -90 : 90), 4)), ['heel' + sd]: add(add(g.E, mul(g.dir, -6)), mul(rot(g.dir, g.flip ? -90 : 90), 5)) });
     });
-    return { svg: f.ghost ? `<g opacity=".28">${out}</g>` : out, S, P: Pv, H: Hc, arms, legs, J };
+    return { svg: f.ghost ? `<g opacity="${STYLE.picto ? '.18' : '.28'}">${out}</g>` : out, S, P: Pv, H: Hc, arms, legs, J };
   }
 
   // ---------- Markierungen ----------
@@ -330,5 +347,5 @@
       <g clip-path="url(#${id})">${bg ? `<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="${bg}"/>` : ''}${wall.svg}${holds}${figs}${marks}</g>${bd}</svg>`;
   }
 
-  window.Art = { render, figure, C, L };
+  window.Art = { render, figure, C, L, STYLE };
 })();
