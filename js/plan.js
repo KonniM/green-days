@@ -119,7 +119,7 @@
     return b;
   };
   const tech = (min, lines) => ({ t: 'tech', title: 'Technik-Fokus der Woche', min, count: { n: Math.max(3, Math.round(min / 4)), unit: 'Boulder' },
-    lines: lines || ['Grad: {g:tech} – zwei bis drei Grade unter deinem Limit, damit Kopf und Körper Kapazität für die Bewegung haben.', 'Ein Prozessziel wählen, ein paar Versuche filmen, nach jedem Go: Was hat sich verändert?'],
+    lines: lines || ['Grad: {g:tech} – zwei bis drei Grade unter deinem Limit, damit Kopf und Körper Kapazität für die Bewegung haben.'],
     re: (f) => tech(Math.max(10, Math.round(min * f)), lines) });
   const str = (title, min, lines, ex) => ({ t: 'str', title, min, lines, ex });
   // Kraftübung mit Gewichts-Log und Steigerungsvorschlag (gleiche Mechanik wie bei den Hängern)
@@ -255,7 +255,7 @@
       recruit(rq[0], rq[1], rn),
       subHold(sq[0], w.test ? 'Test-Woche: wenige Wiederholungen, Last wie zuletzt.' : sq[1] ? 'Diese Woche kommen Wiederholungen dazu – die Last bleibt gleich.' : i === 0 ? 'Einstieg: Last so wählen, dass es sich nach 5–6 von 10 anfühlt, und eintragen.' : 'Wiederholungen wie letzte Woche – heute steigt nur die Last, wenn es zuletzt leicht und schmerzfrei war.', !!sq[1]),
       arc(2, w.mi),
-      tech(18, ['15–20 min leichte Comp- und Slab-Technik – keine maximalen Dynos, keine harten Fingerzüge.', 'Achte auf Hüftposition, Momentum, Fußdruck, präzise Lastverteilung.', 'Dynamik nur an großen Griffen und aus den Beinen – die Finger fangen nichts ab.']),
+      tech(18, ['Grad: {g:tech}, eher leicht – keine maximalen Dynos, keine harten Fingerzüge. Dynamik nur an großen Griffen.']),
       fl(light ? 5 : 7, light ? 'Deload: 2 Sätze.' : 'Hauptreiz der Woche für dieses Ziel.'),
       cool()
     ], { low: '1 × ARC statt 2, danach nur 10 min lockere Technik.' });
@@ -548,7 +548,7 @@
     if (!s.blocks.some(b => b.t === 'tech')) {
       const m = g >= 35 ? 20 : g >= 22 ? 15 : g >= 12 ? 12 : 10;
       const k = Math.max(s.blocks.findIndex(b => b.t === 'prin'), s.blocks.findIndex(b => b.t === 'warmup'));
-      s.blocks.splice(k + 1, 0, tech(m, ['Grad: {g:tech}. Technik zuerst, solange du frisch bist – das ist zugleich der zweite Teil des Aufwärmens.', 'Zwei bis drei Boulder je dreimal klettern und jedes Mal eine Sache aus dem Prinzip der Woche ändern.', 'Einen Versuch filmen und mit den Prüfpunkten des Prinzips vergleichen.']));
+      s.blocks.splice(k + 1, 0, tech(m));
       g -= m;
     }
     // 2) Antagonisten bzw. Rumpf – was in der Einheit noch fehlt
@@ -607,18 +607,10 @@
       const w = ph.week(i, ph.weeks);
       w.sessions.forEach(s => {
         const wb = s.blocks.find(b => b.t === 'warmup'); if (wb && wb.extra) warmDetail(s, wb);
-        // Technik-Karten in jeder Trainingseinheit (nicht an Mobility-, Test-, Leistungs- und Felstagen)
-        if (s.kind !== 'mobility' && !NO_FILL[s.kind] && !s.blocks.some(b => b.t === 'prin')) {
-          const k = s.blocks.findIndex(b => b.t === 'warmup'); if (k >= 0) s.blocks.splice(k + 1, 0, prin());
-        }
-        addFlex(s, !!(w.deload || w.test || ph.id === 'taper'));
         if (!w.deload && !w.test) fillTo(s, TARGET_MIN);
         s.planId = ph.id + '-w' + (i + 1) + '-' + s.key;
         s.baseDate = D.add(mon, s.dow);
         s.phaseId = ph.id;
-        // Welche Anwendungs-Karten passen zu dieser Einheit: Circuits (Circuits, Long Circuits, ARC) und Board
-        const pb = s.blocks.find(b => b.t === 'prin');
-        if (pb) pb.ctx = [s.blocks.some(b => b.log === 'cap') ? 'circuits' : null, s.blocks.some(b => b.t === 'board' && b.count && !/^Benchmark/.test(b.title)) ? 'board' : null].filter(Boolean);
         // Harte Fingerbelastungen, wo die Einheit keine eigene Zahl nennt: schwere Sätze am Griff (Ziel-RPE ab 7), so wie das Log sie zählt
         if (s.hi == null) s.hi = s.blocks.reduce((a, b) => a + (b.hang && !b.hang.lift && b.hang.grip !== 'Weighted Pull-up' && (b.hang.target || 0) >= 7 ? (b.hang.sets || 1) : 0), 0);
       });

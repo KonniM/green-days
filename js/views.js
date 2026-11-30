@@ -219,6 +219,7 @@
       return h + LIB.principles.map((p, i) => `<article class="card principle"><span class="eyebrow">${e(p.tag || '')}</span><h3>${e(p.title_de)}</h3>${(p.paras || [p.text_de]).map(t => `<p>${e(t)}</p>`).join('')}
         ${p.list ? `<ul class="points">${p.list.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}${p.source ? `<p class="src">Quelle: ${p.source.indexOf('http') === 0 ? `<a href="${e(p.source)}" target="_blank" rel="noopener">${e(p.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : e(p.source)}</p>` : ''}</article>`).join('');
     }
+    if (ui.lib === 'skill' && window.TT) return h + `<p class="hint">Sieben Themen, je ein paar Punkte, auf die du beim Bouldern achtest. Tippe ein Thema an, um die Punkte zu sehen und einzuschätzen, wie sicher sie sitzen.</p>` + TT.listHTML();
     const list = ui.lib === 'ex' ? LIB.exercises : ui.lib === 'skill' ? LIB.skills : LIB.mobility;
     const key = ui.lib === 'skill' ? 'theme' : 'group', groups = GROUPS[ui.lib];
     h += `<div class="chips" role="group" aria-label="Filter">${[['all', 'Alle']].concat(Object.keys(groups).filter(g => list.some(x => x[key] === g)).map(g => [g, groups[g]])).map(g => `<button class="chip chip-btn" aria-pressed="${ui.libGroup === g[0]}" data-act="lib-group" data-v="${g[0]}">${e(g[1])}</button>`).join('')}</div>

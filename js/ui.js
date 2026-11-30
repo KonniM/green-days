@@ -164,15 +164,8 @@
       }
     }
     if (b.t === 'flex' && window.Flex) { lines = live ? Flex.lines(b, dt).slice(0, 1) : Flex.lines(b, dt); extra += live ? Flex.live(b) : Flex.link(); }   // live: jede Übung als Karte mit Video statt als Zeile
-    // Technik-Karten: live der ganze Stapel, in der Plan-Ansicht eine Zeile zum Öffnen; Skill- und Kletterblöcke verweisen auf ihre Karte
-    const tw = window.TC ? Plan.weekAt(dt) : null, tctx = live && window.TC ? TC.ctxOf(curS()) : (b.ctx || []);
-    if (b.t === 'prin' && tw) {
-      const list = TC.cards(tw, b.ctx || tctx);
-      if (live) { lines = []; extra += TC.fold(list, TC.deck(list, 0)); }
-      else if (list.length) { lines = [`${list.length} Karten: ${list.map(c => TC.content(c).title).join(' · ')}`]; extra += `<button class="link-row" data-act="tc-open" data-mon="${tw.monday}" data-ctx="${(b.ctx || []).join(',')}" data-i="0"><span>Technik-Karten ansehen</span><span>›</span></button>`; }
-    }
-    if (live && tw && b.t === 'tech') extra += TC.openRow(tw, tctx, 'skill', 'Karte');
-    if (live && tw && (b.log === 'cap' || (b.t === 'board' && b.count))) extra += TC.openRow(tw, tctx, b.t === 'board' ? 'board' : 'circuits', 'Technik-Karte');
+    // Technik-Block: Thema der Woche mit zwei Punkten, worauf du beim Bouldern achtest
+    if (b.t === 'tech' && window.TT) { const tl = TT.blockLines(Plan.weekAt(dt)); if (tl) { lines = [lines[0]].concat(tl.lines); extra += `<button class="link-row" data-act="tt-open" data-id="${e(tl.theme.id)}"><span>${e(tl.theme.name_de)}: alle Punkte</span><span>›</span></button>`; } }
     if (ex && !(b.t === 'goal' && window.Goals && Goals.cur(b.goal))) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex)}"><span>${e(ex.item.name_de)}</span><span>Cues & Video ›</span></button>`;
     (b.phyList || (b.phy ? [b.phy] : [])).forEach(x => { extra += `<button class="link-row" data-act="phy-ex" data-c="${e(x[0])}" data-p="${x[1]}" data-ex="${e(x[2])}"><span>${e(x[3] || 'So geht die Übung')}</span><span>Ablauf & Video ›</span></button>`; });
     if (b.ex2 && find(b.ex2)) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex2)}"><span>${e(find(b.ex2).item.name_de)}</span><span>Cues & Video ›</span></button>`;
@@ -281,7 +274,7 @@
   const skillRate = (sk) => { const lvl = S().skillLevels[sk.id] || 0; return `<div class="scale scale-wide skill-lv"><input type="hidden" name="lv" value="${lvl}">${SKILL_LV.map((t, i) => `<button type="button" data-act="skill-lv" data-id="${e(sk.id)}" data-v="${i + 1}" aria-checked="${lvl === i + 1}">${t}</button>`).join('')}</div>`; };
   function skillCard(w) {
     const sk = skillOfWeek(w); if (!sk) return '';
-    if (window.TC) return `<section class="tc-week"><header><span class="eyebrow">Technik diese Woche</span><button class="btn btn-ghost btn-sm" data-act="skill-swap" data-mon="${w.monday}">Anderer Skill</button></header>${TC.fold(TC.cards(w, []), TC.deckFor(w, []))}</section>`;
+    if (window.TT) return TT.weekCard(w);
     return `<article class="card skill"><header class="card-head"><span class="eyebrow">Technik-Fokus der Woche</span><span class="meta">${e(THEMES[sk.theme] || sk.theme)}</span></header>
       <h3>${e(sk.name_de)}</h3><p class="one">${e(sk.one_de || firstSentence(sk.concept_de))}</p>
       ${clipHTML(sk)}
@@ -692,6 +685,7 @@
     },
     'skill-swap': (el) => {
       const w = Plan.weekAt(el.dataset.mon), cur = skillOfWeek(w);
+      if (window.TT) { sheet('Technik-Fokus wählen', TT.swapHTML(w), { tall: true }); return; }
       sheet('Technik-Fokus wählen', Object.keys(THEMES).map(t => { const l = LIB.skills.filter(s => s.theme === t); return l.length ? `<h3 class="list-h">${e(THEMES[t])}</h3>` + l.map(s => `<button class="link-row${cur && cur.id === s.id ? ' is-cur' : ''}" data-act="skill-set" data-mon="${w.monday}" data-id="${e(s.id)}"><span>${e(s.name_de)}</span><span>${s.levels.map(x => LEVELS[x][0]).join(' ')}</span></button>`).join('') : ''; }).join(''), { tall: true });
     }
   };

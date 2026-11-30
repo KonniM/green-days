@@ -98,9 +98,10 @@
     { k: 'board', label: 'Board', name: 'Board-Limit', tipp: 'Limit-Bouldern am Board (ab Phase 2): Kraft in harte Einzelzüge umsetzen.' },
     { k: 'cap', label: 'Kapazität', name: 'Kapazität', est: 1, tipp: 'Submax Circuits und Long Circuits – genau dafür ist der Malta-Block da.' },
     { k: 'mob', label: 'Mobility', name: 'Beweglichkeit', est: 1, tipp: 'Pancake- und Spagat-Stufen an den Ruhetagen, 3× pro Woche. Kurz und regelmäßig schlägt lang und selten.' },
-    { k: 'tech', label: 'Technik', name: 'Technik', est: 1, tipp: 'Den Wochen-Fokus an leichten Bouldern üben und danach ehrlich einschätzen.' }
+    { k: 'tech', label: 'Technik', name: 'Technik', est: 1, tipp: 'Beim Bouldern auf die zwei Punkte der Woche achten und sie danach ehrlich einschätzen.' }
   ];
   function techShare() {
+    if (window.TT) return TT.share();
     const lv = S().skillLevels, ids = LIB.skills.map(s => s.id), rated = ids.filter(id => lv[id]);
     return { rated: rated.length, total: ids.length, avg: rated.length ? rated.reduce((a, id) => a + lv[id], 0) / rated.length : 0 };
   }
@@ -114,7 +115,7 @@
     if (inp.cap != null) v.cap = Math.min(14, inp.cap + 3);
     const mob = [[inp.pancake, PANCAKE], [inp.split, SPLIT], [inp.fold, FOLD]].filter(x => x[0] != null).map(x => x[0] / (x[1].length - 1));
     if (mob.length) v.mob = 2 + 10 * mob.reduce((a, b) => a + b, 0) / mob.length;
-    const ts = techShare(); if (ts.rated >= 8) v.tech = 2 + 10 * (ts.avg - 1) / 3;   // Ø deiner eingeschätzten Skills: neu = V2 … automatisch = V12
+    const ts = techShare(); if (ts.rated >= 8) v.tech = 2 + 10 * (ts.avg - 1) / 3;   // Ø deiner eingeschätzten Technik-Punkte: neu = V2 … automatisch = V12
     Object.keys(v).forEach(k => { v[k] = Math.max(0, Math.min(14, Math.round(v[k] * 10) / 10)); });
     return { v, raw };
   }
@@ -205,7 +206,7 @@
     [4, 8, 16].forEach(n => add(n + ' Wochen im ACWR-Sweet-Spot', f.sweet, n));
     add('Standort bestimmt', S().tests.length, 1); add('Standort zum zweiten Mal bestimmt', S().tests.length, 2);
     GOALS.forEach(g => { const c = cur(g.id); if (c) add(g.name_de, c.done ? c.total : c.n - 1, c.total, 'Stufen'); });
-    const ts = techShare(); add('10 Skills eingeschätzt', ts.rated, 10); add('10 Skills sitzen sicher', LIB.skills.filter(s => (S().skillLevels[s.id] || 0) >= 3).length, 10);
+    const ts = techShare(); add('10 Technik-Punkte eingeschätzt', ts.rated, 10); add('10 Technik-Punkte sitzen sicher', ts.sure != null ? ts.sure : LIB.skills.filter(s => (S().skillLevels[s.id] || 0) >= 3).length, 10);
     [10, 30].forEach(n => add(n + ' Mobility-Einheiten', f.mob, n));
     return m;
   }
@@ -386,7 +387,7 @@
     const wk = today < list[0].start ? 0 : Math.min(total, Math.floor(D.diff(today, list[0].start) / 7) + 1);
     const ms = milestones(f), got = ms.filter(x => x.ok), open = ms.filter(x => !x.ok).sort((a, b) => b.have / b.need - a.have / a.need).slice(0, 4);
     const ts = techShare();
-    const themes = Object.keys(THEMES).map(t => { const l = LIB.skills.filter(s => s.theme === t); return { t, n: l.length, rated: l.filter(s => S().skillLevels[s.id]).length, avg: l.length ? l.reduce((a, s) => a + (S().skillLevels[s.id] || 0), 0) / l.length : 0 }; }).filter(x => x.n);
+    const themes = window.TT ? TT.themeStats() : Object.keys(THEMES).map(t => { const l = LIB.skills.filter(s => s.theme === t); return { t, name: THEMES[t], n: l.length, rated: l.filter(s => S().skillLevels[s.id]).length, avg: l.length ? l.reduce((a, s) => a + (S().skillLevels[s.id] || 0), 0) / l.length : 0 }; }).filter(x => x.n);
     const tile = (big, label, sub) => `<div class="tile"><b>${big}</b><span>${e(label)}</span>${sub ? `<em>${e(sub)}</em>` : ''}</div>`;
     return `<article class="card hero-goal"><span class="eyebrow">Auf dem Weg zu 8A · November 2027</span>
         <h3>${wk ? `Woche ${wk} von ${total}` : 'Der Plan startet am ' + e(D.long(list[0].start))}${w ? ` · ${e(w.phase.short)}` : ''}</h3>
@@ -405,8 +406,8 @@
         <p class="hint">Die aktuelle Stufe steht automatisch in deinen Sessions und Mobility-Tagen.</p></article>` : ''}
       ${window.Flex ? Flex.card() : ''}
       <article class="card"><header class="card-head"><h3>Technik</h3><span class="meta">${ts.rated} von ${ts.total} eingeschätzt</span></header>
-        ${themes.map(x => `<div class="th-row"><span>${e(THEMES[x.t])}</span><span class="pbar"><i style="width:${Math.round(x.avg / 4 * 100)}%"></i></span><em>${x.rated}/${x.n}</em></div>`).join('')}
-        <p class="hint">Balken: wie sicher die Skills eines Themas sitzen (neu → bewusst → sicher → automatisch). Zahl: eingeschätzte Skills. Schätze einen Skill ein, nachdem du ihn geübt hast.</p></article>
+        ${themes.map(x => `<div class="th-row" data-act="tt-open" data-id="${e(x.t)}"><span>${e(x.name || THEMES[x.t])}</span><span class="pbar"><i style="width:${Math.round(x.avg / 4 * 100)}%"></i></span><em>${x.rated}/${x.n}</em></div>`).join('')}
+        <p class="hint">Balken: wie sicher die Punkte eines Themas sitzen (neu → bewusst → sicher → automatisch). Zahl: eingeschätzte Punkte. Tippe ein Thema an, um es einzuschätzen.</p></article>
       <article class="card"><header class="card-head"><h3>Meilensteine</h3><span class="meta">${got.length} erreicht</span></header>
         ${open.length ? `<span class="eyebrow">Als Nächstes</span>${open.map(x => `<div class="ms"><span>${e(x.label)}</span><span class="pbar"><i style="width:${Math.round(x.have / x.need * 100)}%"></i></span><em>${x.have}/${x.need}</em></div>`).join('')}` : ''}
         ${got.length ? `<div class="badges">${got.map(x => `<span class="badge">✓ ${e(x.label)}</span>`).join('')}</div>` : '<p class="empty">Dein erster Meilenstein kommt mit der ersten geloggten Session.</p>'}</article>`;
