@@ -149,6 +149,7 @@
     return b.map((x, k) => k % 2 === 0 ? e(gfill(x, dt)) : withD(parN(a[k]), parN(x))).join('');
   }
   const baseB = (s, i) => s && s.base && s.base.blocks[i] !== s.blocks[i] ? s.base.blocks[i] : null;
+  const planRefs = {}; let planRefN = 0;
   function blockHTML(b, i, live, draft, date, b0) {
     const src = Object.create(null);
     if (b0 && b0.lines && b.lines && b0.lines.length === b.lines.length) b.lines.forEach((l, k) => { src[l] = b0.lines[k]; });
@@ -166,9 +167,11 @@
     if (b.t === 'flex' && window.Flex) { lines = live ? Flex.lines(b, dt).slice(0, 1) : Flex.lines(b, dt); extra += live ? Flex.live(b) : Flex.link(); }   // live: jede Übung als Karte mit Video statt als Zeile
     // Technik-Block: Thema der Woche mit zwei Punkten, worauf du beim Bouldern achtest
     if (b.t === 'tech' && window.TT) { const tl = TT.blockLines(Plan.weekAt(dt)); if (tl) { lines = [lines[0]].concat(tl.lines); extra += `<button class="link-row" data-act="tt-open" data-id="${e(tl.theme.id)}"><span>${e(tl.theme.name_de)}: alle Punkte</span><span>›</span></button>`; } }
-    if (ex && !(b.t === 'goal' && window.Goals && Goals.cur(b.goal))) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex)}"><span>${e(ex.item.name_de)}</span><span>Cues & Video ›</span></button>`;
+    // Übung aus dem Block heraus öffnen: die Zeilen des Blocks gehen mit, damit oben „Heute laut Plan“ steht
+    const planRef = () => { const k = 'p' + (++planRefN); planRefs[k] = { title: b.title, lines: () => lines.map(l => gfill(l, dt)) }; return k; };   // liest die Zeilen erst beim Öffnen, inkl. Tagesziel in kg
+    if (ex && !(b.t === 'goal' && window.Goals && Goals.cur(b.goal))) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex)}" data-ref="${planRef()}"><span>${e(ex.item.name_de)}</span><span>Cues & Video ›</span></button>`;
     (b.phyList || (b.phy ? [b.phy] : [])).forEach(x => { extra += `<button class="link-row" data-act="phy-ex" data-c="${e(x[0])}" data-p="${x[1]}" data-ex="${e(x[2])}"><span>${e(x[3] || 'So geht die Übung')}</span><span>Ablauf & Video ›</span></button>`; });
-    if (b.ex2 && find(b.ex2)) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex2)}"><span>${e(find(b.ex2).item.name_de)}</span><span>Cues & Video ›</span></button>`;
+    if (b.ex2 && find(b.ex2)) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex2)}" data-ref="${planRef()}"><span>${e(find(b.ex2).item.name_de)}</span><span>Cues & Video ›</span></button>`;
     if (rt) extra += b.t === 'warmup' ? `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>Die Übungen dazu mit Video</span><span>Ansehen ›</span></button>` : `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>${e(rt.item.name_de)}</span><span>Routine ›</span></button>`;
     if (b.log === 'hang' && window.Loads) { const wl = Loads.line(b, dt); if (wl) lines = [wl].concat(lines); }
     let ctrl = '';
@@ -720,6 +723,6 @@
   });
   document.addEventListener('input', (ev) => { const post = ev.target.closest('#post'); if (post && ev.target.type === 'number') paintLoad(post.closest('.sheet-wrap') || post); });
 
-  window.UI = { e, $, $$, S, LIB, GD, gd, LEVELS, THEMES, find, chip, kindChip, gdBadge, scale, field, readForm, toast, sheet, closeSheet, skillOfWeek, blockHTML, sessionCard, acwrCard, acwrProjection, render, clipHTML, clipLen, firstSentence, stepper, skillRate, logLine, nav, views, actions: {}, afterRender: {}, renderSession };
+  window.UI = { planRefs: () => planRefs, e, $, $$, S, LIB, GD, gd, LEVELS, THEMES, find, chip, kindChip, gdBadge, scale, field, readForm, toast, sheet, closeSheet, skillOfWeek, blockHTML, sessionCard, acwrCard, acwrProjection, render, clipHTML, clipLen, firstSentence, stepper, skillRate, logLine, nav, views, actions: {}, afterRender: {}, renderSession };
   document.addEventListener('DOMContentLoaded', () => { render(); if (S().draft) renderSession(); });
 })();

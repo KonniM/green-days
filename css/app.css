@@ -557,3 +557,7 @@ details.more .field + .field { margin-top: 10px; }
 .tt-err span:last-child { color: var(--text); font-weight: 600; }
 .tt-card .lib-main .pbar { margin-top: 8px; max-width: 220px; }
 .th-row[data-act] { cursor: pointer; }
+
+/* Übung aus dem Plan geöffnet: Plan-Zahlen zuerst */
+.plan-now { border-left: 3px solid var(--chalk); }
+.plan-now .points { margin-top: 6px; }

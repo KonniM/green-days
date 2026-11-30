@@ -73,10 +73,10 @@
       ],
       "purpose_de": "Maximalkraft der Fingerbeuger über kurze, sehr intensive isometrische Hänge mit vollständiger Erholung – vor allem ein neuronaler Reiz (Rekrutierung). Standard-Kraftprotokoll bei Lattice und Paradigm.",
       "how_de": [
-        "Gründlich aufwärmen: leichtes Klettern, dann 3–4 ansteigende Hänge an der Trainingsleiste.",
+        "Gründlich aufwärmen und direkt davor die Finger-Leiter: No-Hangs am Block, dann 1–2 Hänge an der Hang-Kante.",
         "20-mm-Leiste im Half Crimp (vier Finger) greifen, Schultern aktiv, Ellbogen minimal gebeugt.",
         "Last über Zusatzgewicht oder Pulley so einstellen, dass 7–10 s sauber gelingen und noch 2–3 s Reserve bleiben.",
-        "Einen Hang ausführen, kontrolliert absetzen und 2–3 min (bei sehr hoher Last bis 5 min) pausieren.",
+        "Einen Hang ausführen, kontrolliert absetzen und voll pausieren – wie lange, steht im Plan (meist 3–4 min).",
         "Satz oder Einheit beenden, sobald die Finger aufgehen oder die Zielzeit nicht mehr erreicht wird."
       ],
       "dose": {
@@ -590,7 +590,7 @@
       "how_de": [
         "Pro Zyklus einen Hauptgriff (meist Half Crimp) und einen Nebengriff festlegen.",
         "3-Finger-Drag an 20 mm: Zeige-, Mittel- und Ringfinger eingehängt, Mittelgelenke fast gestreckt, kleiner Finger locker.",
-        "7–10 s hängen oder am Block anheben, 2–3 min Pause.",
+        "7–10 s hängen oder am Block anheben, Sätze und Pause wie im Plan.",
         "Optional Back-3-Half-Crimp (Mittel-, Ring-, kleiner Finger) als Schwachstellenarbeit ergänzen.",
         "Nach 4–6 Wochen den Nebengriff wechseln (z. B. Pinch, Sloper, Pocket), je nach Projektanforderung."
       ],
@@ -651,7 +651,7 @@
         "Block seitlich greifen, Daumen gegenüber den Fingern, Handgelenk neutral.",
         "Über die Beine anheben und 5–7 s halten.",
         "Gewicht Satz für Satz nach Gefühl (RPE) steigern, bis die letzten Sätze schwer sind.",
-        "Pro Hand arbeiten, 2–3 min Pause."
+        "Pro Hand arbeiten, Pause wie im Plan."
       ],
       "dose": {
         "intermediate": "4 × 5–7 s pro Hand, ansteigend bis RPE 8, 2 min Pause, 1×/Woche",
@@ -1225,8 +1225,8 @@
         "Vollständig aufwärmen, inklusive ansteigend schwerer Boulder und Finger-Leiter.",
         "2–4 Projekte oder Einzelzüge am persönlichen Limit wählen (steiles Board, kurze Sequenzen).",
         "Jeder Versuch mit maximalem Einsatz – auch ein gehaltener Einzelzug ist ein Erfolg.",
-        "Zwischen den Versuchen 3–5 min vollständig pausieren.",
-        "Einheit beenden, sobald Kraft oder Explosivität sichtbar nachlassen (meist nach 45–60 min)."
+        "Zwischen den Versuchen vollständig pausieren – wie lange, steht im Plan (am Board meist 3–5 min, am Fels länger).",
+        "Einheit beenden, sobald Kraft oder Explosivität sichtbar nachlassen."
       ],
       "dose": {
         "intermediate": "30–40 min, ca. 8–12 Qualitätsversuche an 2–3 Bouldern, 3 min Pause, 1×/Woche",
@@ -1324,7 +1324,7 @@
         "Benchmarks am MoonBoard (oder Klassiker auf TB2/Kilter) nahe am Flash- bis Maximalgrad auswählen.",
         "Härtere Boulder im eigenen Stil, etwas leichtere in Schwächen-Stilen.",
         "Pro Boulder genau drei Versuche mit vollem Einsatz.",
-        "Zwischen den Versuchen etwa 3 min Pause; dann nächster Boulder.",
+        "Zwischen den Versuchen voll pausieren; dann nächster Boulder.",
         "Ergebnisse loggen; TB2-Boulder gespiegelt wiederholen, um Seitenunterschiede auszugleichen."
       ],
       "dose": {
@@ -1423,10 +1423,10 @@
       "purpose_de": "Kapazität und Toleranz für hohes Boulder-Volumen bei kontrollierter mittlerer Intensität: viele saubere Durchstiege auf oder knapp unter Flash-Niveau.",
       "how_de": [
         "Auswahl an Bouldern auf oder knapp unter dem Flash-Grad treffen, Stile mischen.",
-        "Alle 3 min einen Boulder starten.",
+        "Zwischen den Bouldern kurz pausieren, sodass jeder Versuch frisch ist.",
         "Ziel ist Flash oder Durchstieg in höchstens zwei Versuchen.",
         "Bewegungsqualität auch bei aufkommender Ermüdung halten.",
-        "Etwa 20 Boulder in 60 min; früher aufhören, wenn die Qualität kippt."
+        "Anzahl und Grad stehen im Plan; früher aufhören, wenn die Qualität kippt."
       ],
       "dose": {
         "beginner": "10–12 Boulder in 30–40 min (1 Boulder alle 3 min), deutlich unter dem Limit",
@@ -1582,7 +1582,7 @@
         "Sehr leichtes Gelände wählen: große Griffe, Circuit oder Board mit ‚French Traversing' (Füße bei Bedarf am Boden).",
         "Kontinuierlich klettern, ohne nennenswerten Pump – du kannst jederzeit ausschütteln.",
         "Steigt der Pump, Intensität senken oder in Intervalle teilen (klettern, kurz pausieren, weiter).",
-        "Alternative: denselben sehr leichten Boulder 4–6× am Stück, 2–3 min Pause, mehrere Sätze.",
+        "Alternative: denselben sehr leichten Boulder mehrmals am Stück hoch und wieder abklettern.",
         "Als eigene lockere Einheit, als Cool-down oder an aktiven Erholungstagen."
       ],
       "dose": {
@@ -1631,7 +1631,7 @@
     },
     {
       "id": "aerobic-capacity-intervals",
-      "name_de": "Aerobe Kapazität: 1 on / 1 off",
+      "name_de": "Submax Boulder Circuits (aerobe Kapazität)",
       "group": "capacity",
       "levels": [
         "intermediate",
@@ -1641,9 +1641,9 @@
       "purpose_de": "Intensiverer aerober Reiz (Lattice: Aerobic Capacity): ein moderater Pump, der in der Pause wieder verschwindet. Verbessert die Erholungsrate zwischen harten Versuchen – der Hauptnutzen von Ausdauerarbeit für Boulderer.",
       "how_de": [
         "Circuit, Wandbereich oder Board mit größeren Griffen wählen.",
-        "1 min klettern bei etwa RPE 4/10 – es baut sich ein moderater Pump auf.",
-        "1 min abseits der Wand pausieren, bis der Pump weitgehend weg ist.",
-        "Zehnmal wiederholen; kein Durchgang endet nahe am Versagen.",
+        "Kurz klettern bei etwa RPE 4–6 – es baut sich ein moderater Pump auf.",
+        "Abseits der Wand pausieren, bis der Pump weitgehend weg ist.",
+        "Runden wiederholen; kein Durchgang endet nahe am Versagen. Arbeits- und Pausenzeit sowie die Rundenzahl stehen im Plan.",
         "Progression: Arbeitszeit verlängern oder Schwierigkeit leicht erhöhen."
       ],
       "dose": {

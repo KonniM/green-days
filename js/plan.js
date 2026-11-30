@@ -101,7 +101,7 @@
     re: (f) => arc(n, scaleN(mins, f), o)
   });
   const longC = (n, mins) => ({
-    t: 'cap', title: 'Long Circuits', min: n * lo(mins) + (n - 1) * 3 + 2, ex: EX.longEasy, log: 'cap', rpeT: [4, 6],
+    t: 'cap', title: 'Long Circuits', min: n * lo(mins) + (n - 1) * 3 + 2, log: 'cap', rpeT: [4, 6],
     count: { n, unit: 'Sätze', sec: lo(mins) * 60 },
     lines: [`${n} × ${rng(mins)} min leichte, zusammenhängende Sequenzen, 3 min Satzpause`, 'Grad: {g:circ} · Pump 2–4/10, gleichmäßiges Tempo', 'Letzter Satz in gleicher Qualität wie der erste.'],
     timer: { label: 'Long Circuits', prep: 15, work: lo(mins) * 60, rest: 180, reps: n, repName: 'Satz', workName: 'Klettern', repLabel: 'Sätze', note: `Plan: ${n} × ${rng(mins)} min.` },
@@ -368,7 +368,7 @@
       warm(22, ['Aufwärm-Leiter an der Leiste, dann 2–3 dynamische Züge an guten Griffen.']),
       hangs(2, { hold: true, lines: ['Erhaltungsdosis mit aktueller Last – dient hier auch als Aktivierung.'] }),
       test
-        ? str('Power-Check', 20, ['3 Benchmark-Züge oder -Boulder aus Woche 1 wiederholen: höher, kontrollierter, weniger Versuche?', 'Maximal 8 Versuche insgesamt, volle Pausen.'], EX.explosive)
+        ? str('Power-Check', 20, ['3 Benchmark-Züge oder -Boulder aus Woche 1 wiederholen: höher, kontrollierter, weniger Versuche?', 'Maximal 8 Versuche insgesamt, volle Pausen.'])
         : light
         ? board('Lockere dynamische Boulder', 20, ['{n} dynamische Boulder am Flash-Level ({g:flash}), RPE 6. Schnell, aber entspannt.'], { ex: EX.flash, rest: [120, 180], n: [4, 5] })
         : campusOk

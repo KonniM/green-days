@@ -271,9 +271,13 @@
         <h4 class="sec-h">Wie gut sitzt es?</h4>${skillRate(x)}${skillTrend(x.id)}
         <h4 class="sec-h">Ganzes Video</h4>${videoHTML(x.video)}`;
     } else {
+      // Aus einem Plan-Block geöffnet: die Zahlen des Plans gelten, allgemeine Dosierungen nur eingeklappt zur Info
+      const ref = el.dataset.ref && UI.planRefs ? UI.planRefs()[el.dataset.ref] : null;
+      h += ref ? `<article class="card plan-now"><span class="eyebrow">Heute laut Plan · ${e(ref.title)}</span><ul class="points">${(typeof ref.lines === 'function' ? ref.lines() : ref.lines).map(l => `<li>${e(l)}</li>`).join('')}</ul><p class="meta">Diese Zahlen gelten. Unten steht, wie die Übung grundsätzlich geht.</p></article>` : '';
       h += `<p class="lead">${e(x.purpose_de || '')}</p>${clipHTML(x)}${x.clip ? '' : videoHTML(x.video)}`;
-      h += ul('So geht’s', x.how_de, 'steps') + doseHTML(x.dose, f.type === 'mob' ? 'mobility' : 'strength') + ul('Cues', x.cues_de, 'cues') + ul('Fehler & Sicherheit', x.mistakes_de, 'points not');
-      if (x.timer && x.timer.work) h += `<button class="btn btn-primary btn-block" data-act="lib-timer" data-id="${e(x.id)}">⏱ Timer für diese Übung</button>`;
+      const dose = doseHTML(x.dose, f.type === 'mob' ? 'mobility' : 'strength');
+      h += ul('So geht’s', x.how_de, 'steps') + (ref && dose ? `<details class="more"><summary>Allgemeine Dosierungen (nicht für heute)</summary>${dose}</details>` : dose) + ul('Cues', x.cues_de, 'cues') + ul('Fehler & Sicherheit', x.mistakes_de, 'points not');
+      if (x.timer && x.timer.work && !ref) h += `<button class="btn btn-primary btn-block" data-act="lib-timer" data-id="${e(x.id)}">⏱ Timer für diese Übung</button>`;
       if (x.equipment && x.equipment.length) h += `<p class="meta">Material: ${e(x.equipment.join(', '))}</p>`;
       if (x.clip) h += `<h4 class="sec-h">Ganzes Video</h4>${videoHTML(x.video)}`;
     }
