@@ -65,7 +65,7 @@
       `4) 2 min Schultern: Außenrotation mit Band 1 × 10–12 (1 s halten), dann Scap Pulls 2 × 6 an großen Griffen.`,
       `5) ${easy} min leichte Boulder {g:warm}, langsam steigend. Darin 2 min Wand-Drill: offene Hüfte, High Step, Drop-Knee.`];
     let n = 6;
-    if (finger) L.push(`${n++}) ${ladder} min Finger-Leiter am Block (No-Hangs, Füße am Boden): pro Hand 4 × 10 s, Kraft über 2–3 s aufbauen, 30 → 50 → 65 → 80 %. Offene Hand vor halber Leiste.`);
+    if (finger) L.push(`${n++}) ${ladder} min Finger-Leiter am Block (No-Hangs, Füße am Boden): pro Hand 4 × 10 s, Kraft über 2–3 s aufbauen. Anstrengung von Zug zu Zug 3 → 5 → 7 → 8 von 10 (10 = so fest du kannst). Offene Hand vor halber Leiste.`);
     if (board) L.push(`${n++}) ${pyr} min Boulder-Pyramide: 2 mittlere Boulder ({g:mod}), dann ${hard ? '1 fordernder ({g:flash}) und 2 entschlossene Einzelzüge an guten Griffen' : '1 Boulder auf dem Niveau des Board-Blocks'}. Danach 3 min Pause.`);
     if (hang) L.push('Die Finger-Leiter (No-Hangs am Block) machst du direkt vor den Max Hangs – sie steht dort im Block.');
     wb.lines = L.concat((wb.extra || []).filter(l => !/Boulder|Bouldern/.test(l)));   // Bouldern steht schon in Schritt 5 und 7
@@ -77,7 +77,7 @@
       t: 'hang', title: o.title || 'Max Hangs', min: Math.round((sets * (secs + rest)) / 60) + (o.title ? 6 : 8), ex: o.ex === null ? undefined : (o.ex || EX.maxHang), phy: o.phy, log: 'hang',
       hang: { sets, secs, grip: o.grip || 'Half Crimp', edge: o.edge || 20, target: o.target || 8, step: o.step || 1.25, label: o.label, hold: o.hold, test: o.test },
       lines: [`${sets} × ${secs} s · ${o.grip || 'Half Crimp'} · ${o.edge || 20} mm · ${Math.round(rest / 60)} min Pause`]
-        .concat(!o.title ? ['Direkt davor die Finger-Leiter (Zeit ist im Block enthalten): erst am Block ohne Hängen (No-Hangs), pro Hand 5 × 10 s mit steigender Kraft 30 → 50 → 65 → 80 → 90 %, je 30 s Pause. Dann 1–2 kurze Hänge an der Hang-Kante mit etwa 80 % der Ziellast und 2–3 min Pause.'] : [])
+        .concat(!o.title ? ['Direkt davor die Finger-Leiter (Zeit ist im Block enthalten): erst am Block ohne Hängen (No-Hangs), pro Hand 5 × 10 s, je 30 s Pause. Die Anstrengung steigt von Zug zu Zug: 3 → 5 → 7 → 8 → 9 von 10 (10 = so fest du kannst ziehen). Dann 1–2 kurze Hänge an der Hang-Kante mit etwa der Hälfte des heutigen Zusatzgewichts und 2–3 min Pause.'] : [])
         .concat(o.lines || []), ex2: !o.title ? EX.warmHang : undefined,
       timer: { label: o.title || 'Max Hangs', prep: 10, work: secs, rest, reps: sets, repName: 'Hang', workName: 'Hängen', repLabel: 'Hangs' },
       // Hangs werden nie hochskaliert – nur bei Warnsignalen reduziert.

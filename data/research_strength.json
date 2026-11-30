@@ -765,15 +765,15 @@
       "purpose_de": "Finger und Ringbänder stufenweise auf die Max Hangs vorbereiten, ohne müde zu werden. Erst am Block ohne Hängen (pro Hand, gut dosierbar), dann kurz an der Hang-Kante.",
       "how_de": [
         "Vorher allgemein aufgewärmt: Puls, Sehnengleiten, Schultern, leichte Boulder (siehe Aufwärmen).",
-        "No-Hangs am Block, Füße am Boden: pro Hand 5 × 10 s, Kraft über 2–3 s aufbauen – 30 → 50 → 65 → 80 → 90 %, je 30 s Pause.",
+        "No-Hangs am Block, Füße am Boden: pro Hand 5 × 10 s, je 30 s Pause. Die Anstrengung steigt von Zug zu Zug: 3 → 5 → 7 → 8 → 9 von 10 (10 = so fest du kannst ziehen). Kraft jeweils über 2–3 s aufbauen.",
         "Offene Hand zuerst, dann halbe Leiste. Nicht voll aufstellen.",
-        "Dann 1–2 kurze Hänge an der Hang-Kante mit etwa 80 % der Ziellast.",
+        "Dann 1–2 kurze Hänge an der Hang-Kante mit etwa der Hälfte des heutigen Zusatzgewichts.",
         "2–3 min Pause, dann der erste Max-Hang-Satz."
       ],
       "dose": {
-        "beginner": "Pro Hand 4 × 10 s bis etwa 70 %, dann 1 Hang mit 70 %",
-        "intermediate": "Pro Hand 5 × 10 s bis etwa 85 %, dann 1–2 Hänge mit 80 %",
-        "advanced": "Pro Hand 5 × 10 s bis etwa 90 %, dann 2 Hänge mit 80–85 %",
+        "beginner": "Pro Hand 4 × 10 s bis Anstrengung 7 von 10, dann 1 Hang",
+        "intermediate": "Pro Hand 5 × 10 s bis Anstrengung 8–9 von 10, dann 1–2 Hänge mit halbem Zusatzgewicht",
+        "advanced": "Pro Hand 5 × 10 s bis Anstrengung 9 von 10, dann 2 Hänge mit halbem Zusatzgewicht",
         "expert": "wie advanced"
       },
       "cues_de": [
