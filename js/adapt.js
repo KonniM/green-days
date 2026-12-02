@@ -73,6 +73,11 @@
     });
     return Math.round(extra);
   }
+  function weekPlanned(date) {
+    const mon = D.monday(date); let sum = 0;
+    for (let i = 0; i < 7; i++) Plan.plannedOn(D.add(mon, i)).forEach(s => { if (!s.optional) sum += Plan.plannedLoad(s); });
+    return sum;
+  }
   function remainingPlanned(date) {
     const sun = D.add(D.monday(date), 6); let sum = 0;
     for (let d = date; d <= sun; d = D.add(d, 1)) Plan.plannedOn(d).forEach(s => { if (!s.optional && !S().skips[s.planId] && !Store.sessionForPlan(s.planId)) sum += Plan.plannedLoad(s); });
@@ -158,10 +163,11 @@
     const yest = real().filter(x => x.date === D.add(date, -1) && x.rpe >= 7 && HARD[x.kind]);
     if (yest.length && HARD[s.kind]) { f = Math.min(f, 0.8); out.noHard = true; why('down', `Gestern „${yest[0].title}“ mit RPE ${yest[0].rpe} – harte Fingertage brauchen 48 h Abstand. Heute kürzer und ohne Maximalreiz, oder die Einheit um einen Tag verschieben.`); }
     // 7) Extra-Last in dieser Woche
-    const extra = weekExtra(date), rem = remainingPlanned(date);
-    if (extra >= 150 && rem > 0) {
-      const k = clamp(1 - 0.7 * extra / rem, 0.6, 1);
-      if (k < 0.97) { f = Math.min(f, f * k); why('down', `Diese Woche schon ${extra} Load zusätzlich zum Plan – der Rest der Woche wird ${k < 0.8 ? 'deutlich' : 'etwas'} kürzer.`); }
+    //    Bis 15 % der Wochenlast (mindestens 150) sind freier Puffer – erst was darüber liegt, wird vom Rest der Woche abgezogen.
+    const extra = weekExtra(date), rem = remainingPlanned(date), buf = Math.max(150, Math.round(0.15 * weekPlanned(date))), over = extra - buf;
+    if (over > 0 && rem > 0) {
+      const k = clamp(1 - 0.7 * over / rem, 0.6, 1);
+      if (k < 0.97) { f = Math.min(f, f * k); why('down', `Diese Woche schon ${extra} Load zusätzlich zum Plan, ${over} mehr als der Puffer von ${buf} – der Rest der Woche wird ${k < 0.8 ? 'deutlich' : 'etwas'} kürzer.`); }
     }
     // 8) Fingerlast in Punkten (js/fingerload.js): statisch und dynamisch getrennt – die eigentliche Risikogröße für Ringbänder und Gelenke.
     //    Über der Grenze werden nur die betroffenen Blöcke gekürzt, nicht die ganze Einheit.
