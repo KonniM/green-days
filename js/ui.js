@@ -174,6 +174,8 @@
     if (b.ex2 && find(b.ex2)) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex2)}" data-ref="${planRef()}"><span>${e(find(b.ex2).item.name_de)}</span><span>Cues & Video ›</span></button>`;
     if (rt) extra += b.t === 'warmup' ? `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>Die Übungen dazu mit Video</span><span>Ansehen ›</span></button>` : `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>${e(rt.item.name_de)}</span><span>Routine ›</span></button>`;
     if (b.log === 'hang' && window.Loads) { const wl = Loads.line(b, dt); if (wl) lines = [wl].concat(lines); }
+    // Ziel-RPE sichtbar machen, wo der Block eins hat und die Zeilen es nicht schon nennen (z. B. Technik-Fokus: 4–6)
+    if (b.rpeT && !lines.some(l => /RPE/.test(l))) lines = [`Ziel: RPE ${b.rpeT[0]}–${b.rpeT[1]}${b.t === 'tech' ? ' – flüssig und sauber, kein Boulder am Limit' : ''}`].concat(lines);
     let ctrl = '';
     if (live) {
       if (b.timer) ctrl += `<button class="btn btn-primary" data-act="block-timer" data-i="${i}">⏱ Timer starten</button>`;
