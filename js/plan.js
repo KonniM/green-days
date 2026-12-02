@@ -216,14 +216,14 @@
   // PHASE 1 — Malta Capacity / Base (8 Wochen, exakt nach deinem Plan)
   // =====================================================================
   const MALTA = [
-    { mo: 15, mi: 10, fr: [3, 6], label: 'Referenz etablieren', rpe: [[4, 6], [2, 4], [5, 7]] },
-    { mo: [16, 18], mi: [11, 12], fr: [3, 6], label: 'Nur steigern, wenn die Erholung gut ist', rpe: [[4, 6], [2, 4], [5, 7]] },
-    { mo: [18, 20], mi: 12, fr: [3, 7], label: 'Moderate Aufbauwoche', rpe: [[5, 6], [2, 4], [6, 7]] },
-    { mo: [19, 21], mi: [12, 13], fr: [3, 7], label: 'Weiter aufbauen – kein fester Deload', rpe: [[5, 6], [2, 4], [6, 7]] },
-    { mo: [20, 22], mi: [13, 14], fr: [3, [7, 8]], label: 'Progression nach Log', rpe: [[5, 6], [3, 4], [6, 7]] },
-    { mo: [21, 23], mi: [14, 15], fr: [3, 8], label: 'Progression nach Log', rpe: [[5, 7], [3, 4], [6, 7]] },
-    { mo: [22, 24], mi: 15, fr: [3, [8, 9]], label: 'Höchstes Volumen, nicht höchste Intensität', rpe: [[5, 7], [3, 4], [6, 7]] },
-    { mo: [12, 15], mi: [8, 10], fr: [2, [5, 6]], label: 'Taper und Benchmark', test: true, rpe: [[4, 6], [2, 4], [5, 7]] }
+    { mo: 15, mi: 10, fr: [3, 6], label: 'Referenz etablieren', rpe: [[4, 6], [3, 5], [5, 7]] },
+    { mo: [16, 18], mi: [11, 12], fr: [3, 6], label: 'Nur steigern, wenn die Erholung gut ist', rpe: [[4, 6], [3, 5], [5, 7]] },
+    { mo: [18, 20], mi: 12, fr: [3, 7], label: 'Moderate Aufbauwoche', rpe: [[5, 6], [3, 5], [6, 7]] },
+    { mo: [19, 21], mi: [12, 13], fr: [3, 7], label: 'Weiter aufbauen – kein fester Deload', rpe: [[5, 6], [3, 5], [6, 7]] },
+    { mo: [20, 22], mi: [13, 14], fr: [3, [7, 8]], label: 'Progression nach Log', rpe: [[5, 6], [3, 5], [6, 7]] },
+    { mo: [21, 23], mi: [14, 15], fr: [3, 8], label: 'Progression nach Log', rpe: [[5, 7], [3, 5], [6, 7]] },
+    { mo: [22, 24], mi: 15, fr: [3, [8, 9]], label: 'Höchstes Volumen, nicht höchste Intensität', rpe: [[5, 7], [3, 5], [6, 7]] },
+    { mo: [12, 15], mi: [8, 10], fr: [2, [5, 6]], label: 'Taper und Benchmark', test: true, rpe: [[4, 6], [3, 5], [5, 7]] }
   ];
   // Schnelle Block-Züge: [Sätze Mo, RPE, Sätze Fr] je Woche – Tempo und Last steigen nur, wenn der Finger ruhig bleibt.
   const FAST = [[3, '4–5', 0], [3, '5–6', 0], [4, '5–6', 0], [4, '5–6', 2], [4, '6–7', 2], [4, '6–7', 2], [5, '6–7', 2], [2, '6–7', 0]];

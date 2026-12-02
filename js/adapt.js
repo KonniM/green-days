@@ -98,10 +98,12 @@
     if (pre && pre.finger != null && pre.finger >= fg.v) fg = { v: pre.finger, src: 'Finger vor der Session' };
     const same = real().filter(x => x.kind === s.kind && x.planId && x.date < date).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 2);
     const a0 = Store.acwr(date, { [date]: Plan.plannedLoad(s) });
-    const okDay = (x) => x.color === 'green' && x.rpePlan && x.rpe <= x.rpePlan[1];
+    // Rahmen aus dem aktuellen Plan, damit eine Korrektur am Rahmen auch für schon geloggte Einheiten gilt
+    const frame = (x) => { const p = x.planId && Plan.findPlan(x.planId); return (p && p.rpe) || x.rpePlan; };
+    const okDay = (x) => x.color === 'green' && frame(x) && x.rpe <= frame(x)[1];
     if (!easyWeek && same.length && okDay(same[0]) && fg.v <= 2 && (a0.ratio == null || a0.ratio <= 1.3)) {
       const two = same.length === 2 && okDay(same[1]);
-      const easy = same.every(x => x.rpe <= (x.rpePlan[0] + x.rpePlan[1]) / 2);
+      const easy = same.every(x => x.rpe <= (frame(x)[0] + frame(x)[1]) / 2);
       const k = two ? (easy ? 1.15 : 1.1) : 1.05;
       f *= k; why('up', `${two ? 'Zwei Green Days in Folge' : 'Letztes Mal ein Green Day'} bei dieser Einheit${two && easy ? ' und RPE unter dem Ziel' : ''} – +${Math.round((k - 1) * 100)} % Umfang.`);
     }

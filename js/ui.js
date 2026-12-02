@@ -211,7 +211,7 @@
     const head = `<header class="card-head">${kindChip(s.kind)}<span class="meta">${s.optional ? 'optional · ' : ''}${dur(s)} · RPE ${s.rpe[0]}–${s.rpe[1]}</span></header>
       <h3>${e(s.title)}</h3><p class="focus">${e(s.focus)}</p>`;
     if (log) return `<article class="card session is-logged">${head}
-      <div class="logline">${gdBadge(log.color)}<span>${logLine(log)}</span></div>
+      <div class="logline">${gdBadge(log.color)}<span>${logLine(log)}</span></div>${blockNotes(log)}
       <div class="actions"><button class="btn btn-ghost" data-act="log-edit" data-id="${log.id}">Bearbeiten</button><button class="btn btn-ghost" data-act="plan-detail" data-plan="${s.planId}">Plan ansehen</button></div></article>`;
     if (skipped) return `<article class="card session is-skipped">${head}<p class="hint">Ausgelassen.</p><div class="actions"><button class="btn btn-ghost" data-act="unskip" data-plan="${s.planId}">Wieder einplanen</button></div></article>`;
     return `<article class="card session">${head}${adaptLine(s)}
@@ -327,7 +327,7 @@
     h += opt.map(s => sessionCard(s, today)).join('');
     if (window.Injury) h += Injury.card(today);
     Store.sessionsOn(today).filter(s => !s.planId).forEach(s => {
-      h += `<article class="card session is-logged"><header class="card-head">${kindChip(s.kind)}</header><h3>${e(s.title)}</h3><div class="logline">${gdBadge(s.color)}<span>${logLine(s)}</span></div><div class="actions"><button class="btn btn-ghost" data-act="log-edit" data-id="${s.id}">Bearbeiten</button></div></article>`;
+      h += `<article class="card session is-logged"><header class="card-head">${kindChip(s.kind)}</header><h3>${e(s.title)}</h3><div class="logline">${gdBadge(s.color)}<span>${logLine(s)}</span></div>${blockNotes(s)}<div class="actions"><button class="btn btn-ghost" data-act="log-edit" data-id="${s.id}">Bearbeiten</button></div></article>`;
     });
     h += acwrCard(today) + skillCard(w);
     if (w && w.week.note) h += `<article class="card"><span class="eyebrow">Notiz zur Woche</span><p>${e(w.week.note)}</p></article>`;
@@ -447,9 +447,10 @@
   }
   function blockNotes(v) {
     const pl = v.planId && Plan.findPlan(v.planId), a = [];
-    Object.keys(v.blockRpe || {}).forEach(i => { if (pl && pl.blocks[i]) a.push(`${pl.blocks[i].title} RPE ${v.blockRpe[i]}`); });
-    (v.hangs || []).forEach(h => a.push(`${h.title || h.grip} ${String(h.kg).replace('.', ',')} kg · RPE ${h.rpe}`));
-    return a.length ? `<p class="hint"><b>Einzeln bewertet:</b> ${e(a.join(' · '))}</p>` : '';
+    Object.keys(v.blockRpe || {}).forEach(i => { const t = (v.bt && v.bt[i]) || (pl && pl.blocks[i] && pl.blocks[i].title); if (t && v.blockRpe[i] != null) a.push(`${t}: RPE ${v.blockRpe[i]}`); });
+    (v.hangs || []).forEach(h => a.push(`${h.title || h.grip}: ${String(h.kg).replace('.', ',')} kg${h.rpe ? ' · RPE ' + h.rpe : ''}`));
+    if (v.pump != null) a.push(`Pump ${v.pump}/10`);
+    return a.length ? `<ul class="blk-notes">${a.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : '';
   }
   function postEdit(v) {
     const pl = v.planId ? Plan.findPlan(v.planId) : null, pre = {};
@@ -725,6 +726,6 @@
   });
   document.addEventListener('input', (ev) => { const post = ev.target.closest('#post'); if (post && ev.target.type === 'number') paintLoad(post.closest('.sheet-wrap') || post); });
 
-  window.UI = { planRefs: () => planRefs, e, $, $$, S, LIB, GD, gd, LEVELS, THEMES, find, chip, kindChip, gdBadge, scale, field, readForm, toast, sheet, closeSheet, skillOfWeek, blockHTML, sessionCard, acwrCard, acwrProjection, render, clipHTML, clipLen, firstSentence, stepper, skillRate, logLine, nav, views, actions: {}, afterRender: {}, renderSession };
+  window.UI = { blockNotes, planRefs: () => planRefs, e, $, $$, S, LIB, GD, gd, LEVELS, THEMES, find, chip, kindChip, gdBadge, scale, field, readForm, toast, sheet, closeSheet, skillOfWeek, blockHTML, sessionCard, acwrCard, acwrProjection, render, clipHTML, clipLen, firstSentence, stepper, skillRate, logLine, nav, views, actions: {}, afterRender: {}, renderSession };
   document.addEventListener('DOMContentLoaded', () => { render(); if (S().draft) renderSession(); });
 })();

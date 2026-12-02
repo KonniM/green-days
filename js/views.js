@@ -102,7 +102,7 @@
     sheet(D.long(d), `${w ? `<p class="meta">${e(w.phase.name)} · Woche ${w.n} · ${e(w.week.label)}</p>` : ''}
       ${mo ? `<p class="meta">Finger am Morgen: ${mo.pain}/10${mo.stiff ? ' · steif' : ''}${mo.swell ? ' · geschwollen' : ''}</p>` : ''}
       ${ps.map(s => sessionCard(s, d)).join('') || (free.length ? '' : '<p class="hint">Ruhetag – nichts geplant.</p>')}
-      ${free.map(s => `<article class="card session is-logged"><header class="card-head">${kindChip(s.kind)}</header><h3>${e(s.title)}</h3><div class="logline">${gdBadge(s.color)}<span>${logLine(s)}</span></div><div class="actions"><button class="btn btn-ghost" data-act="log-edit" data-id="${s.id}">Bearbeiten</button></div></article>`).join('')}
+      ${free.map(s => `<article class="card session is-logged"><header class="card-head">${kindChip(s.kind)}</header><h3>${e(s.title)}</h3><div class="logline">${gdBadge(s.color)}<span>${logLine(s)}</span></div>${UI.blockNotes(s)}<div class="actions"><button class="btn btn-ghost" data-act="log-edit" data-id="${s.id}">Bearbeiten</button></div></article>`).join('')}
       ${d <= D.today() ? `<button class="btn btn-ghost btn-block" data-act="free-log" data-d="${d}">＋ Extra-Session an diesem Tag</button>` : ''}`, { tall: true });
   };
 
