@@ -166,6 +166,8 @@
   },
   {
    "id": "pike",
+   "clip": {"v": "BbDGsJaKGII", "s": 240, "e": 300},
+   "video": {"url": "https://www.youtube.com/watch?v=BbDGsJaKGII&t=240s", "title": "5 Min Hamstrings | Follow Along", "channel": "WorkoutsbyDavid (Stay Flexy)", "start_s": 240},
    "src": "mob:forward-fold-pike",
    "name_de": "Vorbeuge mit gestreckten Beinen",
    "kind_de": "Halten",
@@ -193,6 +195,8 @@
   },
   {
    "id": "hinge",
+   "clip": {"v": "B1_YA47gtm0", "s": 57, "e": 103},
+   "video": {"url": "https://www.youtube.com/watch?v=B1_YA47gtm0&t=57s", "title": "Pancake Stretch Routine | Follow Along", "channel": "WorkoutsbyDavid (Stay Flexy)", "start_s": 57},
    "src": "mob:pancake-tempo-hinge",
    "name_de": "Pancake-Vorbeuge im Tempo",
    "kind_de": "Aktiv",
@@ -222,6 +226,8 @@
   },
   {
    "id": "ppnf",
+   "clip": {"v": "B1_YA47gtm0", "s": 526, "e": 592},
+   "video": {"url": "https://www.youtube.com/watch?v=B1_YA47gtm0&t=526s", "title": "Pancake Stretch Routine | Follow Along", "channel": "WorkoutsbyDavid (Stay Flexy)", "start_s": 526},
    "src": "goal:pancake:3",
    "name_de": "Pancake im Sitzen: Anspannen-Entspannen",
    "kind_de": "Anspannen-Entspannen",
