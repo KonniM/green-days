@@ -1899,7 +1899,7 @@
    "code": "DJS1kR1yElO",
    "type": "reel",
    "keep": false,
-   "skip": "Video-Dehnung ohne konkrete Beschreibung in der Unterschrift"
+   "skip": "Interview mit Profikletterer (V16) über Arthrose, im Video nur Titeleinblendungen, kein konkreter Tipp erkennbar"
   },
   {
    "code": "DJMC5rgy7Dd",
@@ -2851,8 +2851,22 @@
   {
    "code": "DDrCYmPSGLU",
    "type": "reel",
-   "keep": false,
-   "skip": "Nur Titel, die Übungen stehen im Video, kein Text"
+   "keep": true,
+   "name_de": "Foam-Roll-Routine: Oberschenkel, Rücken, Nacken, Hüfte",
+   "topic": "training",
+   "tips": [
+    {
+     "title_de": "Kurze Foam-Roll-Routine vor dem Klettern",
+     "do_de": "Rolle nacheinander Oberschenkelseite (Bein überkreuzt), Rücken/Schulter (Arme über der Rolle nach vorn strecken), Nacken und Schulter (vor/zurück, links/rechts ziehen) und löse die Hüfte in der Heel-Hook-Form (Fuß erhöht, Knie nach außen).",
+     "why_de": "Das ist die Routine, die der Creator nach eigener Aussage zwei Jahre nutzt. Sie macht warm und hält Hüfte und Schultern beweglich.",
+     "skills": [
+      "heel-hook"
+     ],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "DDW1ERESI4F",
@@ -2864,7 +2878,7 @@
    "code": "DDW1C3NSLW3",
    "type": "reel",
    "keep": false,
-   "skip": "Kein Tipp im Text"
+   "skip": "Ernährung/Stoffwechsel (Diät im Winter, HIIT), kein Klettertipp"
   },
   {
    "code": "DC1U8PMy81B",
@@ -2958,8 +2972,25 @@
   {
    "code": "DB8rgwXy6n3",
    "type": "reel",
-   "keep": false,
-   "skip": "Caption ohne Technikangaben"
+   "keep": true,
+   "name_de": "Enge Sloper: Hold senkrecht drücken, schräge Fläche nutzen",
+   "topic": "griff",
+   "tips": [
+    {
+     "title_de": "Auf engen Slopern die leicht geneigte Fläche suchen",
+     "do_de": "Such an engen Slopern jede noch so leicht angewinkelte Fläche und drück den Griff senkrecht zu seiner Oberfläche, statt nur daran zu ziehen. Dort sitzt die Hand.",
+     "why_de": "Der Druck senkrecht auf die Fläche erzeugt Reibung; parallel zur Fläche rutscht die Hand ab.",
+     "skills": [
+      "sloper-handgelenk-ellbogen"
+     ],
+     "principles": [
+      "reibung-und-druck",
+      "kraftrichtung"
+     ],
+     "context": "all",
+     "level": "fortgeschritten"
+    }
+   ]
   },
   {
    "code": "DB1PQsyyG4J",
@@ -3012,14 +3043,28 @@
   {
    "code": "DBd4PnVyIma",
    "type": "reel",
-   "keep": false,
-   "skip": "Nur Titel, kein Inhalt"
+   "keep": true,
+   "name_de": "Spotten am Fels: Sturz führen, Kopf schützen",
+   "topic": "gesund",
+   "tips": [
+    {
+     "title_de": "Spotten: Hände bereit, Oberkörper führen, Kopf schützen",
+     "do_de": "Halte die Hände bereit und führe den Kletterer bei einem Sturz am Oberkörper und an der Hüfte in Richtung Matte; schütze den Kopf (Hände darunter) und verschiebe die Matte mit, wenn der Kletterer wandert.",
+     "why_de": "Beim Spotten geht es darum, Oberkörper und Kopf sicher zu lenken, nicht den ganzen Körper aufzufangen. Hilfreich für Outdoor-Sessions.",
+     "skills": [
+      "outdoor-session-und-fels-lesen"
+     ],
+     "principles": [],
+     "context": "rock",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "DBYrMuBS1pM",
    "type": "reel",
    "keep": false,
-   "skip": "Nur Titel, kein Inhalt"
+   "skip": "Talking-Head ohne lesbare Einblendungen, Inhalt nicht erkennbar"
   },
   {
    "code": "DBThFbGSxHE",
@@ -3046,8 +3091,26 @@
   {
    "code": "DBJRcF6yteQ",
    "type": "reel",
-   "keep": false,
-   "skip": "Caption nur Stichworte, kein Tipp ableitbar"
+   "keep": true,
+   "name_de": "Fußgelenk-Winkel und Zehe in die Fuge",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Fußgelenk einstellen, Reibung maximieren, Zehe in die Fuge",
+     "do_de": "Stell den Fußwinkel passend zur Neigung der Fläche ein, damit möglichst viel Gummifläche greift. Bei kleinen oder schlechten Tritten setz die Fußspitze in die Fuge zwischen Griff und Wand.",
+     "why_de": "Mehr Kontaktfläche und ein sicher sitzender Zehenpunkt halten besser als ein ungefähr aufgesetzter Fuß.",
+     "skills": [
+      "kantenwahl-und-zehendruck",
+      "smearing-und-reibung"
+     ],
+     "principles": [
+      "reibung-und-druck",
+      "praezision-und-blick"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "DA0pyA8Skyg",
@@ -3487,33 +3550,51 @@
   },
   {
    "code": "C5-6I3NSfys",
+   "type": "reel",
    "keep": false,
-   "skip": "Besuchsbericht Halle, Grifftipps nur im Video",
-   "type": "reel"
+   "skip": "Talking-Head, nur Fragmente (Crimp-Griffvarianten, Handgelenk ausrichten) erkennbar, nicht belastbar"
   },
   {
    "code": "C5vd7B-Sasc",
-   "keep": false,
-   "skip": "Heel-Hook-Verletzungsrisiko, konkrete Tipps nur im Video; Kernaussage in C8Mgnc-SYAF",
-   "type": "reel"
+   "type": "reel",
+   "keep": true,
+   "name_de": "Heel Hook: Knie schützen",
+   "topic": "gesund",
+   "tips": [
+    {
+     "title_de": "Heel Hook: Knie nicht verdrehen",
+     "do_de": "Wenn du dich aus dem Heel Hook zum nächsten Griff bewegst, dreh die Hüfte mit, lass das Knie leicht gebeugt und halte es in Richtung von Fuß und Zug. Verdreh das Knie nicht gegen den Fuß und streck das Bein nicht hart durch.",
+     "why_de": "Boogipark führt Knieverletzungen (Kreuzband) auf falsch eingesetzte Heel Hooks zurück: Unter Last verdreht ist das Knie am verletzlichsten.",
+     "mistake_de": "Gestrecktes Knie und Verdrehen der Hüfte unter Last.",
+     "skills": [
+      "heel-hook"
+     ],
+     "principles": [
+      "hueft-und-schulterachse",
+      "kraftrichtung"
+     ],
+     "context": "all",
+     "level": "fortgeschritten"
+    }
+   ]
   },
   {
    "code": "C5ntwpqyLLW",
+   "type": "reel",
    "keep": false,
-   "skip": "3 Schritte nur im Video, Beschreibung ohne Inhalt",
-   "type": "reel"
+   "skip": "Talking-Head, die 3 Schritte nicht erkennbar (nur 'bis zum Ende Spannung halten')"
   },
   {
    "code": "C5innt6yoMX",
+   "type": "reel",
    "keep": false,
-   "skip": "Twist-Lock-Methode nur im Video, Beschreibung ohne konkrete Hinweise",
-   "type": "reel"
+   "skip": "Twist-Lock-Methode nur bruchstückhaft erkennbar (Brustmuskel, 'Welle'), nicht belastbar"
   },
   {
    "code": "C5N-9mRS0tg",
+   "type": "reel",
    "keep": false,
-   "skip": "Start-Trick nur im Video, Beschreibung ohne Inhalt",
-   "type": "reel"
+   "skip": "Start-Trick nur als Fragment erkennbar (Körper tief, Füße nah an der Wand)"
   },
   {
    "code": "C5GU4Yuy7Tk",
@@ -3599,27 +3680,46 @@
   },
   {
    "code": "C4iGCkOSAeN",
+   "type": "reel",
    "keep": false,
-   "skip": "Pump-Methode nur im Video, Beschreibung nennt sie nicht",
-   "type": "reel"
+   "skip": "Pump-Methode: nur 'Blut mit Schwerkraft und Schwung' erkennbar, Video nicht weiter lesbar"
   },
   {
    "code": "C4X3fD4yBoq",
+   "type": "reel",
    "keep": false,
-   "skip": "Schritte nur im Video, Beschreibung ohne konkrete Hinweise",
-   "type": "reel"
+   "name_de": "Griff komplett fassen, Rumpf vor dem Fußsetzen spannen",
+   "topic": "technik",
+   "tips": [
+    {
+     "title_de": "Rumpf spannen, bevor der Fuß aufsetzt",
+     "do_de": "Spann den Rumpf kurz bevor du den Fuß aufsetzt und fass den Griff so weit wie möglich, damit dich der Zug nicht von der Wand schiebt.",
+     "why_de": "Ein falsch gefasster Griff oder lockerer Rumpf lässt dich beim Fußwechsel leicht abfallen.",
+     "skills": [
+      "koerperspannung-ueber-die-fuesse",
+      "griff-setup-pregrip-daumen"
+     ],
+     "principles": [
+      "spannung-dosieren",
+      "position-vor-bewegung"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ],
+   "skip": "Nur bruchstückhaft lesbar"
   },
   {
    "code": "C3_yktAyzUQ",
+   "type": "reel",
    "keep": false,
-   "skip": "Nackenverspannung lösen, Methode nur im Video",
-   "type": "reel"
+   "skip": "Nackenverspannung: Methode im Video nicht erkennbar"
   },
   {
    "code": "C3pTZrxSe6c",
+   "type": "reel",
    "keep": false,
-   "skip": "3 Push-Tipps nur im Video, Beschreibung ohne Inhalt",
-   "type": "reel"
+   "skip": "3 Push-Tipps nur fragmentarisch erkennbar (Schulter-/Armrotation, Handgelenk-Tape)"
   },
   {
    "code": "C3HgRBpyTk8",
@@ -3689,15 +3789,49 @@
   },
   {
    "code": "C2j8y2VSoND",
-   "keep": false,
-   "skip": "3-Try-Zyklus nur in den Bildern, Beschreibung ohne konkrete Schritte",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "3-Versuche-Zyklus: schneller besser werden",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "Maximal 3 Versuche, dann weiter",
+     "do_de": "Gib jedem Problem im ersten Durchgang höchstens 3 saubere Versuche und lies vorher die Route genau. Hast du es nach 3 Versuchen nicht, geh zum nächsten Problem und komm später im nächsten Zyklus wieder.",
+     "why_de": "Wenige, bewusste Versuche zwingen dich, Beta und Routenlesen zu trainieren, statt Zugänge auszuprobieren. Kraft bleibt für viele verschiedene Probleme übrig und die Problem-Erfahrung wächst schneller.",
+     "check_de": "Du hast am Ende der Session viele verschiedene Probleme probiert, nicht nur 2 bis 3 bis zur Erschöpfung.",
+     "mistake_de": "Ein Problem 10 Mal stur wiederholen, bis die Haut oder die Finger fertig sind.",
+     "skills": [
+      "projektieren",
+      "versuchsqualitaet-und-pausen",
+      "route-reading"
+     ],
+     "principles": [
+      "beta-und-entscheidung"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Zyklen: Pensum, Projekte, Pump-Ausklang",
+     "do_de": "Nach dem ersten Durchgang wähle 2 bis 3 Probleme, die du unbedingt schaffen oder mit neuen Zügen probieren willst, und gib ihnen konzentrierte Versuche mit etwa 2 Minuten Pause. Zum Schluss klettere 2 Minuten nach Pause Probleme eine Grad-Stufe tiefer, bis Unterarme und Finger leer sind.",
+     "why_de": "Erst Qualität an den Projekten, dann Volumen im Ausklang. Der Ausklang sollte aber nicht auf gereizte Ringbänder gehen; bei Fingerschmerzen weglassen.",
+     "skills": [
+      "projektieren",
+      "versuchsqualitaet-und-pausen"
+     ],
+     "principles": [
+      "beta-und-entscheidung"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "C2haUyhy3Gp",
+   "type": "reel",
    "keep": false,
-   "skip": "Pocket-Trick nur im Video, Beschreibung ohne Inhalt",
-   "type": "reel"
+   "skip": "Pocket-Tipp: im Video nicht lesbar"
   },
   {
    "code": "C2ZrT_yS-zw",
@@ -3801,33 +3935,167 @@
   },
   {
    "code": "C1Ev92jy3dX",
-   "keep": false,
-   "skip": "Routine nur in den Bildern, Beschreibung ohne konkrete Hinweise",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Lern-Routine: Vorbilder, Honigprobleme, Schwächen",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "Drei Vorbilder mit gleichem Körper vergleichen",
+     "do_de": "Suche dir 3 Kletterer, die bei einem Problem deine Körpergröße und deinen Stil haben, schau dir ihr Beta an und vergleiche es mit deinem. Mach das besonders bei Problemen, die du geschafft hast und bei denen, die du nicht schaffst.",
+     "why_de": "Aus dem Bewegungslernen: Beobachten und Vergleichen bringt dich schneller zu guten Zügen als blindes Probieren.",
+     "skills": [
+      "video-selbstanalyse",
+      "route-reading"
+     ],
+     "principles": [
+      "beta-und-entscheidung"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Schwächste Stelle gezielt trainieren",
+     "do_de": "Finde heraus, welche Griffart oder Bewegung dir am meisten fehlt (z. B. eine Griffform, die du meidest), und trainiere genau diese gezielt. Löse außerdem die bekannten guten Probleme der nächsten Grad-Stufe und genieße die aktuelle Stufe, statt dich auf den nächsten Grad zu versteifen.",
+     "why_de": "Der Beitrag nennt vier Routinen: Vorbilder, gute Probleme, Spaß an aktueller und nächster Stufe, Schwächen ausgleichen; danach wieder von vorn. Bei Griffarten wie Crimp mit gereiztem Ringband nur sanft angehen.",
+     "skills": [
+      "klettern-mit-intention",
+      "projektieren"
+     ],
+     "principles": [
+      "beta-und-entscheidung"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "C0JTVVxyUvG",
-   "keep": false,
-   "skip": "Stretching-Übungen nur in den Bildern, Event-Werbung",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Aufwärm-Mobilität Teil 3: Hals, Taille, Knie, Hüfte",
+   "topic": "training",
+   "tips": [
+    {
+     "title_de": "Gelenke kreisen: Nacken, Taille, Schultern, Handgelenke",
+     "do_de": "Vor dem Klettern Nacken sanft nach oben/unten/seitlich neigen, Taille und Handgelenke in beide Richtungen kreisen lassen und die Schultern klein anfangen und groß auslaufen lassen (Arme gebeugt, dann gestreckt). Alles locker und ohne Zwang.",
+     "why_de": "Warmmachen und Beweglichkeit ohne Dehnreiz: Der Nacken verspannt beim Klettern oft, Taille und Handgelenke fangen die Belastung nach Stürzen ab.",
+     "skills": [],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Knie lösen und Hüfte öffnen für High-Steps und Heel-Hooks",
+     "do_de": "Knie im Hocken sanft rotieren (Hocke, aufstehen, ca. 10 Mal) und danach die Hüfte in tiefen Ausfallschritten mit gestrecktem Bein öffnen; das Becken führen, Hüfte dabei etwas kippen und das Knie weit über den Fuß bringen.",
+     "why_de": "Verdrehungen und Heel-Hooks belasten die Knie am meisten; mobile Hüfte und lockere Knie sind der Puffer.",
+     "mistake_de": "Mit kaltem Knie in tiefe Heel-Hooks gehen oder ins Knie federn.",
+     "skills": [
+      "heel-hook",
+      "rockover-high-step"
+     ],
+     "principles": [
+      "schwerpunkt-und-stuetzflaeche"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "C0GPbNmy6t7",
-   "keep": false,
-   "skip": "Stretching-Übungen nur in den Bildern, Beschreibung ohne Inhalt",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Foam-Roll Teil 2: Gesäß, Oberschenkel, Waden",
+   "topic": "training",
+   "tips": [
+    {
+     "title_de": "Gesäß, Oberschenkelrückseite und Waden ausrollen",
+     "do_de": "Rolle das Gesäß seitlich nach links und rechts, dann Oberschenkel und Waden mit der Rolle, jeweils ca. 10 Mal je Bewegung. Bei der Wade zum Schluss die Fußspitze nach oben/unten führen, bei starken Schmerzen beide Beine auflegen. Im Ausfallschritt am Boden das Bein längs ausrollen und Fußspitze aufstellen.",
+     "why_de": "Gesäß, Beinrückseite und Waden sind für Hüftkraft, Heel-Hooks und Beinarbeit wichtig. Rollen vor dem Klettern macht warm, ersetzt aber kein Aufwärmen an der Wand.",
+     "mistake_de": "Zu stark in Krampf-Schmerz hineinpressen; lieber öfter und sanfter.",
+     "skills": [],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "CzQMZfgyQj5",
-   "keep": false,
-   "skip": "Reichweite-Training nur in den Bildern, Beschreibung ohne Inhalt",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Reichweite Teil 3: Schulter trainieren und Lock-off an leerer Wand",
+   "topic": "training",
+   "tips": [
+    {
+     "title_de": "Zugübungen für bewegliche Schulterblätter",
+     "do_de": "Trainiere Rudern, Latziehen und Bandübungen mit voller Bewegung über die Schulterblätter, damit der Rücken beweglicher wird. Wenn du die Zeit nur für einen Bereich hast, stärke zuerst deinen schwächsten: Schulter, Rumpf, Beweglichkeit, Rücken, Gesäß, Finger.",
+     "why_de": "Reichweite besteht aus Fingerspitze, Arm, Schulter und Rumpf; Schulterblattbeweglichkeit streckt dich mehr als Dehnen.",
+     "skills": [
+      "gestreckte-arme",
+      "schulter-und-lat-engagement"
+     ],
+     "principles": [
+      "schwerpunkt-und-stuetzflaeche"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Lock-off an der leeren Wand üben",
+     "do_de": "Klettere an einer leeren Wand mit wenigen Griffen, sperre einen Arm tief ab und greife aus dem Lock-off so weit wie möglich mit dem anderen Arm. Achte darauf, dass das Standbein die Wand wegdrückt.",
+     "why_de": "Aus dem Absperren holst du deine volle Reichweite und lernst, wie weit du wirklich kommst.",
+     "mistake_de": "Zu viele Wiederholungen mit maximal gebeugtem Arm bei gereizten Fingern oder Ellbogen.",
+     "skills": [
+      "gestreckte-arme",
+      "schulter-und-lat-engagement"
+     ],
+     "principles": [
+      "kraftrichtung"
+     ],
+     "context": "all",
+     "level": "fortgeschritten"
+    }
+   ]
   },
   {
    "code": "Cy5uNQlyXNK",
-   "keep": false,
-   "skip": "Details nur in den Bildern, Beschreibung ohne konkrete Tipps",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Reichweite Teil 2: Hand und Kopf werfen, Füße weiter weg",
+   "topic": "technik",
+   "tips": [
+    {
+     "title_de": "Die Hand werfen: Rumpfdrehung wird Reichweite",
+     "do_de": "Wenn der Griff zu weit weg ist, dreh den Rumpf aus der Mitte und wirf die greifende Hand und den Kopf in Richtung des nächsten Griffs, damit der Schwung dich mit Fliehkraft weiter nach vorn zieht. Dein Kopf und der Arm folgen der Bewegungsrichtung.",
+     "why_de": "Die Rotation aus dem Rumpf wird zu einer Kreisbewegung des Arms, die ihn seitlich und von der Wand weg verlängert.",
+     "skills": [
+      "momentum-aus-huefte-und-beinen",
+      "schwung-erzeugen-und-fangen"
+     ],
+     "principles": [
+      "momentum-und-timing"
+     ],
+     "context": "all",
+     "level": "fortgeschritten"
+    },
+    {
+     "title_de": "Auf Volumen: Füße weiter weg, tiefer, strecken",
+     "do_de": "An Volumen und Platten setz die Füße etwas weiter von der Wand weg, geh mit dem Körper tief, schleife die Hüfte nach und streck dich dann. Nach dem Lock-off prüfst du, ob das andere Bein gut gegen die Wand drückt, und bremst die Drehung ab.",
+     "why_de": "Die Wurzel der Reichweite sind die Füße; Position der Füße bestimmt, wie weit du dich strecken kannst.",
+     "skills": [
+      "gestreckte-arme",
+      "slab-vertrauen-und-gewichtsverlagerung"
+     ],
+     "principles": [
+      "reibung-und-druck"
+     ],
+     "context": "slab",
+     "level": "fortgeschritten"
+    }
+   ]
   },
   {
    "code": "Cxaf5niSbgi",
@@ -3849,9 +4117,33 @@
   },
   {
    "code": "CxGDd92Sl4o",
-   "keep": false,
-   "skip": "Rückenschmerz-Infos nur in den Bildern, Beschreibung ohne Inhalt",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Rückenschmerzen vorbeugen: aufwärmen, Last, weich landen",
+   "topic": "gesund",
+   "tips": [
+    {
+     "title_de": "Rücken warm machen und Last tragen vermeiden",
+     "do_de": "Mach den unteren Rücken vor dem Klettern mit Mobility und Aufwärmen warm; plötzliche Belastung kann Muskeln und Gelenke reizen. Trag um Sessions und Reisen so wenig schweres Gepäck auf dem Rücken wie möglich.",
+     "why_de": "Der Rücken besteht aus Gelenken und Muskeln und mag kalte, plötzliche Last nicht. Bei anhaltenden Schmerzen ärztlich abklären lassen.",
+     "skills": [],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Weich landen: Downclimb und abrollen",
+     "do_de": "Klettere so weit wie möglich kontrolliert zurück und lande weich mit leicht gebeugten Beinen. Roll dich beim Sturz ab, statt starr aufzukommen.",
+     "why_de": "Eine harte, steife Landung geht direkt in den Rücken; weich landen verteilt den Stoß.",
+     "mistake_de": "Aus Hüfthöhe oder höher mit durchgestreckten Beinen und angespanntem Körper fallen.",
+     "skills": [
+      "sturzangst-beim-bouldern"
+     ],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "Cw2XYfDSfIn",
@@ -4022,9 +4314,45 @@
   },
   {
    "code": "Cu_uLWFy4Pz",
-   "keep": false,
-   "skip": "Persönlicher Trainingsplan, Inhalt nur in den Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Kraft-Plan: Rumpf, Finger-Rehab, Visualisierung",
+   "topic": "training",
+   "tips": [
+    {
+     "title_de": "Rumpf-Routine mit leichten Basisübungen",
+     "do_de": "Mach regelmäßig eine kurze Rumpf-Routine mit sechs einfachen Übungen: Bauchdehnung, Curl-up, seitliche Brücke, Bird-Dog, Rudern und Liegestütz. Starte leicht und steigere dich langsam.",
+     "why_de": "Ein stabiler Rumpf hält die Füße an der Wand und schützt den Rücken.",
+     "skills": [
+      "koerperspannung-ueber-die-fuesse"
+     ],
+     "principles": [
+      "spannung-dosieren"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Fingerdehnung und leichte Finger-Rehab täglich",
+     "do_de": "Mach kurze Fingerdehnungen (Fingerspreizen, Gummiband-Öffnen, Handgelenk) 3 bis 5 Mal pro Tag à 10 Wiederholungen, ganz ohne Schmerzen.",
+     "why_de": "Wenig Aufwand, regelmäßig. Bei gereizten Ringbändern nur schmerzfrei und ohne Zug am Finger ausführen.",
+     "skills": [],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Besseres Ich vorstellen",
+     "do_de": "Stell dir mehrmals pro Woche kurz vor, wie du das Problem oder die Bewegung, die dir noch fehlt, souverän kletterst.",
+     "why_de": "Mentales Üben hilft, Bewegungen zu festigen, ersetzt aber kein Klettern.",
+     "skills": [
+      "klettern-mit-intention"
+     ],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "CuwNYLaSvar",
@@ -4052,9 +4380,54 @@
   },
   {
    "code": "Cus7fEqSp8R",
-   "keep": false,
-   "skip": "Schulter-Tipps nur in den Bildern, Beschreibung ohne Inhalt",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Schultern schützen: Bewegungsbereich beachten",
+   "topic": "gesund",
+   "tips": [
+    {
+     "title_de": "Im bequemen Schulterbereich bleiben",
+     "do_de": "Spüre vor dem Klettern, wie weit deine Schulter locker nach oben, unten und seitlich geht, und nutze beim Klettern bevorzugt diesen Bereich. Beim vollen Strecken kippst du den Körper zur Seite, statt die Schulter zu überdehnen.",
+     "why_de": "Die Schulter ist ein Kugelgelenk mit begrenztem Spielraum; Überdehnen am Ende der Bewegung belastet sie.",
+     "skills": [
+      "gestreckte-arme",
+      "schulter-und-lat-engagement"
+     ],
+     "principles": [
+      "kraftrichtung"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Dynamik innerhalb der Reichweite, Arme leicht gebeugt",
+     "do_de": "Wirf dich nur zu Griffen, bei denen die Schulter nicht ruckartig über ihre Grenze gerissen wird (besonders nicht senkrecht gerade nach oben) und halte den Arm beim Fangen leicht gebeugt, damit er den Stoß dämpft.",
+     "why_de": "Plötzliches Abbremsen am Ende des Bewegungsbereichs ist das größte Risiko für die Schulter.",
+     "mistake_de": "Beim Dyno oder Cut-loose mit komplett gestrecktem Arm am Griff hängen.",
+     "skills": [
+      "dyno",
+      "schwung-erzeugen-und-fangen"
+     ],
+     "principles": [
+      "spannung-dosieren"
+     ],
+     "context": "all",
+     "level": "fortgeschritten"
+    },
+    {
+     "title_de": "Beim Klimmzug die Brust öffnen",
+     "do_de": "Zieh dich nicht nur mit Arm und Schulter hoch: Brust öffnen, Schulterblätter und Rücken aktiv nutzen und beim Ablassen langsam zurückgehen.",
+     "why_de": "Die großen Rückenmuskeln halten die Schulter stabil und entlasten das Gelenk.",
+     "skills": [
+      "schulter-und-lat-engagement"
+     ],
+     "principles": [
+      "spannung-dosieren"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "Cul3WzHSObL",
@@ -4094,9 +4467,38 @@
   },
   {
    "code": "CudcPgOySqw",
-   "keep": false,
-   "skip": "Slump-Beitrag, Inhalt nur in Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Leistungstief: nicht aufhören, abwechseln, Stärken nutzen",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "Im Tief dranbleiben und Training abwechseln",
+     "do_de": "Pausen sind okay, aber hör nicht auf. Wechsle in einer Flaute den Stil: Hangboard, Kilterboard, Pinch-Blöcke oder eine andere Halle, damit die Session neu und spielerisch bleibt.",
+     "why_de": "Leistung steigt in Schüben (S-Kurve); ein Plateau ist oft der Vorbote des nächsten Sprungs.",
+     "skills": [
+      "klettern-mit-intention"
+     ],
+     "principles": [
+      "beta-und-entscheidung"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Stärken ausspielen, Schwächen als Ergänzung",
+     "do_de": "Such Probleme, die zu deiner Stärke passen (z. B. Reichweite, Schulter, Explosivität), und trainiere deine Schwächen (Crimp, Beweglichkeit, Balance) mit eigenen kleinen Inhalten dazu.",
+     "why_de": "Auf Stärken zu setzen gibt Erfolgserlebnisse, Ergänzungstraining schließt Lücken.",
+     "skills": [
+      "projektieren"
+     ],
+     "principles": [
+      "beta-und-entscheidung"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "CuT1RQGSoTw",
@@ -4147,33 +4549,184 @@
   },
   {
    "code": "Ct6HAglSGxX",
-   "keep": false,
-   "skip": "Tape-Anleitung nur in Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Kinesio-Tape für Ellbogen und Schulter",
+   "topic": "gesund",
+   "tips": [
+    {
+     "title_de": "Elastisches Tape am Unterarm anlegen",
+     "do_de": "Schneide einen Streifen elastisches Kinesiotape von knapp unter dem Handgelenk bis unter den Ellbogen, strecke Arm und Hand ganz und klebe ihn mit nur leichtem Zug auf.",
+     "why_de": "Beim Klettern am Limit (Kraft für Unterarm und Ellbogen am Limit) kann das Tape ein wenig Stütze und ein gutes Körpergefühl geben. Es ersetzt kein Aufbauen der Unterarmmuskulatur und keine ärztliche Abklärung bei anhaltenden Schmerzen.",
+     "skills": [],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "CtWQa_GS6yK",
-   "keep": false,
-   "skip": "Full-Crimp-Tipps nur in Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Full Crimp: sparsam und sicher einsetzen",
+   "topic": "griff",
+   "tips": [
+    {
+     "title_de": "Vor dem Full Crimp die Finger aufwärmen",
+     "do_de": "Wärme Finger, Gelenke und Bänder schrittweise auf: erst große, tiefe Crimps in leichten Problemen, dann kleinere und flachere. Nutze Full Crimp nur wenn die Finger wirklich warm sind.",
+     "why_de": "Die Daumen-über-Finger-Haltung belastet die Ringbänder am stärksten. Mit deinem gereizten Mittelfinger rechts besonders vorsichtig, nicht erzwingen.",
+     "mistake_de": "Full Crimp in Dynos, oder mit schmerzenden Fingern \"noch ein Versuch\".",
+     "skills": [
+      "griff-setup-pregrip-daumen"
+     ],
+     "principles": [
+      "spannung-dosieren"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Offen, Halb, Voll: Full Crimp nur als Notlösung",
+     "do_de": "Greif Crimps erst offen, dann halb und nutze den Full Crimp nur, wenn alles andere nicht hält. Wenn du das Problem damit gelöst hast, geh bei der nächsten Gelegenheit sofort wieder zu halb oder offen zurück und halte den Full Crimp nur kurz.",
+     "why_de": "Je länger der Full Crimp, desto mehr Schaden sammelt sich an. Hast du Schmerzen, hör sofort auf.",
+     "mistake_de": "Nach dem Lösen alles weiter im Full Crimp ziehen, oder zu weit hinten im Gelenk einknicken (mehr Finger-Schaden).",
+     "skills": [
+      "griff-setup-pregrip-daumen"
+     ],
+     "principles": [
+      "spannung-dosieren"
+     ],
+     "context": "all",
+     "level": "fortgeschritten"
+    }
+   ]
   },
   {
    "code": "CtDhRm0SW6W",
-   "keep": false,
-   "skip": "Leere-Wand-Tipp nur in Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Leere Wand nutzen: Reibung, Flaggen, Fuß mitziehen",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Reibung der Wand erspüren und flaggen",
+     "do_de": "Teste die Reibung der Wand an deinem Fuß: glatte Flächen tragen weniger, raue Stellen mehr. Ist der nächste Griff zu weit, setze einen Fuß leicht (flaggend) an die Wand und mach so die Balance wett.",
+     "why_de": "Auch ohne Tritt trägt die Wand ein wenig Last und stabilisiert deine Position.",
+     "skills": [
+      "flagging",
+      "smearing-und-reibung"
+     ],
+     "principles": [
+      "reibung-und-druck"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Körper nahe an der Wand, Fuß über die Wand ziehen",
+     "do_de": "Halte den Körper nah an der Wand und zieh den Fuß beim Nachsetzen über die Wand, statt zu drücken. In steilen Wänden darfst du den Fuß einfach über die Wand laufen lassen.",
+     "why_de": "Das spart Kraft und gibt dir mehr Möglichkeiten, wenn keine Tritte da sind.",
+     "skills": [
+      "smearing-und-reibung",
+      "praezise-leise-tritte"
+     ],
+     "principles": [
+      "reibung-und-druck"
+     ],
+     "context": "steep",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "Cs1MouhSxJk",
-   "keep": false,
-   "skip": "Fußtechnik-Liste nur in Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Fußarbeit: Zehenspitze, Reibung, Schuh-Kante",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Bewusst mit der Fußspitze belasten",
+     "do_de": "Steh auf der Fußspitze, wenn du den Tritt belastest, und denk das auch an den Aufwärm-Problemen mit. So prägt sich die Technik ein.",
+     "why_de": "Unter Anstrengung vergisst man die Fußarbeit zuerst.",
+     "skills": [
+      "kantenwahl-und-zehendruck",
+      "praezise-leise-tritte"
+     ],
+     "principles": [
+      "praezision-und-blick"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Rutschiger Tritt? Schuh anreiben und Kante kennen",
+     "do_de": "Reib den Schuh beim Aufsetzen leicht am Tritt, damit er greift. Finde heraus, wo bei deinem Schuh der stärkste Punkt zum Stehen liegt, und nutze diesen Punkt auf kleinen Tritten.",
+     "why_de": "Jede Schuhform hat eine eigene beste Kante; so gibt es mehr Haftung.",
+     "skills": [
+      "kantenwahl-und-zehendruck",
+      "smearing-und-reibung"
+     ],
+     "principles": [
+      "reibung-und-druck"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Ganzen Schuh nutzen und im Überhang Fuß ziehen",
+     "do_de": "Probier auch Schuhseite, Spann und Ferse, nicht nur die Spitze. Im Überhang bleibt der Fuß oft am Tritt, weil du ihn zu dir hinziehst, nicht nur drückst; achte beim Kilterboard auf dieses leichte Ziehen.",
+     "why_de": "Der Fuß bleibt auch in steilem Gelände durch Zug in beide Richtungen an der Wand.",
+     "skills": [
+      "koerperspannung-ueber-die-fuesse",
+      "toe-hook"
+     ],
+     "principles": [
+      "beine-treiben"
+     ],
+     "context": "steep",
+     "level": "fortgeschritten"
+    }
+   ]
   },
   {
    "code": "Csoapioy4d7",
-   "keep": false,
-   "skip": "Heel-Hook-Tipps nur in Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Heel Hook sicher einsetzen",
+   "topic": "technik",
+   "tips": [
+    {
+     "title_de": "Nie jammen, nie ruckartig ziehen",
+     "do_de": "Klemm die Ferse nicht in eine enge Lücke zwischen Griffen oder Volumen (Jamming), sondern nutz nur den Fuß, der frei greift. Zieh die Ferse langsam und kontrolliert an, nicht plötzlich.",
+     "why_de": "Ein verklemmter Fuß oder ein plötzlicher Zug belastet Hamstring und Knie stark.",
+     "mistake_de": "Gestreckte Beine und plötzliches Anziehen; Kraft, die plötzlich entweicht, kann dich gegen Wand oder Volumen werfen.",
+     "skills": [
+      "heel-hook"
+     ],
+     "principles": [
+      "kraftrichtung"
+     ],
+     "context": "all",
+     "level": "fortgeschritten"
+    },
+    {
+     "title_de": "Grip maximieren, dann belasten, Knie ausrichten",
+     "do_de": "Press die Ferse mit möglichst viel Fläche gegen Griff, Wand und Volumen, bevor du Kraft gibst. Das Knie zeigt dabei in Zugrichtung (nach oben oder zur Seite). Heel-Hook mit Heel-Hook oder Toe-Hook kombinieren, um den Griff vollständig zu fixieren.",
+     "why_de": "Mehr Kontaktfläche und passende Zugrichtung verhindern Abrutschen.",
+     "skills": [
+      "heel-hook",
+      "toe-hook"
+     ],
+     "principles": [
+      "kraftrichtung",
+      "reibung-und-druck"
+     ],
+     "context": "all",
+     "level": "fortgeschritten"
+    }
+   ]
   },
   {
    "code": "DcQNhLGhvg7",
@@ -4805,9 +5358,9 @@
   },
   {
    "code": "C6dtwKWSQdZ",
+   "type": "reel",
    "keep": false,
-   "skip": "Campus-Detail nur im Video, Beschreibung ohne Inhalt",
-   "type": "reel"
+   "skip": "Campus-Reel, im Video nicht lesbar; Campus ohnehin riskant für gereizte Ringbänder"
   },
   {
    "code": "C2BzhqEy3KY",
@@ -4830,21 +5383,94 @@
   },
   {
    "code": "C0GNBI3SkRs",
-   "keep": false,
-   "skip": "Stretching-Routine nur in Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Stretching-Grundregel: dynamisch davor, statisch danach",
+   "topic": "training",
+   "tips": [
+    {
+     "title_de": "Dynamisch vor, statisch nach dem Klettern",
+     "do_de": "Mach vor dem Klettern kurze, dynamische Mobility (Schwung, kleine bis große Kreise, Foam Roll) und das lange Halten für die Beweglichkeit erst nach der Einheit. Starte die Rollroutine am Nacken/Trapez und bleibe pro Bewegung bei ca. 10 Wiederholungen.",
+     "why_de": "Dynamisch hebt Körpertemperatur und aktiviert, statisch verlängert Muskeln und passt eher nach dem Training. Das passt auch zu deinem Beweglichkeitsziel (Pancake, Spagat).",
+     "skills": [],
+     "principles": [],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "CznutYQSii-",
-   "keep": false,
-   "skip": "Daumen-Lock nur in Bildern, Beschreibung ohne Tipp",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Daumen bewusst drücken: Schraubenschlüssel-Prinzip",
+   "topic": "griff",
+   "tips": [
+    {
+     "title_de": "Daumen wie ein Schraubenschlüssel von oben auf den Griff drücken",
+     "do_de": "Leg den Daumen bewusst auf oder neben den Griff und drück ihn gegen die Fingerrichtung, so als würdest du die Hand einklemmen. So hält die Hand fester als nur durch die Finger.",
+     "why_de": "Mehr Reibung und Hebel; die Hand sitzt fester und braucht weniger Fingerkraft.",
+     "check_de": "Deine Hand wirkt fixiert und du musst weniger festhalten.",
+     "skills": [
+      "griff-setup-pregrip-daumen"
+     ],
+     "principles": [
+      "kraftrichtung"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Daumen-Gewohnheit an leichten Problemen üben",
+     "do_de": "Übe das bewusste Daumen-Drücken an Jugs und leichten Aufwärm-Problemen, damit es zur Gewohnheit wird. Siehst du im Video, dass du den Daumen bei einem schweren Griff nicht nutzt, probier es beim nächsten Versuch gezielt.",
+     "why_de": "Am Anfang fühlt sich der Daumen komisch an, daher muss er in einfachen Zügen automatisch werden.",
+     "skills": [
+      "griff-setup-pregrip-daumen"
+     ],
+     "principles": [
+      "praezision-und-blick"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "CyIiyYVynn0",
-   "keep": false,
-   "skip": "Reichweiten-Tipps nur in Bildern",
-   "type": "p"
+   "type": "p",
+   "keep": true,
+   "name_de": "Reichweite Teil 1: Körper an die Wand, aus Lock-off strecken",
+   "topic": "technik",
+   "tips": [
+    {
+     "title_de": "Erst den Körper an die Wand, dann strecken",
+     "do_de": "Bevor du reichst, drücke den Körper mit Füßen und Beinen so nah wie möglich an die Wand (Überhang und Platte). Dort beginnt die Reichweite.",
+     "why_de": "Wer den Körper nah an der Wand und stabil hat, kommt mit demselben Arm weiter, weil weniger Länge in der Auslenkung verloren geht.",
+     "skills": [
+      "gestreckte-arme",
+      "koerperspannung-ueber-die-fuesse"
+     ],
+     "principles": [
+      "schwerpunkt-und-stuetzflaeche"
+     ],
+     "context": "all",
+     "level": "basis"
+    },
+    {
+     "title_de": "Stabiler Lock-off und die Fingerspitzen mitnutzen",
+     "do_de": "Ziehe mit der Haltehand maximal an, bevor du die andere Hand streckst, und nutze am Ende auch die Fingerspitzen der Greifhand mit, um ein paar Zentimeter zu gewinnen. Ein langsamer Zug mit Lock-off ist dabei hilfreich.",
+     "why_de": "Der stabile Lock-off ist die Basis für jede Reichweite. Wenn der Mittelfinger rechts Probleme macht, die Fingerspitzen nur locker nutzen und nicht auf Crimp zwingen.",
+     "skills": [
+      "gestreckte-arme",
+      "schulter-und-lat-engagement"
+     ],
+     "principles": [
+      "kraftrichtung"
+     ],
+     "context": "all",
+     "level": "basis"
+    }
+   ]
   },
   {
    "code": "CwrGLUgS-Xg",
