@@ -184,7 +184,7 @@
       if (b.rest) ctrl += `<div class="rest-row"><span>Pause</span>${b.rest.map(r => `<button class="chip chip-btn" data-act="rest-timer" data-sec="${r}">${Timer.mmss(r)}</button>`).join('')}</div>`;
       if (b.log === 'hang') {
         const hs = (draft.hangs || []).filter(h => h.block === i);
-        if (hs.length) ctrl += `<p class="logged">${hs.map(h => `${h.secs ? `${h.sets} × ${h.secs} s · ` : ''}${h.kg >= 0 && !b.hang.label ? '+' : ''}${h.kg} kg · RPE ${h.rpe}`).join('<br>')}</p>`;
+        if (hs.length) ctrl += `<p class="logged">${hs.map(h => `${h.secs ? `${h.sets} × ${h.secs} s · ` : ''}${h.band ? 'Band' : `${h.kg >= 0 && !b.hang.label ? '+' : ''}${h.kg} kg`} · RPE ${h.rpe}`).join('<br>')}</p>`;
         ctrl += `<button class="btn btn-ghost" data-act="hang-log" data-i="${i}">Last eintragen</button>`;
       }
     }
@@ -414,10 +414,10 @@
       if (b.log !== 'hang' || !b.hang) return '';
       const h = b.hang, plain = !!h.label && !/Zusatz/.test(h.label), sign = (v) => (v >= 0 && !plain ? '+' : '') + String(v).replace('.', ',');
       const done = d ? (d.hangs || []).filter(x => x.block === i) : [];
-      if (done.length) return `<p class="logged">${e(b.title)}: ${done.map(x => `${sign(x.kg)} kg · RPE ${x.rpe}`).join(', ')}</p>`;
+      if (done.length) return `<p class="logged">${e(b.title)}: ${done.map(x => `${x.band ? 'Band' : sign(x.kg) + ' kg'} · RPE ${x.rpe}`).join(', ')}</p>`;
       const sug = window.Loads ? Loads.next(h, date) : null;
       const pv = pre && pre[i];
-      return field(b.title, `<div class="grid2"><input type="number" name="bkg_${i}" step="0.25" value="${pv ? pv.kg : ''}" placeholder="${pre ? 'kg' : sug ? 'Vorschlag ' + sign(sug.kg) : 'kg'}" inputmode="decimal" aria-label="Gewicht in kg">${rpeSel('bhr_' + i, pv ? pv.rpe : null)}</div>`, (h.label || 'Zusatzlast in kg') + (h.target ? ` · Ziel-RPE ${h.target - 1}–${h.target}` : ''));
+      return field(b.title, `${h.band ? `<label class="chk-band"><input type="checkbox" name="bband_${i}"${(pv && pv.band) || (!pv && sug && sug.band) ? ' checked' : ''}> Mit Band (kg leer lassen)</label>` : ''}<div class="grid2"><input type="number" name="bkg_${i}" step="0.25" value="${pv && !pv.band ? pv.kg : ''}" placeholder="${pre ? 'kg' : sug ? 'Vorschlag ' + sign(sug.kg) : 'kg'}" inputmode="decimal" aria-label="Gewicht in kg">${rpeSel('bhr_' + i, pv ? pv.rpe : null)}</div>`, (h.label || 'Zusatzlast in kg') + (h.target ? ` · Ziel-RPE ${h.target - 1}–${h.target}` : ''));
     }).filter(Boolean);
     return rows.length ? `<details class="more"${rows.some(r => r.indexOf('bkg_') >= 0) ? ' open' : ''}><summary>Gewichte und Anstrengung (optional)</summary><p class="hint">Gewicht und RPE der Sätze. Daraus rechnet die App dein Ziel fürs nächste Mal – ohne Eintrag bleibt es beim alten Wert.</p>${rows.join('')}</details>` : '';
   }
@@ -452,7 +452,7 @@
   function blockNotes(v) {
     const pl = v.planId && Plan.findPlan(v.planId), a = [];
     Object.keys(v.blockRpe || {}).forEach(i => { const t = (v.bt && v.bt[i]) || (pl && pl.blocks[i] && pl.blocks[i].title); if (t && v.blockRpe[i] != null) a.push(`${t}: RPE ${v.blockRpe[i]}`); });
-    (v.hangs || []).forEach(h => a.push(`${h.title || h.grip}: ${String(h.kg).replace('.', ',')} kg${h.rpe ? ' · RPE ' + h.rpe : ''}`));
+    (v.hangs || []).forEach(h => a.push(`${h.title || h.grip}: ${h.band ? 'Band' : String(h.kg).replace('.', ',') + ' kg'}${h.rpe ? ' · RPE ' + h.rpe : ''}`));
     if (v.pump != null) a.push(`Pump ${v.pump}/10`);
     return a.length ? `<ul class="blk-notes">${a.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : '';
   }
@@ -495,10 +495,10 @@
       r.brpe = {}; r.hangsNew = [];
       Object.keys(f).forEach(k => { if (k.indexOf('brpe_') === 0 && f[k]) r.brpe[k.slice(5)] = f[k]; });
       s.blocks.forEach((b, i) => {
-        const kg = f['bkg_' + i], rp = f['bhr_' + i]; if (!b.hang || (kg == null && !rp)) return;
+        const band = !!(b.hang && b.hang.band && f['bband_' + i]), kg = band ? 0 : f['bkg_' + i], rp = f['bhr_' + i]; if (!b.hang || ((kg == null || band) && !rp)) return;
         if (kg == null) r.miss = `Bei „${b.title}“ fehlt das Gewicht zur Anstrengung.`;
         else if (!rp) r.miss = `Bei „${b.title}“ fehlt die Anstrengung (RPE) zum Gewicht.`;
-        else r.hangsNew.push({ block: i, title: b.title, grip: b.hang.grip, edge: b.hang.edge, secs: b.hang.secs, sets: b.hang.sets, reps: b.hang.reps, kg, rpe: rp });
+        else r.hangsNew.push({ block: i, title: b.title, grip: b.hang.grip, edge: b.hang.edge, secs: b.hang.secs, sets: b.hang.sets, reps: b.hang.reps, kg, rpe: rp, band: band || undefined });
       });
     }
     if (window.Grades) {
@@ -621,8 +621,9 @@
     'hang-log': (el) => hangSheet(+el.dataset.i),
     'hang-save': (el) => {
       const w = el.closest('.sheet-wrap'), f = readForm(w), d = S().draft, i = +el.dataset.i, b = curS().blocks[i];
-      if (f.kg == null || !f.rpe) { toast('Last und RPE eintragen.'); return; }
-      d.hangs.push({ block: i, title: b.title, grip: b.hang.grip, edge: b.hang.edge, secs: b.hang.secs, sets: f.sets || b.hang.sets, reps: b.hang.reps, kg: f.kg, rpe: f.rpe });
+      const band = !!(b.hang.band && f.band);
+      if ((!band && f.kg == null) || !f.rpe) { toast(band ? 'Anstrengung eintragen.' : 'Last und RPE eintragen.'); return; }
+      d.hangs.push({ block: i, title: b.title, grip: b.hang.grip, edge: b.hang.edge, secs: b.hang.secs, sets: f.sets || b.hang.sets, reps: b.hang.reps, kg: band ? 0 : f.kg, rpe: f.rpe, band: band || undefined });
       d.checks[i] = true; Store.save(); closeSheet(w); renderSession();
       if (f.rpe >= 9 && (b.hang.target || 8) < 9) toast('RPE 9+: nächste Woche Last halten oder senken.');
     },
@@ -663,7 +664,7 @@
           const mine = (h) => h.title ? h.title === b.title : h.block === i;
           const ex = hs.filter(mine), last = ex[ex.length - 1], nw = r.hangsNew.find(h => h.block === i);
           if (!nw) { hs = hs.filter(h => !mine(h)); return; }
-          if (last && last.kg === nw.kg && last.rpe === nw.rpe) return;
+          if (last && last.kg === nw.kg && last.rpe === nw.rpe && !!last.band === !!nw.band) return;
           hs = hs.filter(h => !mine(h)).concat([Object.assign({}, nw, { sets: last && last.sets ? last.sets : nw.sets })]);
         });
         // Block-RPE unter der Position speichern, die dieses Log für den Block kennt
@@ -705,9 +706,11 @@
     const d = S().draft, b = curS().blocks[i];
     const h = b.hang, sug = window.Loads ? Loads.next(h, d.date) : null, prev = sug ? sug.prev : null, tg = h.target || 8, plain = !!h.label && !/Zusatz/.test(h.label);
     const sign = (v) => (v >= 0 && !plain ? '+' : '') + String(v).replace('.', ',');
-    sheet(b.title + ' eintragen', `<div class="form"><p class="meta">${e(h.grip)}${h.edge ? ` · ${h.edge} mm` : ''}${h.secs ? ` · ${h.secs} s` : ''}${prev ? ` · zuletzt ${sign(prev.kg)} kg bei RPE ${prev.rpe}` : ''}</p>
-      ${sug ? `<p class="banner tone-green"><b>Vorschlag ${sign(sug.kg)} kg:</b> ${e(sug.text)}</p>` : ''}
-      <div class="grid2">${field(h.label || 'Zusatzlast in kg', `<input type="number" name="kg" step="0.25" value="${sug ? sug.kg : (plain || h.lift ? '' : 30)}" inputmode="decimal">`, plain ? '' : 'Negativ = entlastet')}
+    const was = (x) => x.band ? 'Band' : sign(x.kg) + ' kg';
+    sheet(b.title + ' eintragen', `<div class="form"><p class="meta">${e(h.grip)}${h.edge ? ` · ${h.edge} mm` : ''}${h.secs ? ` · ${h.secs} s` : ''}${prev ? ` · zuletzt ${was(prev)} bei RPE ${prev.rpe}` : ''}</p>
+      ${sug ? `<p class="banner tone-green"><b>Vorschlag ${sug.band ? 'Band' : sign(sug.kg) + ' kg'}:</b> ${e(sug.text)}</p>` : ''}
+      ${h.band ? `<label class="chk-band"><input type="checkbox" name="band"${sug && sug.band ? ' checked' : ''}> Mit Band (kein Gewicht)</label>` : ''}
+      <div class="grid2">${field(h.label || 'Zusatzlast in kg', `<input type="number" name="kg" step="0.25" value="${sug && !sug.band ? sug.kg : (plain || h.lift ? '' : 30)}" inputmode="decimal">`, plain ? (h.band ? 'Mit Band leer lassen.' : '') : 'Negativ = entlastet')}
       ${field('Sätze', `<input type="number" name="sets" min="1" max="10" value="${reps || h.sets || ''}" inputmode="numeric">`)}</div>
       ${field(tg <= 6 ? 'Anstrengung der Sätze (1–10)' : 'RPE der Sätze', scale('rpe', tg <= 6 ? 2 : 5, 10, null, { wide: true }), `Ziel ${tg - 1}–${tg}.${tg < 9 ? (tg <= 6 ? ' Darüber war die Last für diese Übung zu hoch.' : ' Bei 9+ war die Last zu hoch.') : ''}`)}
       <button class="btn btn-primary btn-block" data-act="hang-save" data-i="${i}">Speichern</button></div>`);

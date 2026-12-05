@@ -215,6 +215,11 @@
     if (!prev) return null;
     h = h || {}; const target = h.target || 8, step = h.step || 1.25, kgs = (v) => String(v).replace('.', ',');
     const fg = h.lift ? 0 : finger(date).v;
+    // Mit Band: keine kg, nur stärker oder leichter
+    if (prev.band) {
+      const t = fg >= 3 ? `Finger ${fg}/10: leichteres Band oder weniger Vordehnung.` : prev.rpe >= target + 1 ? `Letztes Mal Anstrengung ${prev.rpe}, Ziel ${target - 1}–${target}: leichteres Band oder weniger Vordehnung – Tempo vor Widerstand.` : prev.rpe <= target - 2 ? `Letztes Mal Anstrengung ${prev.rpe}, Ziel ${target - 1}–${target}: stärkeres Band oder mehr Vordehnung.` : `Letztes Mal Anstrengung ${prev.rpe}: gleiches Band.`;
+      return { kg: 0, band: true, text: t };
+    }
     if (fg >= 3) return { kg: prev.kg, text: `Finger ${fg}/10: Last halten oder ${kgs(step * 2)}–${kgs(step * 4)} kg runter.` };
     if (prev.rpe >= 9 && target < 9) return { kg: prev.kg - step * 2, text: `Letztes Mal RPE 9+: ${kgs(step * 2)} kg weniger.` };
     if (target <= 6 && prev.rpe >= target + 2) return { kg: prev.kg - step * 2, text: `Letztes Mal Anstrengung ${prev.rpe}, Ziel ${target}: ${kgs(step * 2)} kg weniger – hier zählt Tempo, nicht Last.` };

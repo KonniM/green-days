@@ -130,12 +130,12 @@
   // Explosive Fingerbelastung stufenweise zurückholen: schnelle Züge am Griffblock (Hooper's Beta, Ringband Phase 4).
   // Fällt weg, sobald die App die Session wegen eines Fingersignals kürzt.
   const fast = (sets, rpe, note, hold) => ({ t: 'str', title: 'Schnelle Block-Züge (Finger)', min: sets * 2, phy: ['pulley-injury', 4, 'rapid-mobile-board-rows', 'Schnelle Ruderzüge am Griffblock'],
-    log: 'hang', hang: { grip: 'Schnelle Block-Züge', sets, target: parseInt(String(rpe).split('–').pop(), 10) || 6, step: 2.5, label: 'Gewicht am Block in kg', hold: !!hold },
+    log: 'hang', hang: { grip: 'Schnelle Block-Züge', sets, target: parseInt(String(rpe).split('–').pop(), 10) || 6, step: 2.5, label: 'Gewicht am Block in kg', hold: !!hold, band: true },
     lines: [`${sets} × 8 Züge · 90 s Pause · RPE ${rpe}`,
       'Griffblock (20 mm) an Band oder Kabelzug als Ruderzug – ohne Band: mit leichtem Gewicht zügig vom Boden heben.',
       'Erst 2–3 langsame Züge, dann das Tempo steigern. Die Hälfte der Sätze offen (3 Finger), die Hälfte in halber Leiste – nie voll aufstellen.',
       'Schmerz höchstens 2/10 und am nächsten Morgen ruhig. Sonst leichter, auch wenn es langsam problemlos ginge.',
-      'Gewicht und Anstrengung eintragen – die App schlägt daraus den nächsten Schritt vor. Mit Band statt Gewicht: stärkeres Band oder mehr Vordehnung nehmen, sobald es unter der Ziel-Anstrengung liegt.'].concat(note ? [note] : []),
+      'Eintragen: Mit Band „Band“ anhaken und nur die Anstrengung angeben, mit Gewicht die kg. Die App sagt dir dann, ob stärkeres oder leichteres Band bzw. mehr oder weniger Gewicht.'].concat(note ? [note] : []),
     re: (f) => f <= 0.85 ? info('Schnelle Block-Züge – heute gestrichen', ['Die Finger melden sich oder die Session ist gekürzt: heute keine schnellen Züge.']) : fast(sets, rpe, note, hold) });
   // Lange, ruhige Halte mit offener Hand (Aufbau nach Synovitis: The Climbing Doctor / Vagy)
   const longHold = (sets, secs, note, hold) => ({ t: 'str', title: 'Lange Halte (offene Hand + halbe Leiste)', log: 'hang', hang: { grip: 'Lange Halte', sets, secs, target: 5, step: 2.5, label: 'Gewicht am Block in kg (am Hangboard: negativ = entlastet)', hold: !!hold }, min: Math.round((sets * secs + (sets - 1) * 120) / 60) + 1, phy: ['pip-synovitis', 3, 'open-hand-long-hangs', 'Lange Hänger mit offener Hand'],

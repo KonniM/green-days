@@ -85,7 +85,7 @@
   function next(h, date) {
     let prev = lastLog(h.grip), fromLog = !!prev, sug;
     if (!prev) { prev = (S().profile.startKg || {})[h.grip] || START[h.grip]; if (!prev) return estimate(h, date); }
-    sug = !fromLog ? { kg: prev.kg, text: 'Startwert – für diese Übung ist noch kein Gewicht mit RPE eingetragen. Trag es nach der Einheit ein (auch nachträglich über „Bearbeiten“), dann rechnet die App den nächsten Schritt.' } : h.hold ? (() => { const g = Adapt.hangSuggest(prev, date, h); return g && g.kg < prev.kg ? g : { kg: prev.kg, text: 'Diese Woche die Last halten, nicht steigern.' }; })() /* halten heißt: nicht steigern – zu schwer wird trotzdem leichter */ : Adapt.hangSuggest(prev, date, h);
+    sug = !fromLog ? { kg: prev.kg, text: 'Startwert – für diese Übung ist noch kein Gewicht mit RPE eingetragen. Trag es nach der Einheit ein (auch nachträglich über „Bearbeiten“), dann rechnet die App den nächsten Schritt.' } : h.hold ? (() => { const g = Adapt.hangSuggest(prev, date, h); if (g && g.band) return /stärkeres/.test(g.text) ? { kg: 0, band: true, text: 'Diese Woche gleiches Band, nicht steigern.' } : g; return g && g.kg < prev.kg ? g : { kg: prev.kg, text: 'Diese Woche die Last halten, nicht steigern.' }; })() /* halten heißt: nicht steigern – zu schwer wird trotzdem leichter */ : Adapt.hangSuggest(prev, date, h);
     if (h.reps && prev.reps && prev.reps !== h.reps) sug = { kg: sug.kg + 2.5 * (prev.reps - h.reps), text: sug.text + ` Umgerechnet von ${prev.reps} auf ${h.reps} Wiederholungen.` };
     return Object.assign({ prev: fromLog ? prev : null }, sug);
   }
@@ -105,6 +105,7 @@
     const today = D.today(); date = date || today; if (date < today) return null;
     let now = next(h, today); if (!now) return null;
     if (h.test) return now.prev ? `Test: Deine letzte Trainingslast war ${(now.prev.kg >= 0 ? '+' : '') + kgs(now.prev.kg)} kg bei RPE ${now.prev.rpe}. Arbeite dich in drei Versuchen darüber hinaus.` : null;
+    if (now.band) return `Ziel heute: Band – ${now.text}`;
     const plus = !h.label || /Zusatz/.test(h.label), sign = (v) => (plus && v >= 0 ? '+' : '') + kgs(v);
     if (D.diff(date, today) <= 6) return `Ziel heute: ${sign(now.kg)} kg – ${now.text}`;
     if (h.hold) now = next(Object.assign({}, h, { hold: false }), today) || now;   // Vorschau für eine Halte-Woche: vom selben Stand aus rechnen wie die Wochen davor

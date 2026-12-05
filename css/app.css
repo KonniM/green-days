@@ -584,3 +584,7 @@ body.tmini { --safe-t: calc(env(safe-area-inset-top, 0px) + 46px); }
 .sb-top strong { font: 800 22px var(--display); font-variant-numeric: tabular-nums; }
 .sb-top span { color: var(--text-2); font-size: 13px; }
 .skillbar em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+
+/* Band statt Gewicht */
+.chk-band { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); margin: 2px 0 6px; }
+.chk-band input { width: 20px; height: 20px; accent-color: var(--green); }
