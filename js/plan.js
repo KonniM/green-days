@@ -478,7 +478,7 @@
         i === 0
           ? S(5, 'sa', 'outdoor', 'Leichter Felstag', 'Bewegen, Haut schonen, das Projekt nur anfassen', [6, 7], [warm(30), board('Lockere Züge am Fels', 60, ['Leichte Boulder und 2–3 Einzelzüge des Projekts – keine Durchstiegsversuche.', 'Früh aufhören. Die Form kommt durch die Ruhe, nicht durch diesen Tag.'], { rest: [300], n: [4, 6] })], { low: 'Ruhetag.', hi: 4, movable: true })
           : perfDay('Projekt-Tag: 8A', ['Aufwärmprotokoll wie geübt. 5–8 Qualitätsversuche, 8–10 min Pause.', 'Haut und Bedingungen entscheiden mit – ein abgebrochener Tag ist ein gewonnener nächster Tag.'], 'perf')
-      ].concat([mob(1, 'di', RT.hips, 'Hüft-Mobility', 15), mob(3, 'do', RT.forearm, 'Unterarm- & Fingerpflege', 8)])
+      ]   // Ruhetage bleiben auch im Taper frei
     };
   }
 
