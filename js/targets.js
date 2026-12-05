@@ -72,7 +72,20 @@
   const START = { 'Half Crimp': { kg: 30, rpe: 6 }, 'Weighted Pull-up': { kg: 27.5, rpe: 7, reps: 3 } };   // aus deinen Angaben
   const kgs = (v) => String(v).replace('.', ',');
   const snap = (kg, step) => R(kg / step) * step;
-  const lastLog = (grip) => S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1).map(s => (s.hangs || []).find(h => h.grip === grip)).find(Boolean) || null;
+  // Die zweite Max-Hang-Einheit der Woche (Freitag) zählt nicht für die Steigerung – sonst würde ihre leichtere Last den Montag bremsen
+  const isSec = (h) => !!h && h.title === (window.Plan && Plan.SECOND_HANG);
+  const lastLog = (grip) => S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1).map(s => (s.hangs || []).find(h => h.grip === grip && !isSec(h))).find(Boolean) || null;
+  const lastMain = (grip) => { const ss = S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1); for (const s of ss) { const h = (s.hangs || []).find(x => x.grip === grip && !isSec(x) && !x.band); if (h) return { h, date: s.date }; } return null; };
+  // Freitag: Montags-Last dieser Woche (oder der Vorschlag für den Montag) minus 5 kg, RPE 7, keine eigene Steigerung
+  function second(h, date) {
+    const fg = Adapt.finger(date).v, m = lastMain(h.grip), thisWeek = m && D.monday(m.date) === D.monday(date) && m.date <= date;
+    const base = thisWeek ? m.h.kg : (next(Object.assign({}, h, { sec: false, hold: false, target: 8 }), date) || {}).kg;
+    if (base == null) return null;
+    const kg = snap(base - 5, h.step || 1.25);
+    if (fg >= 2) return { kg, skip: true, text: `Finger ${fg}/10 – die zweite Einheit heute auslassen.` };
+    if (thisWeek && m.h.rpe >= 9) return { kg, skip: true, text: `Montag lag bei RPE ${m.h.rpe} – die zweite Einheit heute auslassen.` };
+    return { kg, text: thisWeek ? `Montag ${base >= 0 ? '+' : ''}${kgs(base)} kg, heute 5 kg weniger, RPE 7.` : 'Montags-Last minus 5 kg, RPE 7.' };
+  }
   const bw = () => S().profile.bodyweight || null;
   function estimate(h, date) {   // Griffe ohne eigenen Eintrag: Startwert aus der Half-Crimp-Last ableiten
     const hc = next({ grip: 'Half Crimp', target: 8, step: 1.25 }, date), w = bw();
@@ -83,6 +96,7 @@
     return null;
   }
   function next(h, date) {
+    if (h.sec) return second(h, date);
     let prev = lastLog(h.grip), fromLog = !!prev, sug;
     if (!prev) { prev = (S().profile.startKg || {})[h.grip] || START[h.grip]; if (!prev) return estimate(h, date); }
     sug = !fromLog ? { kg: prev.kg, text: 'Startwert – für diese Übung ist noch kein Gewicht mit RPE eingetragen. Trag es nach der Einheit ein (auch nachträglich über „Bearbeiten“), dann rechnet die App den nächsten Schritt.' } : h.hold ? (() => { const g = Adapt.hangSuggest(prev, date, h); if (g && g.band) return /stärkeres/.test(g.text) ? { kg: 0, band: true, text: 'Diese Woche gleiches Band, nicht steigern.' } : g; return g && g.kg < prev.kg ? g : { kg: prev.kg, text: 'Diese Woche die Last halten, nicht steigern.' }; })() /* halten heißt: nicht steigern – zu schwer wird trotzdem leichter */ : Adapt.hangSuggest(prev, date, h);
@@ -103,6 +117,7 @@
   function line(b, date) {
     const h = b.hang; if (!h || !window.Adapt) return null;
     const today = D.today(); date = date || today; if (date < today) return null;
+    if (h.sec) { if (D.diff(date, today) > 6) return 'Last: etwa 5 kg unter deiner Montags-Last dieser Woche, RPE 7.'; const sc = second(h, date); if (!sc) return null; return sc.skip ? `Heute auslassen – ${sc.text}` : `Ziel heute: ${sc.kg >= 0 ? '+' : ''}${kgs(sc.kg)} kg – ${sc.text}`; }
     let now = next(h, today); if (!now) return null;
     if (h.test) return now.prev ? `Test: Deine letzte Trainingslast war ${(now.prev.kg >= 0 ? '+' : '') + kgs(now.prev.kg)} kg bei RPE ${now.prev.rpe}. Arbeite dich in drei Versuchen darüber hinaus.` : null;
     if (now.band) return `Ziel heute: Band – ${now.text}`;

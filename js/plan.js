@@ -70,12 +70,13 @@
     if (hang) L.push('Die Finger-Leiter (No-Hangs am Block) machst du direkt vor den Max Hangs – sie steht dort im Block.');
     wb.lines = L.concat((wb.extra || []).filter(l => !/Boulder|Bouldern/.test(l)));   // Bouldern steht schon in Schritt 5 und 7
   }
+  const SECOND_HANG = 'Max Hangs – zweite Einheit';
   const hangs = (sets, o) => {
     o = o || {};
     const secs = o.secs || 7, rest = o.rest || 240;
     return {
       t: 'hang', title: o.title || 'Max Hangs', min: Math.round((sets * (secs + rest)) / 60) + (o.title ? 6 : 8), ex: o.ex === null ? undefined : (o.ex || EX.maxHang), phy: o.phy, log: 'hang',
-      hang: { sets, secs, grip: o.grip || 'Half Crimp', edge: o.edge || 20, target: o.target || 8, step: o.step || 1.25, label: o.label, hold: o.hold, test: o.test },
+      hang: { sets, secs, grip: o.grip || 'Half Crimp', edge: o.edge || 20, target: o.target || 8, step: o.step || 1.25, label: o.label, hold: o.hold, test: o.test, sec: o.sec },
       lines: [`${sets} × ${secs} s · ${o.grip || 'Half Crimp'} · ${o.edge || 20} mm · ${Math.round(rest / 60)} min Pause`]
         .concat(!o.title ? ['Direkt davor die Finger-Leiter (Zeit ist im Block enthalten): erst am Block ohne Hängen (No-Hangs), pro Hand 5 × 10 s, je 30 s Pause. Die Anstrengung steigt von Zug zu Zug: 3 → 5 → 7 → 8 → 9 von 10 (10 = so fest du kannst ziehen). Dann 1–2 kurze Hänge an der Hang-Kante mit etwa der Hälfte des heutigen Zusatzgewichts und 2–3 min Pause.'] : [])
         .concat(o.lines || []), ex2: !o.title ? EX.warmHang : undefined,
@@ -335,12 +336,14 @@
       ].filter(Boolean), { low: 'Nur Hangs (2 Sätze) + Pull-ups (2 Sätze), Rest streichen. Bei Fingersignal: statt Hangs Block-Lifts mit 70 %.', hi: sets + (pick(T.second, st) ? 2 : 0) });
       fr = S(4, 'fr', 'limit', o.board + ' Limit Boulder', 'Maximalkraft an der Wand – kurze, harte Boulder mit langen Pausen', pick(T.frRpe, st), [
         warm(two || st >= 4 ? 24 : 22, ['3–4 Boulder am Board mit steigender Schwierigkeit, letzte 2 mit vollem Einsatz aber sicher machbar.']),
+        // Zweite Max-Hang-Einheit der Woche (Lattice-Modell): Montag steigert, Freitag hält einen festen Abstand zur Montags-Last
+        hangs(sets >= 4 ? 3 : 2, { title: SECOND_HANG, sec: true, target: 7, secs, rest: 180, ex: EX.maxHang, lines: ['Zweite Max-Hang-Einheit der Woche: gleiche Leiste und Griff wie am Montag, etwa 5 kg leichter, RPE 7. Keine eigene Steigerung – die Last richtet sich nach dem Montag.', 'Direkt nach dem Aufwärmen, frisch und vor dem Limit-Bouldern. 1–2 kurze Aufwärmhänge mit halber Last vorweg.', 'Fällt weg, wenn der Finger heute Morgen über 1/10 liegt oder der Montag bei RPE 9 oder höher lag – dann direkt weiter zum Bouldern.'] }),
         !two && st <= 3 ? fast(2, '6–7', 'Aktivierung und Finger-Check: Liegt der Schmerz hier über 1/10, heute nur statische Boulder – keine dynamischen Züge an Leisten.') : null,
         lim === 0
           ? board('Einstieg: Board kennenlernen', pick(T.limMin, st), ['{n} Boulder {g:flash} (zwei Grade unter dem Limit), RPE 7, je max. 3 Versuche.', 'Griffe, Tritte und Stil des Boards lesen lernen – noch kein Limit.'], { rest: [180, 240], n: [4, 5] })
           : board('Limit Bouldern', pick(T.limMin, st), [`{n} Boulder mit 3–6 Zügen (oder Einzelzüge härterer Boulder), je 3–5 Versuche, RPE ${pick(T.frRpe, st)[1] >= 9 ? '8–10' : '8–9'}.`, 'Zielgrad: {g:limit}. Einzelzüge dürfen einen Grad härter sein.', 'Pro Woche steigt nur eine Sache: entweder der Zielgrad oder die Anzahl Boulder – nie beides.', 'Pause mindestens 1 min pro gekletterten Zug (3–5 min).', 'Grifftypen mischen: 1 Leisten-, 1 Pinch-, 1 Sloper-/Weitzug-Boulder' + (two ? ' + 1 Anti-Style-Boulder.' : '.'), 'Aufhören, solange du dich noch scharf fühlst.'].concat(!two && st <= 3 ? ['Finger: Dynamische Züge und volle Leiste einzeln und nur schmerzfrei dazunehmen. Reagiert ein Finger am nächsten Morgen, eine Woche zurück zu statischen Bouldern.'] : []), { n: lim }),
         anta(late ? 10 : 8), cool(6)
-      ].filter(Boolean), { low: 'Statt Limit: 5 Boulder am Flash-Level ({g:flash}) mit vollem Fokus auf saubere Ausführung, dann Schluss.', hi: Math.max(6, lim * 4) });
+      ].filter(Boolean), { low: 'Hangs der zweiten Einheit weglassen. Statt Limit: 5 Boulder am Flash-Level ({g:flash}) mit vollem Fokus auf saubere Ausführung, dann Schluss.', hi: Math.max(6, lim * 4) + (sets >= 4 ? 3 : 2) });
     }
     const lightMi = p.deload || p.test;
     mi = S(2, 'mi', 'skill', 'Skill Day + Capacity erhalten', 'Technik frisch üben, aerobe Basis mit kleiner Dosis halten', [3, 5], [
@@ -668,5 +671,5 @@
     const pl = x && x.planId ? findPlan(x.planId) : null;
     return pl ? pl.blocks.findIndex(b => b.title === title) : -1;
   }
-  window.Plan = { PHASES, KINDS, EX, RT, ROUTINE_GOALS, GOAL_TITLES, titles, logIdx, scale, counts, layout, weekAt, plannedOn, findPlan, dateOf, plannedLoad, plannedWeekLoad, end, reset() { cache = null; weekCache = {}; } };
+  window.Plan = { SECOND_HANG, PHASES, KINDS, EX, RT, ROUTINE_GOALS, GOAL_TITLES, titles, logIdx, scale, counts, layout, weekAt, plannedOn, findPlan, dateOf, plannedLoad, plannedWeekLoad, end, reset() { cache = null; weekCache = {}; } };
 })();

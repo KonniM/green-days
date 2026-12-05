@@ -282,7 +282,7 @@
     S().sessions.forEach(x => {
       const tops = Object.keys(x.grades || {}).filter(g => x.grades[g] > 0).map(Number);
       if (tops.length) put('grade', 'Härtester Boulder', { unit: 'Grad', fmt: v => 'V' + num(v, 1), long: v => window.Grades ? Grades.fmtLevel(v) : 'V' + v, pad: 1, step: 1 }, x.date, Math.max.apply(null, tops));
-      (x.hangs || []).forEach(h => { if (h.kg != null && !h.band) put('w:' + h.grip, IMP_NAME[h.grip] || h.grip, { unit: 'kg', fmt: v => num(v, 2) + ' kg', pad: 2.5 }, x.date, +h.kg); });
+      (x.hangs || []).forEach(h => { if (h.kg != null && !h.band && h.title !== Plan.SECOND_HANG) put('w:' + h.grip, IMP_NAME[h.grip] || h.grip, { unit: 'kg', fmt: v => num(v, 2) + ' kg', pad: 2.5 }, x.date, +h.kg); });
     });
     // Geschätzt aus den Sessions: Ausdauer-Arbeit, umgerechnet auf gleichen Pump (Ziel im Plan: 4/10).
     // Mehr Arbeit bei gleichem Pump = mehr Kapazität. Ohne Pump-Eintrag zählt die Arbeit, wie sie ist.

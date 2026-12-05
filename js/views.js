@@ -149,7 +149,7 @@
     const realPrev = tracking && prev >= D.monday(tracking);
     const kg = (v) => String(v).replace('.', ',');
     const hangPts = [];
-    S().sessions.slice().sort((a, b) => a.date < b.date ? -1 : 1).forEach(s => { const hc = (s.hangs || []).filter(h => h.grip === 'Half Crimp'); if (hc.length) hangPts.push({ x: D.fmt(s.date), y: Math.max.apply(null, hc.map(h => h.kg)), tip: D.fmt(s.date) + ' · RPE ' + hc[0].rpe }); });
+    S().sessions.slice().sort((a, b) => a.date < b.date ? -1 : 1).forEach(s => { const hc = (s.hangs || []).filter(h => h.grip === 'Half Crimp' && h.title !== Plan.SECOND_HANG); if (hc.length) hangPts.push({ x: D.fmt(s.date), y: Math.max.apply(null, hc.map(h => h.kg)), tip: D.fmt(s.date) + ' · RPE ' + hc[0].rpe }); });
     const bw = S().profile.bodyweight, lastHang = hangPts[hangPts.length - 1];
     return `<div class="date-head"><h1>Statistik</h1><button class="btn btn-ghost btn-sm" data-act="log-list">Alle Einheiten</button></div>
       ${UI.acwrCard(today, true)}
@@ -189,7 +189,7 @@
     };
     if (window.FL) FL.paint(m); sumBars('#ch-cap', 'capMin', 'Capacity-Minuten pro Woche');
     const hp = [];
-    S().sessions.slice().sort((a, b) => a.date < b.date ? -1 : 1).forEach(s => { const hc = (s.hangs || []).filter(h => h.grip === 'Half Crimp'); if (hc.length) hp.push({ x: D.fmt(s.date), y: Math.max.apply(null, hc.map(h => h.kg)), tip: D.fmt(s.date) + ' · RPE ' + hc[0].rpe }); });
+    S().sessions.slice().sort((a, b) => a.date < b.date ? -1 : 1).forEach(s => { const hc = (s.hangs || []).filter(h => h.grip === 'Half Crimp' && h.title !== Plan.SECOND_HANG); if (hc.length) hp.push({ x: D.fmt(s.date), y: Math.max.apply(null, hc.map(h => h.kg)), tip: D.fmt(s.date) + ' · RPE ' + hc[0].rpe }); });
     Charts.line($('#ch-hang', m), { points: hp, dots: true, height: 140, yMin: hp.length ? Math.floor(Math.min.apply(null, hp.map(p => p.y)) - 2.5) : 0, yMax: hp.length ? Math.ceil(Math.max.apply(null, hp.map(p => p.y)) + 2.5) : 1, fmt: v => String(Math.round(v * 100) / 100).replace('.', ',') + ' kg', label: 'Max-Hang-Zusatzlast' });
   };
   A['log-list'] = () => {
