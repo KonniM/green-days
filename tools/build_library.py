@@ -82,7 +82,32 @@ for vid, v in (vt.get('videos') or {}).items():
         tips.append(t); ids.append(t['id'])
     if ids:
         guides.append({'id': vid, 'name_de': v.get('name_de') or v.get('title'), 'title': v.get('title'), 'channel': v.get('channel'), 'summary_de': v.get('summary_de', ''), 'topic': v.get('topic', 'technik'), 'tips': ids})
-lib['vtips'] = {'tips': tips, 'guides': guides}
+# --- Instagram-Tipps (@boogipark_climber): je Thema eine Sammlung, jeder Hinweis mit seinem Reel ---
+ig = load('insta_tips.json', {})
+IG_TOPICS = {'board': 'Board & steil', 'fuss': 'Füße & Platte', 'dynamik': 'Dynamik', 'griff': 'Griffe & Hände', 'koerper': 'Körperposition',
+             'taktik': 'Taktik & Projektieren', 'technik': 'Technik allgemein', 'training': 'Training & Aufwärmen', 'gesund': 'Verletzungen & Pflege'}
+ig_groups, ig_posts = {}, 0
+for post in ig.get('posts', []):
+    if not post.get('keep') or not post.get('tips'):
+        continue
+    topic = post.get('topic') if post.get('topic') in IG_TOPICS else 'technik'
+    ig_posts += 1
+    for i, t in enumerate(post['tips']):
+        if not t.get('do_de'):
+            continue
+        t = dict(t); t['id'] = 'ig-%s-%d' % (post['code'], i + 1)
+        t['ig'], t['igType'] = post['code'], 'p' if post.get('type') == 'p' else 'reel'
+        t['guide'] = 'ig-boogipark-' + topic
+        if not t.get('title_de'):
+            t['title_de'] = post.get('name_de', '')
+        t['skills'] = [s for s in t.get('skills', []) if s in skill_ids]
+        t['principles'] = [s for s in t.get('principles', []) if s in move_ids]
+        tips.append(t); ig_groups.setdefault(topic, []).append(t['id'])
+for topic, ids in ig_groups.items():
+    guides.append({'id': 'ig-boogipark-' + topic, 'ig': True, 'name_de': 'Boogipark: ' + IG_TOPICS[topic], 'title': '',
+                   'channel': '@boogipark_climber (Instagram)', 'topic': topic, 'tips': ids,
+                   'summary_de': 'Hinweise aus den Reels von @boogipark_climber, auf Deutsch zusammengefasst. Zu jedem Hinweis gehört sein Reel.'})
+lib['vtips'] = {'tips': tips, 'guides': guides, 'igPosts': ig_posts}
 goals = load('goals.json', {})
 lib['goals'] = []
 for g in goals.get('goals', []):

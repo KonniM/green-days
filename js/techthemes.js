@@ -33,7 +33,7 @@
       ${c ? `<h4 class="tt-h">Video</h4>${clipHTML(c, 'clip-sm')}` : ''}</details>` : '';
     return `<div class="tt-point"><b>${e(p.name_de)}</b><p>${e(p.cue_de)}</p>${full ? `<p class="tt-check">Stimmt, wenn: ${e(p.check_de)}</p>${rate(p)}${det}` : ''}</div>`;
   }
-  const themeHTML = (t) => `<p class="lead">${e(t.one_de)}</p>${t.points.map(p => pointHTML(p, true)).join('')}`;
+  const themeHTML = (t) => `<p class="lead">${e(t.one_de)}</p>${t.points.map(p => pointHTML(p, true)).join('')}${window.Tech && Tech.igForTheme ? Tech.igForTheme(t.id) : ''}`;
   A['tt-open'] = (el) => { const t = themeOf(el.dataset.id); if (t) sheet(t.name_de, themeHTML(t), { tall: true }); };
 
   // Wissen-Tab: die 7 Themen
@@ -42,7 +42,7 @@
       const rated = t.points.filter(p => level(p)).length, avg = t.points.reduce((a, p) => a + level(p), 0) / t.points.length;
       return `<button class="lib-card tt-card" data-act="tt-open" data-id="${e(t.id)}"><span class="lib-main"><b>${e(t.name_de)}</b><em>${e(t.one_de)}</em>
         <span class="pbar"><i style="width:${Math.round(avg / 4 * 100)}%"></i></span></span><span class="lib-side"><span class="vid">${t.points.length} Punkte${rated ? ` · ${rated} eingeschätzt` : ''}</span></span></button>`;
-    }).join('');
+    }).join('') + (window.Tech && Tech.igCard ? Tech.igCard() : '');
   }
   // Heute: Thema der Woche mit seinen zwei Punkten
   function weekCard(w) {
