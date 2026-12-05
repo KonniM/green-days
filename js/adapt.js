@@ -162,7 +162,8 @@
     // 5) Wiedereinstieg nach Pause
     const last = real().filter(x => x.date < date).sort((a, b) => a.date < b.date ? 1 : -1)[0];
     if (last && S().profile.trackingStart) {
-      const gap = D.diff(date, last.date);
+      // Pause nur bis heute zählen: Tage, die noch kommen, sind keine Pause – sonst wirkte jede Einheit in ein paar Wochen wie ein Wiedereinstieg
+      const gap = D.diff(date < D.today() ? date : D.today(), last.date);
       if (gap >= 21) { f = Math.min(f, 0.6); why('down', `${gap} Tage Pause – Wiedereinstieg mit 60 %, dann 10–15 % pro Woche steigern.`); }
       else if (gap >= 10) { f = Math.min(f, 0.75); why('down', `${gap} Tage Pause – Wiedereinstieg mit 75 %.`); }
     }
@@ -207,6 +208,8 @@
     if (d && d.planId === planId && d.f != null) return Object.assign({ adapt: d.adapt || { f: d.f, reasons: [] } }, Plan.scale(s, d.f, { noHang: !!(d.adapt && d.adapt.noHang), bf: d.adapt && d.adapt.bf }));
     date = date || D.today();
     if (Plan.dateOf(s) !== date && !(d && d.planId === planId)) return s;       // nur für heute anpassen
+    // Weiter als eine Woche voraus: Plan, wie er ist – bis dahin trainierst du noch, die Anpassung rechnet erst kurz vorher mit deinen dann aktuellen Daten
+    if (D.diff(date, D.today()) > 7) return s;
     if (S().adaptOff[planId] || Store.sessionForPlan(planId)) return s;
     const a = factor(s, date);
     return Object.assign({ adapt: a }, Plan.scale(s, a.f, { noHang: !!a.noHang, bf: a.bf }));
