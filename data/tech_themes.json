@@ -35,11 +35,28 @@
        "fix_de": "Kante nach der Hüftstellung am Ende des Zugs wählen, nicht nach der bequemen jetzt."
       }
      ],
-     "stones": {
-      "7a": "Ein 6C komplett ohne hörbares Fußgeräusch und ohne einen Nachsetzer – im Video geprüft.",
-      "7c": "Am Kilter einen 7A mit kleinen Footchips ohne einen einzigen Nachsetzer.",
-      "8a": "In einem 7C (Board oder Fels) bleibt jeder Fuß, wo er zuerst landet – auch im letzten Drittel, müde."
-     }
+     "steps": [
+      {
+       "de": "Fuß auf einen daumennagelgroßen Punkt setzen",
+       "how_de": "Du suchst Kante, Delle oder höchste Stelle und zielst genau dorthin, nicht nur auf „den Tritt“."
+      },
+      {
+       "de": "Nur mit der Spitze unter der Großzehe antreten",
+       "how_de": "Nur der vorderste Rand trägt; der halbe Vorfuß auf dem Tritt blockiert dir jede Drehung."
+      },
+      {
+       "de": "Hüfte lösen, um tiefe Tritte zu sehen",
+       "how_de": "Bei tiefen oder seitlichen Tritten schiebst du die Hüfte kurz weg und siehst den Tritt wirklich."
+      },
+      {
+       "de": "Beim Körperdrehen auf dem Punkt pivotieren",
+       "how_de": "Die Ferse schwenkt, der Kontakt unter der Großzehe bleibt stehen."
+      },
+      {
+       "de": "Blick am Tritt halten, auch müde",
+       "how_de": "Du schaust bis zur Belastung auf den Fuß, gerade in den letzten Zügen."
+      }
+     ]
     },
     {
      "id": "tp-arme",
@@ -66,11 +83,28 @@
        "fix_de": "An langen Armen etwas raussacken und die Ferse senken – dann drückt der Fuß in den Tritt."
       }
      ],
-     "stones": {
-      "7a": "An einem 6C im Überhang an jeder Stelle, an der du Füße umsetzt, mit gestreckten Armen hängen.",
-      "7c": "Am Board-7A sind die Arme beim Füßesetzen immer gestreckt – im Video kein Halt mit gebeugtem Arm.",
-      "8a": "Auch im 7C-Projekt keine gebeugten Haltepausen: gebeugt wird nur im Zug selbst."
-     }
+     "steps": [
+      {
+       "de": "Über gebeugte Knie in den langen Arm sinken",
+       "how_de": "Die Beine geben nach, die Schulter bleibt aktiv – du hängst nicht einfach durch."
+      },
+      {
+       "de": "Hüfte steigt vor der Schulter",
+       "how_de": "Die Beine schieben, der Arm beugt erst, wenn sie nicht mehr weiterkommen."
+      },
+      {
+       "de": "Bei langsamer Balance bewusst blockieren",
+       "how_de": "Auf guten Tritten und bei kurzem Weitergreifen darf der Arm angewinkelt bleiben."
+      },
+      {
+       "de": "Große Züge aus dem langen Arm starten",
+       "how_de": "Du hast Weg zum Beschleunigen, statt nur mit Armkraft zu ziehen."
+      },
+      {
+       "de": "Im Steilen Arm leicht gebeugt lassen",
+       "how_de": "Auf schlechten Griffen und Tritten bleiben so Hüfte hoch und Füße auf der Wand."
+      }
+     ]
     },
     {
      "id": "tp-huefte",
@@ -103,11 +137,28 @@
        "fix_de": "Sofort raus. Weniger tief eindrehen und nur warm und langsam hineingehen."
       }
      ],
-     "stones": {
-      "7a": "Bei einem 6C mit weiten Seitzügen jeden weiten Zug eingedreht (Außenkante oder Drop Knee) statt frontal.",
-      "7c": "Am Kilter einen 7A-Weitzug erreichen, der frontal nicht geht, nur durch Eindrehen.",
-      "8a": "Im 7C vor jedem Zug richtig zwischen offen und eingedreht entscheiden – im Video kein Umstellen nötig."
-     }
+     "steps": [
+      {
+       "de": "Vor dem Füßesetzen frontal oder eindrehen wählen",
+       "how_de": "Breite, gleich hohe Tritte: frontal bleiben. Tritte nur auf einer Seite: eindrehen."
+      },
+      {
+       "de": "Eindrehen in fester Reihenfolge",
+       "how_de": "Erst Fuß auf die Außenkante, dann Hüfte der Greifhand, zuletzt die Schulter."
+      },
+      {
+       "de": "Drop Knee über Gegendruck der Füße halten",
+       "how_de": "Beide Füße drücken auseinander; diese Spannung trägt dich, nicht die Kniestellung."
+      },
+      {
+       "de": "Backstep-Tritt nah unter der Haltehand wählen",
+       "how_de": "Ein weiter innen liegender Tritt macht die Diagonale stabiler."
+      },
+      {
+       "de": "Zwei Züge vorauslesen: eindrehen oder frontal bleiben",
+       "how_de": "Folgt gleich ein Zug zur anderen Seite, bleibst du frontal und sparst das Zurückdrehen."
+      }
+     ]
     },
     {
      "id": "tp-flagge",
@@ -138,11 +189,28 @@
        "fix_de": "Auf der Spitze stehen statt mit der ganzen Innenkante auf dem Tritt."
       }
      ],
-     "stones": {
-      "7a": "Outside-, Back- und Inside-Flag je einmal gezielt an 6C einsetzen, ohne auszudrehen.",
-      "7c": "Am Board einen 7A-Zug mit Backflag halten, der ohne Flag aufklappt.",
-      "8a": "In 7C-Bouldern Flag-Wechsel im Zug flüssig – im ganzen Boulder kein Aufklappen."
-     }
+     "steps": [
+      {
+       "de": "Flaggenbein nach dem Abstand der Greifhand wählen",
+       "how_de": "Je weiter die Greifhand von der Linie unter dem Haltegriff weggeht, desto weiter schwingt das Bein."
+      },
+      {
+       "de": "Outside, Back oder Inside Flag passend wählen",
+       "how_de": "Fuß gegenüber der Haltehand: weit zur Seite. Fuß auf gleicher Seite: Back oder Inside."
+      },
+      {
+       "de": "Mit der Schuhkante aktiv gegen die Wand drücken",
+       "how_de": "Der Druck an der Wand stabilisiert dich, nicht nur das Gewicht des Beins."
+      },
+      {
+       "de": "Flag vor dem Loslassen setzen",
+       "how_de": "Das Bein steht, bevor die Hand geht, und löst sich erst, wenn die neue Hand belastet ist."
+      },
+      {
+       "de": "Back Flag und Inside Flag gezielt einsetzen",
+       "how_de": "Back Flag bringt Hüfte und Reichweite, Inside Flag hält dich tiefer und das Bein tritt gleich weiter."
+      }
+     ]
     },
     {
      "id": "tp-highstep",
@@ -173,11 +241,28 @@
        "fix_de": "Das Becken mitkippen, statt nur das Bein zu heben."
       }
      ],
-     "stones": {
-      "7a": "Einen Fuß auf Hüfthöhe setzen und an einem 6C ohne Armzug aufstehen.",
-      "7c": "Rockover auf einen Tritt über Hüfthöhe an einem 7A, die Hände stützen nur.",
-      "8a": "Hoher Fuß mit Rockover als Crux eines 7C (Board oder Fels) im ersten Versuch richtig belastet."
-     }
+     "steps": [
+      {
+       "de": "Hüfte für den hohen Tritt von der Wand wegschieben",
+       "how_de": "Hüfte kurz weg und zur Gegenseite, damit Knie und Fuß Platz haben."
+      },
+      {
+       "de": "Hüfte seitlich über den hohen Fuß ziehen",
+       "how_de": "Zehen krallen, bis das Knie vor der Fußspitze steht, erst dann aufstehen."
+      },
+      {
+       "de": "Hüfte im L erst seitlich, dann nach oben führen",
+       "how_de": "Nicht schräg hochdrücken, sondern erst über den Fuß, dann hoch."
+      },
+      {
+       "de": "Knie des hohen Beins nach außen öffnen",
+       "how_de": "So kommt das Becken näher an die Wand und über den Fuß."
+      },
+      {
+       "de": "Unteren Fuß nur dosiert mitabdrücken",
+       "how_de": "Ein kleiner Abdruck hilft bei fehlender Beweglichkeit; zu viel schießt dich über den Balancepunkt."
+      }
+     ]
     },
     {
      "id": "tp-zugrichtung",
@@ -204,11 +289,28 @@
        "fix_de": "Nur so fest drücken, dass die Hand gerade nicht rutscht – die Füße pressen mit nach innen."
       }
      ],
-     "stones": {
-      "7a": "An 6C jeden Seit- und Untergriff gegen einen passenden Fuß drücken statt nach unten zu ziehen.",
-      "7c": "Einen 7A lösen, dessen Crux nur über Gegendruck (Seitgriff gegen Fuß) hält.",
-      "8a": "Im 7C für jeden schlechten Griff die Körperstellung finden, in der er hält – im Video kein Abrutschen und Nachgreifen."
-     }
+     "steps": [
+      {
+       "de": "Beste Fläche am Griff und Zuglinie finden",
+       "how_de": "Du denkst senkrecht zur besten Fläche eine Linie und stellst die Hüfte darauf."
+      },
+      {
+       "de": "Hüfte je nach Griffart positionieren",
+       "how_de": "Seitgriff: Hüfte weg vom Griff. Untergriff: Füße hoch, Hüfte nah. Sloper: Körper tief darunter."
+      },
+      {
+       "de": "Unterarm vom Griff zur Hüfte ausrichten",
+       "how_de": "Der Ellbogen steht nicht quer ab, sonst hebeln sich die Finger heraus."
+      },
+      {
+       "de": "Auch Tritte senkrecht zu ihrer Fläche belasten",
+       "how_de": "Ein schräger Tritt hält nur, wenn dein Druck senkrecht auf seine Fläche geht."
+      },
+      {
+       "de": "Kippende Zugrichtung beim Höhersteigen vorwegnehmen",
+       "how_de": "Du weißt, ab welcher Höhe der Griff nicht mehr hält, und bist vorher am nächsten."
+      }
+     ]
     }
    ]
   },
@@ -249,11 +351,28 @@
        "fix_de": "Knie weit nach außen öffnen oder eindrehen, statt frontal zu stauchen."
       }
      ],
-     "stones": {
-      "7a": "Am Board einen 6C ohne Fußrutscher klettern, auch bei den weiten Zügen.",
-      "7c": "Am Kilter einen 7A-Zug zu einem schlechten Griff, bei dem die Füße nur durch aktives Ziehen bleiben.",
-      "8a": "Einen 7C am Kilter (45–50°) ohne ungewollten Fußabgang."
-     }
+     "steps": [
+      {
+       "de": "Ferse leicht unter Zehenhöhe halten",
+       "how_de": "So ziehst du am Tritt, statt nur draufzustehen."
+      },
+      {
+       "de": "Erst Druck in den Tritt, dann ziehen und schrauben",
+       "how_de": "Ohne Druck hat die Zehe nichts, woran sie ziehen kann."
+      },
+      {
+       "de": "Den Fuß gegenüber der Haltehand zuerst ziehen",
+       "how_de": "Du weißt vorher, welcher Fuß die Hauptarbeit macht, die Spannung ist kein Zufall."
+      },
+      {
+       "de": "Einen Fuß lösen, ohne dass der andere rutscht",
+       "how_de": "Erst Hüfte an den bleibenden Fuß, bis der andere fast nichts trägt, dann Knie zur Brust."
+      },
+      {
+       "de": "Fuß stark ziehen, Rest locker lassen",
+       "how_de": "Die Spannung ist eine Richtung am Fuß, nicht Härte im ganzen Körper."
+      }
+     ]
     },
     {
      "id": "tp-hooks",
@@ -286,11 +405,28 @@
        "fix_de": "Den Hook langsamer laden, das Knie nach außen fallen lassen, weniger verdrehen."
       }
      ],
-     "stones": {
-      "7a": "Einen Heel Hook belasten und damit eine Hand lösen (6C).",
-      "7c": "Am Board einen 7A, dessen Schlüsselstelle ein Toe Hook oder Bicycle ist.",
-      "8a": "Hook-Wechsel (Heel zu Toe) oder ziehender Hook in einem 7C – der Hook bleibt beim Weitgreifen aktiv."
-     }
+     "steps": [
+      {
+       "de": "Heel-Hook vor der Last fest machen",
+       "how_de": "Zehen nach außen-unten drücken, bis das Sprunggelenk fest ist, bevor Gewicht kommt."
+      },
+      {
+       "de": "Hüfte zur Ferse drehen, dann belasten",
+       "how_de": "Erst die Hüfte heranschieben, vorher trägt die Ferse nichts."
+      },
+      {
+       "de": "Vor dem Hook seinen Zweck festlegen",
+       "how_de": "Du entscheidest: Hüfte heranziehen, darüber aufstehen oder Rausschwingen stoppen."
+      },
+      {
+       "de": "Toe-Hook mit viel Fußrücken und langem Bein",
+       "how_de": "Möglichst viel Fußrücken an die Struktur; Hand oder anderer Fuß hält dagegen."
+      },
+      {
+       "de": "Im Dach Hooks als Zange schließen",
+       "how_de": "Ein Fuß drückt von oben, der andere hakt von der Gegenseite, bevor die Hand geht."
+      }
+     ]
     },
     {
      "id": "tp-kneebar",
@@ -321,11 +457,28 @@
        "fix_de": "Becken so drehen, dass der Oberschenkel flach an der Struktur anliegt."
       }
      ],
-     "stones": {
-      "7a": "Einen Kneebar finden, belasten und beide Hände kurz ausschütteln.",
-      "7c": "In einem 7A einen Kneebar zum Ruhen finden, schon beim Lesen vor dem ersten Versuch.",
-      "8a": "Kneebar als Teil der Crux-Sequenz eines 7C (Fels oder Halle), ohne dass das Knie rutscht."
-     }
+     "steps": [
+      {
+       "de": "Abstand für einen Kneebar einschätzen",
+       "how_de": "Die Lücke zwischen Tritt und Struktur passt etwa zur Länge deines Unterschenkels, eher etwas kürzer."
+      },
+      {
+       "de": "Fuß präzise setzen, dann Knie einschieben",
+       "how_de": "Die Ferse bleibt noch tief, bevor das Knie in die Klemme kommt."
+      },
+      {
+       "de": "Wade flächig über dem Knie anpressen",
+       "how_de": "Ferse hochdrücken, die Wade presst den Oberschenkel knapp über dem Knie an, nicht die Kniescheibe."
+      },
+      {
+       "de": "Von oben in den Kneebar einsinken",
+       "how_de": "Du startest mit der Hüfte höher als nötig, statt von unten hineinzudrücken."
+      },
+      {
+       "de": "Den Ausstieg aus dem Kneebar planen",
+       "how_de": "Erst die Hand am nächsten Griff belasten, dann die Wade lösen."
+      }
+     ]
     },
     {
      "id": "tp-cutloose",
@@ -356,11 +509,28 @@
        "fix_de": "Der Reihe nach prüfen: Stand der Fuß genau? Hat er gezogen? War der Tritt zu tief?"
       }
      ],
-     "stones": {
-      "7a": "An einem 6C kommen die Füße, du setzt sie nach einem Schwung sauber wieder auf.",
-      "7c": "Am Board-7A einen Fußabgang an schlechtem Griff halten und die Füße im selben Versuch zurückbringen.",
-      "8a": "Einen Fußabgang an 7C-Griffen (kleine Leiste, Sloper) halten und auf einem kleinen Tritt landen."
-     }
+     "steps": [
+      {
+       "de": "Vor dem Zug Cut-Plan und Zieltritt festlegen",
+       "how_de": "Du weißt, ob die Füße kommen können und wohin du sie danach setzt."
+      },
+      {
+       "de": "Im Lösen den Körper spannen",
+       "how_de": "Schulterblätter unten, Arme leicht gebeugt, Bauch fest, Beine zusammen."
+      },
+      {
+       "de": "Am Umkehrpunkt Knie anziehen",
+       "how_de": "Du strampelst nicht gegen den Schwung, das verkürzt das Pendel."
+      },
+      {
+       "de": "Fuß am Punkt der größten Wandnähe setzen",
+       "how_de": "Setzen, wenn die Beine der Wand am nächsten sind und fast stillstehen."
+      },
+      {
+       "de": "Absehbaren Cut vorbereiten",
+       "how_de": "Hüfte unter die Hände, Füße nacheinander lösen, ein Griff hält gegen die Schwungrichtung."
+      }
+     ]
     },
     {
      "id": "tp-schulter",
@@ -391,11 +561,28 @@
        "fix_de": "Brust etwas offener zur Wand, Schulterblatt runter. Bei Schmerz den Zug abbrechen."
       }
      ],
-     "stones": {
-      "7a": "Alle Züge eines 6C im Überhang mit aktiven Schultern – im Video nie die Schulter am Ohr.",
-      "7c": "Am Board-7A die Lock-off-Züge statisch halten, die Schulter bleibt unten.",
-      "8a": "Weite statische Züge im 7C (Gaston, Untergriff) mit stabiler Schulter, ohne Schulterschmerz danach."
-     }
+     "steps": [
+      {
+       "de": "Schulter beim Anziehen tief halten",
+       "how_de": "Der Ellbogen läuft Richtung Hüfte, die Arbeit sitzt unter der Achsel."
+      },
+      {
+       "de": "Beim Blockieren Brust zum Haltegriff drehen",
+       "how_de": "Die Hüfte bleibt nah, sonst hängt alles im Arm."
+      },
+      {
+       "de": "Schulter vor dem Fangen anspannen",
+       "how_de": "Du fällst danach nicht in den gestreckten Arm."
+      },
+      {
+       "de": "Diagonale Spannung Rücken–Gegenfuß halten",
+       "how_de": "Haltehand-Rücken und gegenüberliegender Fuß spannen zusammen, der Körper dreht nicht auf."
+      },
+      {
+       "de": "Schulterblatt für weite Züge kontrolliert mitnehmen",
+       "how_de": "Aktiv heißt nicht festgezurrt: Das Schulterblatt geht für Reichweite mit nach oben."
+      }
+     ]
     },
     {
      "id": "tp-griff",
@@ -427,11 +614,28 @@
        "fix_de": "Seite, Delle oder Unterkante für den Daumen suchen – die Zange hält auch Zug nach außen."
       }
      ],
-     "stones": {
-      "7a": "Jeden Griff eines 6C beim ersten Anfassen richtig formen – kein Nachgreifen.",
-      "7c": "Am Kilter 7A-Sloper und -Pinches beim Landen sofort halten, die Hand ist im Flug geformt.",
-      "8a": "Die Crux-Griffe eines 7C beim ersten Kontakt halten, auch dynamisch."
-     }
+     "steps": [
+      {
+       "de": "Griffstelle, Finger und Daumen vor dem Zug festlegen",
+       "how_de": "Du entscheidest vor dem Zug, nicht erst im Flug, wie du den Griff nimmst."
+      },
+      {
+       "de": "Finger geschlossen als Block greifen",
+       "how_de": "Finger seitlich aneinanderpressen, kleinen Finger mitnehmen."
+      },
+      {
+       "de": "Startgriffe perfekt setzen, bevor du abhebst",
+       "how_de": "Beide Hände sitzen sauber, ein schlecht gesetzter Start kostet jeden Zug."
+      },
+      {
+       "de": "Sloper mit ganzer Hand auflegen",
+       "how_de": "Ganze Hand samt Ballen, die Hüfte bleibt tief und nah unter der Fläche."
+      },
+      {
+       "de": "Sloper aktiv greifen",
+       "how_de": "Grundgelenke beugen und die Kuppen in die Fläche drücken, als wolltest du sie eindellen."
+      }
+     ]
     },
     {
      "id": "tp-kompression",
@@ -458,11 +662,28 @@
        "fix_de": "Vor dem Lösen der Hand den Druck mit den Füßen erhöhen, Zehen ziehen."
       }
      ],
-     "stones": {
-      "7a": "Eine 6C-Kante oder zwei Volumen nur über Gegendruck halten.",
-      "7c": "Einen 7A-Kompressionsboulder am Board (Pinches, Blöcke) ohne Fußabgang.",
-      "8a": "7C-Kompression mit fußlosem Teil oder schlechten Pinches – Rocampus-Stil."
-     }
+     "steps": [
+      {
+       "de": "Erst Füße auf Spannung, dann Hände drücken",
+       "how_de": "Die Kraft läuft von unten nach oben durch den Körper."
+      },
+      {
+       "de": "Ellbogen nach innen und leicht nach unten",
+       "how_de": "So drücken die großen Brust- und Rückenmuskeln mit."
+      },
+      {
+       "de": "Daumen bei Pinches aktiv gegen die Finger drücken",
+       "how_de": "Der Daumen liegt nicht nur an, er drückt."
+      },
+      {
+       "de": "Hüfte nah an der Wand halten",
+       "how_de": "Jeder Zentimeter Abstand kostet dich Druck."
+      },
+      {
+       "de": "Vor dem Lösen einer Hand den Fußdruck erhöhen",
+       "how_de": "Zehen ziehen, damit die Füße beim Weitergreifen nicht kommen."
+      }
+     ]
     }
    ]
   },
@@ -502,11 +723,28 @@
        "fix_de": "Nur so weit ausholen, dass die Zehen ihren Druck behalten."
       }
      ],
-     "stones": {
-      "7a": "An einem 6C einen weiten Griff aus Federn und Hüftimpuls erreichen statt mit Armzug.",
-      "7c": "Am Board einen 7A-Weitzug aus den Beinen, ohne ruckartiges Ziehen.",
-      "8a": "Im 7C beginnt jeder weite Zug in der Hüfte, die Hand folgt zuletzt – im Video sichtbar."
-     }
+     "steps": [
+      {
+       "de": "Ausholen und Abdrücken als eine Bewegung",
+       "how_de": "Du wartest nicht unten, sonst verlierst du den Schwung und ziehst doch aus den Armen."
+      },
+      {
+       "de": "Hüfte zur Wand und nach oben schicken",
+       "how_de": "Nur nach oben fällst du weg, nur zur Wand fehlt die Höhe."
+      },
+      {
+       "de": "Kurze Züge mit kleinem Hüftimpuls klettern",
+       "how_de": "Wenige Zentimeter Hüftimpuls ersetzen statisches Blockieren."
+      },
+      {
+       "de": "Tiefen Fuß elastisch abfedern",
+       "how_de": "Kurzer Abdruck von der Zehe, während der hohe Fuß die Hüfte heranzieht."
+      },
+      {
+       "de": "Freies Bein als Pogo mitkicken",
+       "how_de": "Das Bein schwingt zurück und kickt in Zugrichtung; beim Abbremsen geht die Hand los."
+      }
+     ]
     },
     {
      "id": "tp-deadpoint",
@@ -536,11 +774,28 @@
        "fix_de": "Erst über die Beine hochsteigen, die Hüfte einen Tick später an die Wand schieben."
       }
      ],
-     "stones": {
-      "7a": "Deadpoint zu einem guten Griff an einem 6C, die Füße bleiben dran.",
-      "7c": "Deadpoint zu einem schlechten Griff (Leiste oder Sloper) an einem 7A ohne Fußabgang.",
-      "8a": "Zwei Deadpoints hintereinander in einem 7C mit stabiler Spannung."
-     }
+     "steps": [
+      {
+       "de": "Einen Punkt am Griff fixieren",
+       "how_de": "Du zielst auf eine Stelle, nicht den ganzen Griff, und hältst den Kopf bis zum Kontakt ruhig."
+      },
+      {
+       "de": "Mit der Hüfte zielen, nicht mit der Hand",
+       "how_de": "Bei Seitgriffen geht der Schub seitlich darunter, nicht gerade hoch."
+      },
+      {
+       "de": "Sloper tief und genau anfahren",
+       "how_de": "Du überfliegst ihn nicht, die Hüfte bleibt an der Wand."
+      },
+      {
+       "de": "Haltearm im Steilen am Ende leicht gebeugt lassen",
+       "how_de": "Die Schulter bleibt fest; durchgestreckt fällt die Hüfte raus."
+      },
+      {
+       "de": "Hand ohne Restgeschwindigkeit am Griff ankommen lassen",
+       "how_de": "Sie kommt lautlos an, ohne Wucht, ohne Abprallen."
+      }
+     ]
     },
     {
      "id": "tp-dyno",
@@ -572,11 +827,28 @@
        "fix_de": "Schultern fest, Arme leicht gebeugt, die Beine kontrolliert zur Wand bringen und bremsen."
       }
      ],
-     "stones": {
-      "7a": "Ein Dyno mit beiden Händen zu einem Henkel.",
-      "7c": "Ein Dyno zu einem mittleren Griff (7A) kontrolliert fangen, ohne abzupendeln.",
-      "8a": "Dyno oder Paddle-Sequenz in einem 7C oder Comp-Boulder spätestens im dritten Versuch."
-     }
+     "steps": [
+      {
+       "de": "Füße so hoch setzen, dass die Knie tief beugen",
+       "how_de": "Sonst fehlt dir der Beinweg für den Absprung."
+      },
+      {
+       "de": "Ein- bis zweimal locker ausholen",
+       "how_de": "Der letzte Ausholer geht ohne Pause in den Absprung über."
+      },
+      {
+       "de": "Im Überhang zur Wand hin abspringen",
+       "how_de": "Die Hüfte zielt auf einen Punkt unter dem Griff, nah an der Wand."
+      },
+      {
+       "de": "Beine strecken, bevor die Hände loslassen",
+       "how_de": "Bis zum letzten Kontakt über die Zehen drücken, die Hände schieben am Ende mit."
+      },
+      {
+       "de": "Nach dem Fangen Schwung kontrolliert abbremsen",
+       "how_de": "Schultern fest, Arme leicht gebeugt, Beine kontrolliert zur Wand bringen."
+      }
+     ]
     },
     {
      "id": "tp-flow",
@@ -608,11 +880,28 @@
        "fix_de": "Einen äußeren Auslöser festlegen: »Wenn der rechte Fuß steht, gehe ich.«"
       }
      ],
-     "stones": {
-      "7a": "Einen 6C in gleichmäßigem Tempo ohne Stillstand klettern – im Video geprüft.",
-      "7c": "Einen 7A-Koordinationszug (Run-and-Jump oder Paddle) als eine einzige Bewegung.",
-      "8a": "Ein 7C ohne Zögern zwischen den Zügen, das Tempo passt zum Griff: schnell an schlechten, ruhig an guten."
-     }
+     "steps": [
+      {
+       "de": "Zwischen den Zügen nicht stehen bleiben",
+       "how_de": "Außer an geplanten Ruhepunkten kein Standbild, die Bewegung läuft."
+      },
+      {
+       "de": "Nach dem Greifen sofort den nächsten Tritt suchen",
+       "how_de": "Der Blick geht gleich weiter, du wartest nicht am neuen Griff."
+      },
+      {
+       "de": "Restschwung in den nächsten Zug mitnehmen",
+       "how_de": "Du hängst nicht dazwischen in den gestreckten Arm durch."
+      },
+      {
+       "de": "Vor technischen Stellen abbremsen und danach beschleunigen",
+       "how_de": "Gangwechsel: Fuß genau setzen, dann wieder Tempo aufnehmen."
+      },
+      {
+       "de": "Boulder in Zwei-bis-drei-Zug-Blöcken klettern",
+       "how_de": "Im Durchstieg denkst du nur an den Anfang jedes Blocks."
+      }
+     ]
     },
     {
      "id": "tp-fusslos",
@@ -638,11 +927,28 @@
        "fix_de": "Zurück an größere Griffe und ruhigeres Tempo – Gesundheit vor Stil."
       }
      ],
-     "stones": {
-      "7a": "Drei fußlose Züge an guten Griffen ohne Nachpendeln.",
-      "7c": "Fußloser Abschnitt (2–3 Züge) in einem 7A am Board.",
-      "8a": "Einen 7C-Abschnitt fast ohne Füße bis zum Top – Rocampus-Stil."
-     }
+     "steps": [
+      {
+       "de": "Vor dem fußlosen Zug Knie anziehen und strecken",
+       "how_de": "Der Beinschwung gibt den Impuls."
+      },
+      {
+       "de": "Im toten Punkt greifen",
+       "how_de": "Du greifst im Umkehrpunkt, nicht am Ende des Zugs."
+      },
+      {
+       "de": "Haltenden Arm leicht gebeugt, Schulter unten",
+       "how_de": "Sonst fällt die Spannung zusammen."
+      },
+      {
+       "de": "Fußlose Züge nur an guten Griffen üben",
+       "how_de": "Große Griffe und ruhiges Tempo; kleine Leisten fußlos belasten die Ringbänder am stärksten."
+      },
+      {
+       "de": "Körper nach dem Greifen ruhig stehen lassen",
+       "how_de": "Rumpf fest, Beine bremsen, bevor die nächste Hand geht."
+      }
+     ]
     }
    ]
   },
@@ -681,11 +987,28 @@
        "fix_de": "Blick auf die Füße und den nächsten Tritt – das hält dich aufrecht."
       }
      ],
-     "stones": {
-      "7a": "Auf einer 6B-Platte ohne Hände stehen und einen Fuß umsetzen.",
-      "7c": "Eine 7A-Platte in der Halle oder eine 6C-Platte am Fels ohne Fußrutscher.",
-      "8a": "Eine 7B-Reibungsplatte am Fels mit vollem Vertrauen auf schlechte Tritte."
-     }
+     "steps": [
+      {
+       "de": "Beste Reibungsstelle wählen und Sohle abwischen",
+       "how_de": "Flachste, rauste Stelle oder kleine Delle, Sohle vorher sauber."
+      },
+      {
+       "de": "Gewicht langsam und stetig aufbauen",
+       "how_de": "Voll belastet hält der Smear, halb belastet rutscht er."
+      },
+      {
+       "de": "Fuß unter Last absolut ruhig halten",
+       "how_de": "Jede Dreh- oder Fersenbewegung schmiert das Gummi ab."
+      },
+      {
+       "de": "Hüfte über den Fuß bringen",
+       "how_de": "Zu weit hinten ziehst du an den Händen; du kannst eine Hand lösen, ohne dass sich etwas ändert."
+      },
+      {
+       "de": "Auf kleinen Kanten smedgen",
+       "how_de": "Kante setzen und trotzdem die Ferse senken, damit Gummi darüber mitträgt."
+      }
+     ]
     },
     {
      "id": "tp-palming",
@@ -716,11 +1039,28 @@
        "fix_de": "Gewicht an die Wand und auf die Füße bringen, bis der Daumen nur noch stabilisiert."
       }
      ],
-     "stones": {
-      "7a": "Auf einer 6B-Platte mindestens zwei Züge nur stützen, mit der Handfläche.",
-      "7c": "Eine 7A-Platte, deren Crux ein Stützen oder Palmen ist.",
-      "8a": "Am Fels eine Palm- oder Stütz-Crux in einem 7B/7C."
-     }
+     "steps": [
+      {
+       "de": "Handballen flach auf die Fläche legen",
+       "how_de": "Finger zeigen nach unten oder zur Seite, etwa auf Hüft- bis Brusthöhe."
+      },
+      {
+       "de": "Arm strecken, Schulter über die Hand bringen",
+       "how_de": "Ein gebeugter Ellbogen drückt dich von der Wand weg."
+      },
+      {
+       "de": "Stützhand gegen den Gegenfuß drücken",
+       "how_de": "Du stehst zwischen zwei Druckpunkten, die Finger bleiben entspannt."
+      },
+      {
+       "de": "Griff je nach Höhe anders nutzen",
+       "how_de": "Über Kopf ziehen, auf Brusthöhe halten, unter der Hüfte stützen."
+      },
+      {
+       "de": "Schnelle Platte: Fuß überlaufen statt hinstellen",
+       "how_de": "Die Hüfte ist schon unterwegs, wenn der Fuß aufsetzt."
+      }
+     ]
     },
     {
      "id": "tp-hueftefuehrt",
@@ -747,11 +1087,28 @@
        "fix_de": "Nicht kräftig abstoßen: kleiner, weicher Abdruck, der untere Fuß hebt lautlos ab."
       }
      ],
-     "stones": {
-      "7a": "Auf einer 6C-Platte jedes Antreten mit der Hüfte zuerst – im Video geprüft.",
-      "7c": "Eine 7A-Platte mit weitem Antreten, die Schultern bleiben hinten.",
-      "8a": "Eine 7B-Platte am Fels ohne Rückfall in Schultern-vor, auch mit Angst."
-     }
+     "steps": [
+      {
+       "de": "Knie über die Zehe, dann Hüfte über den Fuß",
+       "how_de": "Erst danach streckt das Bein."
+      },
+      {
+       "de": "Neuen Fuß höchstens auf Kniehöhe setzen",
+       "how_de": "Kleine Schritte statt großer Spreizer."
+      },
+      {
+       "de": "Arme als Gewichte zur Balance nutzen",
+       "how_de": "Nach vorn verlagern sie den Schwerpunkt zur Wand, zur Seite gleichen sie Kippen aus."
+      },
+      {
+       "de": "Hinteres Bein gegen die Körperseite ausstellen",
+       "how_de": "Je weiter Hände und Rumpf zu einer Seite wandern, desto weiter geht das Bein zur anderen."
+      },
+      {
+       "de": "Mit dem Standfuß Schwankungen ausgleichen",
+       "how_de": "Sprunggelenk und Zehen arbeiten mit, du stehst in jeder Position kurz ohne Hände."
+      }
+     ]
     },
     {
      "id": "tp-mantle",
@@ -782,11 +1139,28 @@
        "fix_de": "Ausstieg vorher von oben ansehen und putzen; einen tiefen Stützfuß als Gegenlager suchen."
       }
      ],
-     "stones": {
-      "7a": "Den Ausstieg auf eine runde Kante eines 6C ohne Knie.",
-      "7c": "Einen 7A-Mantle auf schlechtem Ausstieg (Halle oder Fels).",
-      "8a": "Den Fels-Ausstieg eines 7C ohne Stocken, der Plan steht vorher."
-     }
+     "steps": [
+      {
+       "de": "Mit Schwung bis die Brust über der Kante ist",
+       "how_de": "Die Füße laufen dabei so hoch wie möglich mit."
+      },
+      {
+       "de": "Handballen auf die Kante drehen",
+       "how_de": "Die Finger zeigen nach innen."
+      },
+      {
+       "de": "Schulter und Brust über die Stützhand schieben",
+       "how_de": "Die Hüfte dreht seitlich über den hohen Fuß."
+      },
+      {
+       "de": "Ferse oder Zehe für den Mantle vorher wählen",
+       "how_de": "Die Ferse zieht die Hüfte früher ran, die Zehe trägt danach sofort."
+      },
+      {
+       "de": "Rundes Ausstiegsende flächig mit Unterarm sichern",
+       "how_de": "Handballen und Unterarm liegen flach, du bleibst nah am Fels und verlagerst langsam."
+      }
+     ]
     }
    ]
   },
@@ -825,11 +1199,28 @@
        "fix_de": "Regel vorher festlegen: weitergehen und im Zug anpassen, nicht stoppen und neu überlegen."
       }
      ],
-     "stones": {
-      "7a": "Bei einem 6C die Sequenz samt Füßen vorher ansagen – sie stimmt zu mindestens 80 %.",
-      "7c": "In einer Session 2 von 4 neuen 7A flashen, nur nach Lesen.",
-      "8a": "Einen 7B+ flashen (Board oder Fels), weil du ihn richtig gelesen hast."
-     }
+     "steps": [
+      {
+       "de": "Boulder als Ganzes von unten und der Seite lesen",
+       "how_de": "Start, Top, Neigung und Crux, auch von der Seite für Tiefe und Griffwinkel."
+      },
+      {
+       "de": "Pro Griff beste Stelle, Zugrichtung und Hand festlegen",
+       "how_de": "Chalk- und Gummispuren zeigen, wie andere ihn nutzen."
+      },
+      {
+       "de": "Vom Top rückwärts planen",
+       "how_de": "So erkennst du früh, ob du mit der falschen Hand ankommst."
+      },
+      {
+       "de": "Positionen statt Griffe lesen",
+       "how_de": "Du fragst, wo deine Hüfte bei diesem Griff ist und ob du von dort den nächsten erreichst."
+      },
+      {
+       "de": "Unscheinbare Tritte als Schlüssel erkennen",
+       "how_de": "Du denkst wie der Schrauber: Toe Hook, Zwischentritt oder Knie können der Schlüssel sein."
+      }
+     ]
     },
     {
      "id": "tp-projekt",
@@ -861,11 +1252,28 @@
        "fix_de": "Festlegen, mit welchem Fuß und welcher Griffstelle du in den Crux-Zug kommst."
       }
      ],
-     "stones": {
-      "7a": "Einen 7A in höchstens 3 Sessions durch Zerlegen schaffen.",
-      "7c": "Einen 7C in höchstens 6 Sessions.",
-      "8a": "Ein 8A-Projekt: alle Einzelzüge in der ersten Session gemacht, danach Teile verbunden."
-     }
+     "steps": [
+      {
+       "de": "Nach dem Sturz Ausführung oder Beta prüfen",
+       "how_de": "Stimmte die Position, wiederholst du; stimmte sie nicht, änderst du die Beta."
+      },
+      {
+       "de": "Übergänge mit dem Zug davor klettern",
+       "how_de": "Hüfte und Fuß passen nur, wenn der Zug davor mitkommt."
+      },
+      {
+       "de": "Crux-Varianten erst antesten, dann feilen",
+       "how_de": "Du verlierst keine Sessions an einer ungeprüften Sequenz."
+      },
+      {
+       "de": "Mikrobeta pro Zug festhalten",
+       "how_de": "Finger, Daumen, Fußwinkel und Blickpunkt notierst du, damit sie nach der Pause nicht weg sind."
+      },
+      {
+       "de": "Ursache einen Schritt vor dem Symptom suchen",
+       "how_de": "Kommt der Fuß beim Greifen, prüfst du Tritt, Hüfte und Loslassen."
+      }
+     ]
     },
     {
      "id": "tp-versuche",
@@ -892,11 +1300,28 @@
        "fix_de": "Zum nächsten Boulder wechseln oder den harten Teil der Session beenden."
       }
      ],
-     "stones": {
-      "7a": "Eine Limit-Session mit festem Versuchslimit und 3–5 min Pausen durchziehen.",
-      "7c": "Am Projekt aufhören, sobald zwei Versuche schlechter werden – in 4 Sessions hintereinander eingehalten.",
-      "8a": "Vier Wochen Projekt mit Notiz pro Versuch (eine Änderung), die letzten Versuche sind so gut wie die ersten."
-     }
+     "steps": [
+      {
+       "de": "Aus dem Versuch einen Fokus für den nächsten ableiten",
+       "how_de": "Du fasst eine Erkenntnis in einen Satz wie „linker Fuß zieht bis zum Kontakt“."
+      },
+      {
+       "de": "Vor dem Versuch Griffe und Sohlen vorbereiten",
+       "how_de": "Bürsten, Hände trocknen und chalken, Sohlen abwischen."
+      },
+      {
+       "de": "Sequenz im Kopf durchgehen und ruhig einsteigen",
+       "how_de": "Ein mentaler Durchgang, zwei ruhige Atemzüge, kein Warten am Start."
+      },
+      {
+       "de": "Pausenzeit nach Maximalzügen einhalten",
+       "how_de": "Du wartest, auch wenn du dich nach einer Minute bereit fühlst; ohne Pump fehlt das Warnsignal."
+      },
+      {
+       "de": "In langen Pausen warm bleiben",
+       "how_de": "Jacke an und vor dem harten Versuch kurz an einem guten Griff hängen."
+      }
+     ]
     }
    ]
   },
@@ -935,11 +1360,28 @@
        "fix_de": "Erst einsteigen, wenn du ehrlich sagen kannst: »Ich gehe bis zum Griff.«"
       }
      ],
-     "stones": {
-      "7a": "Einen 6C-Zug mit Sturzrisiko ohne Zögern durchziehen.",
-      "7c": "Einen 7A-Dyno oder weiten Zug am Board im ersten ernsthaften Versuch voll durchziehen.",
-      "8a": "Im 7C-Projekt keinen Versuch aus Unsicherheit abbrechen – im Video keine Zögerpause vor der Crux."
-     }
+     "steps": [
+      {
+       "de": "Ziel als Handlung formulieren",
+       "how_de": "Zum Beispiel „gegenüberliegender Fuß zieht“, nicht „Projekt schaffen“."
+      },
+      {
+       "de": "Startposition in zwei, drei Sekunden prüfen",
+       "how_de": "Füße ziehen, Hüfte steht, Hand sitzt, dann los."
+      },
+      {
+       "de": "Festes Auslösesignal verwenden",
+       "how_de": "Ausatmen plus ein Wort wie „los“, danach folgt die Bewegung."
+      },
+      {
+       "de": "Im harten Zug weiterziehen",
+       "how_de": "Du ziehst, bis du hältst oder fällst, solange Landung, Finger und Schulter es erlauben."
+      },
+      {
+       "de": "Am Loslass-Moment noch eine Sekunde halten",
+       "how_de": "Genau dort, wo du sonst aufgibst, leitest du noch den Zug ein."
+      }
+     ]
     },
     {
      "id": "tp-sturz",
@@ -970,11 +1412,28 @@
        "fix_de": "Absteigen ist dann die richtige Entscheidung, nicht mit Gewalt durchziehen."
       }
      ],
-     "stones": {
-      "7a": "Fünf geübte Stürze aus 6C-Höhe: auf den Füßen landen, abrollen.",
-      "7c": "Vom Top des Boards und von einer hohen Platte kontrolliert abspringen und abrollen.",
-      "8a": "Einen hohen Fels-Ausstieg mit Spotter- und Pad-Plan ruhig klettern."
-     }
+     "steps": [
+      {
+       "de": "Fallrichtung je nach Zug einschätzen",
+       "how_de": "Im Steilen fällst du weiter hinten als gedacht, bei Sprüngen seitlich."
+      },
+      {
+       "de": "Weich landen: Blick zur Landestelle, tief in die Knie",
+       "how_de": "Füße etwa schulterbreit, sofort weich und tief abfedern."
+      },
+      {
+       "de": "Schwung über Gesäß und Rücken abrollen",
+       "how_de": "Kinn zur Brust, Arme vor dem Körper, Schwung nach hinten weiterrollen."
+      },
+      {
+       "de": "Vor dem unsicheren Zug ausatmen",
+       "how_de": "Das nimmt dir die Verkrampfung."
+      },
+      {
+       "de": "Spotter vorab einweisen",
+       "how_de": "Du sprichst ab, ob er Hüfte führt, Kopf schützt oder das Pad nachzieht."
+      }
+     ]
     },
     {
      "id": "tp-atmung",
@@ -1001,11 +1460,28 @@
        "fix_de": "Kurzes Pressen nur für einen einzelnen Maximalzug, danach sofort weiteratmen."
       }
      ],
-     "stones": {
-      "7a": "In einem 6C an jeder Ruhestelle bewusst ausatmen.",
-      "7c": "In einer 7A-Crux beim harten Zug kräftig ausatmen – im Video kein Luftanhalten.",
-      "8a": "Im 7C-Projekt an den Ruhepositionen ruhig weiteratmen, der Puls fällt dort."
-     }
+     "steps": [
+      {
+       "de": "Beim Einrichten vor dem harten Zug einatmen",
+       "how_de": "Während du Füße und Hüfte stellst, atmest du ein."
+      },
+      {
+       "de": "Ausatmen genau beim Greifen",
+       "how_de": "Der Ausatmer fällt auf den Moment, in dem die Hand den Griff trifft."
+      },
+      {
+       "de": "Gegen fast geschlossene Lippen ausatmen",
+       "how_de": "Das „tss“ hält Druck im Bauch; offen ausatmen macht dich weich."
+      },
+      {
+       "de": "Direkt nach dem Greifen wieder einatmen",
+       "how_de": "Du hältst nicht bis zum nächsten Zug die Luft an."
+      },
+      {
+       "de": "Atempunkte in die Beta einplanen",
+       "how_de": "Du weißt, an welchem Griff du bewusst durchatmest."
+      }
+     ]
     }
    ]
   },
@@ -1044,11 +1520,28 @@
        "fix_de": "Die schwersten Fußzüge früh legen, solange Zehenkraft und Schuhkante frisch sind."
       }
      ],
-     "stones": {
-      "7a": "Am Fels vor dem ersten Versuch eines 6C alle Tritte gefunden und gebürstet.",
-      "7c": "Einen 7A am Fels in höchstens 2 Sessions, mit Fokus auf kleine Tritte.",
-      "8a": "Bei einem 7C am Fels die Fußsequenz vor dem ersten Versuch komplett geplant und markiert."
-     }
+     "steps": [
+      {
+       "de": "Tritte mit Auge und Fingerkuppe untersuchen",
+       "how_de": "Du findest die schärfste Kante und flachste Fläche und siehst, wohin sie zeigt."
+      },
+      {
+       "de": "Tritte tiefer, seitlicher und kleiner suchen",
+       "how_de": "Am Fels ist die halbe Beta die Fußfolge."
+      },
+      {
+       "de": "Druckrichtung nach der Hüfte wählen",
+       "how_de": "Im leichten Überhang heran und mit der Zehe ziehen, auf der Platte über den Fuß."
+      },
+      {
+       "de": "Auf winzigen Kanten dosiert drücken",
+       "how_de": "Zu viel Druck schert das Gummi nach außen ab."
+      },
+      {
+       "de": "In Dellen den Schuh tief in die Struktur schieben",
+       "how_de": "Das Gummi liegt flächig auf statt nur die Spitze."
+      }
+     ]
     },
     {
      "id": "tp-haut",
@@ -1079,11 +1572,28 @@
        "fix_de": "Dann andere Griffarten klettern und das Projekt für kühle Bedingungen aufheben."
       }
      ],
-     "stones": {
-      "7a": "Vier Wochen Hautroutine eingehalten: feilen, eincremen, aufhören bei dünner Haut.",
-      "7c": "Einen Felstag nach Bedingungen geplant (Uhrzeit, Sonnenseite), die Haut hält bis zum letzten Versuch.",
-      "8a": "Am Projekttag die besten Versuche im besten Bedingungsfenster, die Haut hält 3 oder mehr Top-Versuche."
-     }
+     "steps": [
+      {
+       "de": "Auf Hauttemperatur statt Chalkmenge achten",
+       "how_de": "Du wartest, bis die Finger kühl sind, statt mehr Chalk zu nehmen."
+      },
+      {
+       "de": "Warnsignale der Kuppen erkennen",
+       "how_de": "Rosa, glänzend oder brennend heißt: restliche Versuche festlegen oder Griffart wechseln."
+      },
+      {
+       "de": "Hautbudget am scharfen Griff einteilen",
+       "how_de": "Du machst nur Versuche mit echter Durchstiegschance."
+      },
+      {
+       "de": "Zu trockene Haut vor dem Chalken anhauchen",
+       "how_de": "Glasige Haut rutscht auch, besonders bei Kälte."
+      },
+      {
+       "de": "Harte Versuche in die beste Phase legen",
+       "how_de": "Kühl und trocken; Sonne, Wind und Temperatur am Block prüfst du vorher."
+      }
+     ]
     }
    ]
   }

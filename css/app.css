@@ -551,13 +551,22 @@ details.more .field + .field { margin-top: 10px; }
 .tt-lv { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
 .tt-lv button { min-height: 40px; border-radius: 11px; background: var(--surface-2); color: var(--text-2); font-weight: 650; font-size: 12.5px; line-height: 1.1; text-align: center; padding: 2px 3px; hyphens: manual; }
 .tt-lv button[aria-checked=true] { background: var(--chalk); color: var(--ink); }
-.tt-stones { display: grid; gap: 6px; margin-top: 6px; }
-.tt-stone { display: grid; grid-template-columns: 24px 34px 1fr; align-items: start; gap: 8px; text-align: left; padding: 9px 10px; border-radius: 12px; background: var(--surface-2); color: var(--text-2); font-size: 13.5px; line-height: 1.38; }
-.tt-stone b { font-weight: 750; color: var(--text); font-size: 14px; }
-.tt-stone .tt-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--ink); }
-.tt-stone.is-next { box-shadow: inset 0 0 0 1.5px var(--chalk); }
-.tt-stone[aria-pressed=true] { color: var(--muted); }
-.tt-stone[aria-pressed=true] .tt-box { background: var(--chalk); border-color: var(--chalk); }
+.tt-point-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tt-pct { color: var(--muted); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tt-steps { display: grid; gap: 8px; margin-top: 8px; }
+.tt-step { padding: 10px 11px; border-radius: 12px; background: var(--surface-2); display: grid; gap: 5px; }
+.tt-step-h { display: grid; gap: 2px; }
+.tt-step-h b { font-size: 14.5px; font-weight: 650; color: var(--text); }
+.tt-step-v { font-size: 12.5px; color: var(--muted); }
+.tt-step p { font-size: 13.5px !important; color: var(--text-2); line-height: 1.38; }
+.tt-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
+.tt-scale button { min-height: 38px; border-radius: 10px; background: var(--surface); color: var(--text-2); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; text-align: center; display: flex; align-items: center; justify-content: center; }
+.tt-scale button[aria-checked=true] { background: var(--chalk); color: var(--ink); }
+.tt-legend { margin: 4px 0 6px; }
+.tt-legend > summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text-2); min-height: 38px; display: flex; align-items: center; }
+.tt-leg { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 4px; color: var(--text-2); font-size: 14px; line-height: 1.4; }
+.tt-leg li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; }
+.tt-leg b { color: var(--text); font-variant-numeric: tabular-nums; }
 .tt-next { color: var(--muted) !important; font-size: 13.5px !important; }
 .tt-top h3 { font-size: 26px; margin: 2px 0 6px; }
 .tt-top .meta { margin-top: 6px; }

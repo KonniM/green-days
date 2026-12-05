@@ -36,7 +36,8 @@
     skips: {},           // planId -> true
     skillOverride: {},   // Wochen-Montag -> skillId
     skillLevels: {},     // skillId -> 0..4 Selbsteinschätzung (alt, nur noch Hinweis bei der Fokus-Wahl)
-    techStones: {},      // Technik-Punkt -> { '7a': Datum, '7c': Datum, '8a': Datum }
+    techRatings: {},     // 'Punkt:Teil-Schritt' -> 0..4 Einschätzung (0 noch nicht … 4 am Limit, müde, Fels)
+    techHist: [],        // { date, pct } – Technik-Wert, ein Eintrag pro Tag mit Einschätzung
     techFocus: {},       // 'phase:abschnitt' -> [Punkt, Punkt] – festgehalten, sobald der Abschnitt läuft
     techOverride: {},    // 'phase:abschnitt' -> [Punkt, Punkt] – selbst gewählt
     assessments: [],     // { id, date, value }

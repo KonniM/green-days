@@ -219,7 +219,7 @@
       return h + LIB.principles.map((p, i) => `<article class="card principle"><span class="eyebrow">${e(p.tag || '')}</span><h3>${e(p.title_de)}</h3>${(p.paras || [p.text_de]).map(t => `<p>${e(t)}</p>`).join('')}
         ${p.list ? `<ul class="points">${p.list.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}${p.source ? `<p class="src">Quelle: ${p.source.indexOf('http') === 0 ? `<a href="${e(p.source)}" target="_blank" rel="noopener">${e(p.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : e(p.source)}</p>` : ''}</article>`).join('');
     }
-    if (ui.lib === 'skill' && window.TT) return h + `<p class="hint">Sieben Themen mit 30 Punkten, je Punkt drei Prüfsteine für 7A, 7C und 8A. Der Fokus wechselt alle zwei Wochen passend zum Trainingsblock. Hak einen Prüfstein ab, sobald du ihn sauber geschafft hast.</p>` + TT.listHTML();
+    if (ui.lib === 'skill' && window.TT) return h + `<p class="hint">Sieben Themen mit 30 Punkten, je Punkt 5 kleine Teil-Schritte. Jeden schätzt du von 0 bis 4 ein, je nachdem, wo er schon klappt. Der Fokus wechselt alle zwei Wochen passend zum Trainingsblock.</p>` + TT.listHTML();
     const list = ui.lib === 'ex' ? LIB.exercises : ui.lib === 'skill' ? LIB.skills : LIB.mobility;
     const key = ui.lib === 'skill' ? 'theme' : 'group', groups = GROUPS[ui.lib];
     h += `<div class="chips" role="group" aria-label="Filter">${[['all', 'Alle']].concat(Object.keys(groups).filter(g => list.some(x => x[key] === g)).map(g => [g, groups[g]])).map(g => `<button class="chip chip-btn" aria-pressed="${ui.libGroup === g[0]}" data-act="lib-group" data-v="${g[0]}">${e(g[1])}</button>`).join('')}</div>
@@ -268,7 +268,7 @@
         ${(x.drills || []).length ? `<details class="more"><summary>Drills (${x.drills.length})</summary>${x.drills.map(d => `<div class="drill"><b>${e(d.name_de)}</b><p>${e(d.how_de)}</p><span class="meta">${e(d.dose_de || '')}</span></div>`).join('')}</details>` : ''}
         ${(x.goal_examples_de || []).length ? `<details class="more"><summary>Mögliche Session-Ziele</summary><ul class="points">${x.goal_examples_de.map(c => `<li>${e(c)}</li>`).join('')}</ul></details>` : ''}
         ${(x.mistakes_de || []).length ? `<details class="more"><summary>Typische Fehler</summary><ul class="points not">${x.mistakes_de.map(c => `<li>${e(c)}</li>`).join('')}</ul></details>` : ''}
-        ${window.TT && TT.pointOfSkill(x.id) ? `<button class="link-row" data-act="tt-open" data-id="${e(TT.pointOfSkill(x.id).theme)}"><span>Prüfsteine: <b>${e(TT.pointOfSkill(x.id).name_de)}</b></span><span>›</span></button>` : `<h4 class="sec-h">Wie gut sitzt es?</h4>${skillRate(x)}${skillTrend(x.id)}`}
+        ${window.TT && TT.pointOfSkill(x.id) ? `<button class="link-row" data-act="tt-open" data-id="${e(TT.pointOfSkill(x.id).theme)}"><span>Teil-Schritte einschätzen: <b>${e(TT.pointOfSkill(x.id).name_de)}</b></span><span>›</span></button>` : `<h4 class="sec-h">Wie gut sitzt es?</h4>${skillRate(x)}${skillTrend(x.id)}`}
         <h4 class="sec-h">Ganzes Video</h4>${videoHTML(x.video)}`;
     } else {
       // Aus einem Plan-Block geöffnet: die Zahlen des Plans gelten, allgemeine Dosierungen nur eingeklappt zur Info
