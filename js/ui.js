@@ -731,5 +731,18 @@
   document.addEventListener('input', (ev) => { const post = ev.target.closest('#post'); if (post && ev.target.type === 'number') paintLoad(post.closest('.sheet-wrap') || post); });
 
   window.UI = { blockNotes, planRefs: () => planRefs, e, $, $$, S, LIB, GD, gd, LEVELS, THEMES, find, chip, kindChip, gdBadge, scale, field, readForm, toast, sheet, closeSheet, skillOfWeek, blockHTML, sessionCard, acwrCard, acwrProjection, render, clipHTML, clipLen, firstSentence, stepper, skillRate, logLine, nav, views, actions: {}, afterRender: {}, renderSession };
-  document.addEventListener('DOMContentLoaded', () => { render(); if (S().draft) renderSession(); });
+  function fixOldCounts() {
+    if (S().fixBt) return;
+    S().sessions.forEach(x => {
+      if (x.bt || !x.planId || !x.counts) return;
+      const p = Plan.findPlan(x.planId); if (!p) return;
+      const cb = p.blocks.map((b, i) => b.count ? i : -1).filter(i => i >= 0), ks = Object.keys(x.counts).map(Number).sort((a, b) => a - b);
+      if (ks.length && ks.length <= cb.length && !ks.every((k, j) => p.blocks[k] && p.blocks[k].count)) {
+        const nc = {}; ks.forEach((k, j) => { nc[cb[cb.length - ks.length + j]] = x.counts[k]; }); x.counts = nc;
+      }
+      x.bt = Plan.titles(p);
+    });
+    S().fixBt = 1; Store.save();
+  }
+  document.addEventListener('DOMContentLoaded', () => { try { fixOldCounts(); } catch (err) {} render(); if (S().draft) renderSession(); });
 })();

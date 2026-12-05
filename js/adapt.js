@@ -108,17 +108,18 @@
       f *= k; why('up', `${two ? 'Zwei Green Days in Folge' : 'Letztes Mal ein Green Day'} bei dieser Einheit${two && easy ? ' und RPE unter dem Ziel' : ''} – +${Math.round((k - 1) * 100)} % Umfang.`);
     }
     // 2b) Einzelne Blöcke nach deinem Block-RPE vom letzten Mal: unter dem Ziel wächst nur dieser Block, darüber schrumpft nur er
-    const bf = {}, mul = (i, k) => { bf[i] = (bf[i] == null ? 1 : bf[i]) * k; };
+    // Kürzungen multiplizieren sich, Steigerungen nicht: zwei Hinweise auf „zu leicht“ geben zusammen nur den größeren Schritt
+    const bf = {}, lowDone = {}, mul = (i, k) => { bf[i] = bf[i] == null ? k : (k > 1 && bf[i] >= 1 ? Math.max(bf[i], k) : bf[i] * k); };
     // 1) Pensum pro Block: wie viel du bei genau diesem Block in den letzten Einheiten geschafft hast.
     //    Weniger Runden bei den Circuits kürzen nur die Circuits, nicht die ganze Einheit.
     const last3 = real().filter(x => x.kind === s.kind && x.planId && x.counts && x.date < date).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 3);
     s.blocks.forEach((b, i) => {
       if (!b.count || !b.re) return;
       const rs = [];
-      last3.forEach(x => { const pl = Plan.findPlan(x.planId), k = Plan.logIdx(x, b.title); if (!pl || k < 0 || x.counts[k] == null) return; const pb = pl.blocks[k]; if (!pb || !pb.count) return; const planned = mid(pb.count.n) * (x.adaptF || 1); if (planned > 0) rs.push(x.counts[k] / planned); });
+      last3.forEach(x => { const pl = Plan.findPlan(x.planId), k = Plan.logIdx(x, b.title); if (!pl || k < 0 || !x.counts[k]) return; /* 0 = Block ausgelassen, sagt nichts über dein Pensum */ const pb = pl.blocks[k]; if (!pb || !pb.count) return; const planned = mid(pb.count.n) * (x.adaptF || 1); if (planned > 0) rs.push(x.counts[k] / planned); });
       if (rs.length < 2) return;
       const v = rs.reduce((a, y) => a + y, 0) / rs.length; if (Math.abs(v - 1) < 0.1) return;
-      const k = clamp(1 + 0.6 * (v - 1), 0.85, 1.15); mul(i, k);
+      const k = clamp(1 + 0.6 * (v - 1), 0.85, 1.15); mul(i, k); if (k < 1) lowDone[i] = true;
       why(k < 1 ? 'down' : 'up', `${b.title}: zuletzt im Schnitt ${Math.round(v * 100)} % des Plans geschafft – dieser Block ${k < 1 ? '−' : '+'}${Math.abs(Math.round((k - 1) * 100))} %.`, false);
     });
     if (same.length) {
@@ -132,7 +133,8 @@
         // ARC ist über die Intensität definiert: war es zu hart, bleibt die Dauer – geklettert wird leichter
         if (r0 > tg[1] && tg[1] <= 3) { why('down', `${b.title}: letztes Mal RPE ${r0}, Ziel ${tg[0]}–${tg[1]} – das war zu hart für ARC. Gleiche Dauer, aber leichter klettern: größere Griffe oder flachere Wand, Pump höchstens 2/10.`, false); return; }
         if (r0 > tg[1]) { const k = r0 >= tg[1] + 2 ? 0.8 : 0.9; mul(i, k); why('down', `${b.title}: letztes Mal RPE ${r0}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute −${Math.round((1 - k) * 100)} %.`, false); }
-        else if ((tg[1] <= 3 ? r0 < tg[0] : r0 <= tg[0]) && canUp) { /* ARC: RPE 2 ist das Ziel, kein Zeichen für „zu leicht“ */ const k = r1 != null && r1 <= tg[0] ? 1.15 : 1.1; mul(i, k); why('up', `${b.title}: letztes Mal RPE ${r0}${k > 1.1 ? ' und davor auch am unteren Rand' : ''}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute +${Math.round((k - 1) * 100)} %.`); }
+        // Am unteren Rand nur steigern, wenn der Zielbereich breit ist (4–6), nicht bei 6–7; und nie, wenn der Block zuletzt nicht geschafft wurde
+        else if ((tg[1] <= 3 || tg[1] - tg[0] < 2 ? r0 < tg[0] : r0 <= tg[0]) && canUp && !lowDone[i]) { /* ARC: RPE 2 ist das Ziel, kein Zeichen für „zu leicht“ */ const k = r1 != null && r1 <= tg[0] ? 1.15 : 1.1; mul(i, k); why('up', `${b.title}: letztes Mal RPE ${r0}${k > 1.1 ? ' und davor auch am unteren Rand' : ''}, Ziel ${tg[0]}–${tg[1]} – dieser Block heute +${Math.round((k - 1) * 100)} %.`); }
       });
     }
     // 3) Finger
@@ -215,7 +217,7 @@
     const fg = h.lift ? 0 : finger(date).v;
     if (fg >= 3) return { kg: prev.kg, text: `Finger ${fg}/10: Last halten oder ${kgs(step * 2)}–${kgs(step * 4)} kg runter.` };
     if (prev.rpe >= 9 && target < 9) return { kg: prev.kg - step * 2, text: `Letztes Mal RPE 9+: ${kgs(step * 2)} kg weniger.` };
-    if (target <= 6 && prev.rpe >= target + 2) return { kg: prev.kg - step, text: `Letztes Mal Anstrengung ${prev.rpe}, Ziel ${target}: ${kgs(step)} kg weniger.` };
+    if (target <= 6 && prev.rpe >= target + 2) return { kg: prev.kg - step * 2, text: `Letztes Mal Anstrengung ${prev.rpe}, Ziel ${target}: ${kgs(step * 2)} kg weniger – hier zählt Tempo, nicht Last.` };
     if (prev.rpe <= target - 2) return { kg: prev.kg + step * 2, text: `Letztes Mal RPE ${prev.rpe} – deutlich unter dem Ziel (${target}): +${kgs(step * 2)} kg.` };
     if (prev.rpe < target) return { kg: prev.kg + step, text: `Letztes Mal RPE ${prev.rpe}, Ziel ${target}: +${kgs(step)} kg.` };
     return { kg: prev.kg, text: `Letztes Mal RPE ${prev.rpe}: Last halten, bis sie sich wie RPE ${target - 1} anfühlt.` };
