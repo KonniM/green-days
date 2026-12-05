@@ -97,7 +97,7 @@
     { k: 'core', label: 'Core', name: 'Körperspannung', est: 1, tipp: 'Front-Lever-Stufen 2× pro Woche, dazu bewusst Fußspannung im Steilen.' },
     { k: 'board', label: 'Board', name: 'Board-Limit', tipp: 'Limit-Bouldern am Board (ab Phase 2): Kraft in harte Einzelzüge umsetzen.' },
     { k: 'cap', label: 'Kapazität', name: 'Kapazität', est: 1, tipp: 'Submax Circuits und Long Circuits – genau dafür ist der Malta-Block da.' },
-    { k: 'mob', label: 'Mobility', name: 'Beweglichkeit', est: 1, tipp: 'Pancake- und Spagat-Stufen an den Ruhetagen, 3× pro Woche. Kurz und regelmäßig schlägt lang und selten.' },
+    { k: 'mob', label: 'Mobility', name: 'Beweglichkeit', est: 1, tipp: 'Pancake- und Spagat-Stufen im Dehnblock am Ende der drei Trainingstage. Kurz und regelmäßig schlägt lang und selten.' },
     { k: 'tech', label: 'Technik', name: 'Technik', est: 1, tipp: 'Beim Bouldern auf die zwei Punkte der Woche achten und sie danach ehrlich einschätzen.' }
   ];
   function techShare() {
@@ -381,6 +381,34 @@
   }
   A['imp-pick'] = (el) => { ui.imp = el.dataset.v; const c = el.closest('#imp'), box = c.parentNode; c.outerHTML = impCard(); $('#imp', box).style.animation = 'none'; paintImp(box); };
 
+  // ============================ CLIMBING IQ & FLEX ============================
+  // Zwei Leisten: Technik (Kennenlernen → Anwenden) und Beweglichkeit. Antippen zeigt die Details.
+  function iqVal() {
+    const ts = techShare(), sum = ts.avg * ts.rated;
+    const techDays = S().sessions.filter(x => x.bt && Object.values(x.bt).some(t => /^Technik/.test(t))).length;
+    return { iq: Math.round(sum / (4 * ts.total) * 100), known: ts.rated, sure: ts.sure || 0, total: ts.total, days: techDays };
+  }
+  function flexVal() {
+    if (!window.Flex || !Flex.progress) return null;
+    const pa = Flex.progress('pancake'), sp = Flex.progress('split');
+    return { v: Math.round((pa.v + sp.v) / 2 * 100), pa, sp };
+  }
+  function barsCard() {
+    const q = iqVal(), f = flexVal();
+    const bar = (act, name, val, unit, sub) => `<button class="skillbar" data-act="${act}"><span class="sb-top"><b>${name}</b><span><strong>${val}</strong>${unit}</span></span><span class="pbar pbar-lg"><i style="width:${Math.max(2, Math.min(100, val))}%"></i></span><em>${sub}</em></button>`;
+    return `<article class="card skillbars">
+      ${bar('iq-open', 'Climbing IQ', q.iq, ' / 100', `${q.known} von ${q.total} Technik-Punkten kennengelernt · ${q.sure} sitzen · ${q.days} Technik-Einheiten`)}
+      ${f ? bar('flexbar-open', 'Flex', f.v, ' %', `Pancake ${f.pa.n ? 'Stufe ' + f.pa.n + '/' + f.pa.total : ''}${f.pa.last != null ? ' · ' + String(f.pa.last).replace('.', ',') + ' cm' : ''} · Mittelspagat ${f.sp.n ? 'Stufe ' + f.sp.n + '/' + f.sp.total : ''}${f.sp.last != null ? ' · ' + String(f.sp.last).replace('.', ',') + ' cm' : ''}`) : ''}
+    </article>`;
+  }
+  A['iq-open'] = () => {
+    const q = iqVal(), themes = window.TT ? TT.themeStats() : [];
+    sheet('Climbing IQ', `<p class="lead"><b>${q.iq} / 100</b> · ${q.known} von ${q.total} Punkten kennengelernt, ${q.sure} sitzen sicher oder automatisch.</p>
+      ${themes.map(x => `<div class="th-row" data-act="tt-open" data-id="${e(x.t)}"><span>${e(x.name)}</span><span class="pbar"><i style="width:${Math.round(x.avg / 4 * 100)}%"></i></span><em>${x.rated}/${x.n}</em></div>`).join('')}
+      <p class="hint">So wächst der Wert: Jeder der ${q.total} Punkte zählt von Neu (1) über Bewusst (2) und Sicher (3) bis Automatisch (4). 100 heißt: alles sitzt automatisch. Tippe ein Thema an und schätze nach einer Technik-Einheit ehrlich ein, was du angewendet hast.</p>`, { tall: true });
+  };
+  A['flexbar-open'] = () => { if (window.Flex) sheet('Flex', `<p class="lead">Ziel: voller Pancake und Mittelspagat. Der Balken zeigt den Weg je Ziel – erreichte Stufen oder, sobald du misst, die Zentimeter bis zum Boden. Das Weitere zählt.</p>${Flex.card()}`, { tall: true }); };
+
   // =============================== ÜBERSICHT ===============================
   function overview() {
     const today = D.today(), list = Plan.layout(), total = list.reduce((a, p) => a + p.weeks, 0), w = Plan.weekAt(today), f = facts();
@@ -399,15 +427,12 @@
         ${tile(f.climbs, 'Climbs gesamt', f.sessions + ' Sessions')}
         ${tile(f.weeks ? f.sweet + '<small>/' + f.weeks + '</small>' : '–', 'Wochen im Sweet Spot', 'ACWR 0,8–1,3')}
       </div>
+      ${barsCard()}
       ${trendCard()}
       ${impCard()}
       ${radarCard()}
       ${GOALS.length ? `<article class="card"><header class="card-head"><h3>Deine Ziele</h3><span class="meta">Stufe für Stufe</span></header>${GOALS.map(g => goalCard(g.id)).join('')}
         <p class="hint">Die aktuelle Stufe steht automatisch in deinen Sessions und Mobility-Tagen.</p></article>` : ''}
-      ${window.Flex ? Flex.card() : ''}
-      <article class="card"><header class="card-head"><h3>Technik</h3><span class="meta">${ts.rated} von ${ts.total} eingeschätzt</span></header>
-        ${themes.map(x => `<div class="th-row" data-act="tt-open" data-id="${e(x.t)}"><span>${e(x.name || THEMES[x.t])}</span><span class="pbar"><i style="width:${Math.round(x.avg / 4 * 100)}%"></i></span><em>${x.rated}/${x.n}</em></div>`).join('')}
-        <p class="hint">Balken: wie sicher die Punkte eines Themas sitzen (neu → bewusst → sicher → automatisch). Zahl: eingeschätzte Punkte. Tippe ein Thema an, um es einzuschätzen.</p></article>
       <article class="card"><header class="card-head"><h3>Meilensteine</h3><span class="meta">${got.length} erreicht</span></header>
         ${open.length ? `<span class="eyebrow">Als Nächstes</span>${open.map(x => `<div class="ms"><span>${e(x.label)}</span><span class="pbar"><i style="width:${Math.round(x.have / x.need * 100)}%"></i></span><em>${x.have}/${x.need}</em></div>`).join('')}` : ''}
         ${got.length ? `<div class="badges">${got.map(x => `<span class="badge">✓ ${e(x.label)}</span>`).join('')}</div>` : '<p class="empty">Dein erster Meilenstein kommt mit der ersten geloggten Session.</p>'}</article>`;

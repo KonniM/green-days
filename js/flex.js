@@ -2,7 +2,7 @@
    1) Engpass-Check: sieben kurze Tests zeigen, was dich gerade bremst (hintere Oberschenkel, Adduktoren, Becken,
       Kraft am Ende der Bewegung, Hüftöffnung).
    2) Dehnblock: am Ende jeder Trainingseinheit, sortiert nach deinem Engpass und deiner aktuellen Stufe.
-      Montag Schwerpunkt Pancake, Mittwoch Mittelspagat, Freitag beides; an Ruhetagen und in Entlastungswochen leicht.
+      Montag Schwerpunkt Pancake, Mittwoch Mittelspagat, Freitag beides; in Entlastungs- und Testwochen leicht.
    3) Messen alle vier Wochen: Brust–Boden und Schritt–Boden in cm, mit dem Tempo, das du bis zum Planende brauchst.
    Inhalte aus LIB.flex (data/flex.json). Der Block zählt nicht in die Trainingslast. */
 (function () {
@@ -205,8 +205,8 @@
   function open(mode) {
     mode = mode && MODES[mode] ? mode : modeOn(D.today());
     const m = MODES[mode], c = st().check, doneToday = st().done.indexOf(D.today()) >= 0, n = weekDone();
-    sheet('Beweglichkeit', `<p class="lead">Ziel: voller Pancake und Mittelspagat. Fünf Dehn-Einheiten pro Woche – drei nach dem Training, zwei leichte an Ruhetagen.</p>
-      <p class="meta">Diese Woche erledigt: ${n} von 5${c ? ` · Engpass-Check vom ${e(D.fmt(c.date))}` : ''}</p>
+    sheet('Beweglichkeit', `<p class="lead">Ziel: voller Pancake und Mittelspagat. Drei Dehn-Einheiten pro Woche, jeweils am Ende der Trainingstage.</p>
+      <p class="meta">Diese Woche erledigt: ${n} von 3${c ? ` · Engpass-Check vom ${e(D.fmt(c.date))}` : ''}</p>
       <div class="actions"><button class="btn ${c ? 'btn-ghost' : 'btn-primary'}" data-act="flex-check">${c ? 'Check wiederholen' : 'Engpass-Check starten'}</button><button class="btn ${c && measDue() ? 'btn-primary' : 'btn-ghost'}" data-act="flex-measure">Messen</button></div>
       ${goalCard('pancake')}${goalCard('split')}
       <h4 class="sec-h">Heute: ${e(m[0])} · ${m[1]} min</h4>
@@ -215,7 +215,7 @@
       <button class="btn ${doneToday ? 'btn-ghost' : 'btn-primary'} btn-block" data-act="flex-done">${doneToday ? '✓ Heute erledigt – zurücknehmen' : 'Dehnblock heute erledigt'}</button>
       <h4 class="sec-h">So dehnst du richtig</h4>
       ${(F.rules || []).map((r, i) => `<details class="more"${i < 2 ? ' open' : ''}><summary>${e(r.title_de)}</summary><p>${e(r.text_de)}</p></details>`).join('')}
-      <details class="more"><summary>Dein Wochenrhythmus</summary><ul class="points"><li>Montag nach dem Training: Schwerpunkt Pancake (27 min).</li><li>Mittwoch nach dem Training: Schwerpunkt Mittelspagat (27 min).</li><li>Freitag nach dem Training: beide Zielpositionen (27 min).</li><li>Dienstag und Samstag: Ruhetag-Routine plus die leichte Version (10 min).</li><li>In Entlastungs-, Test- und Taper-Wochen: nur die leichte Version, damit die Beine frisch bleiben.</li></ul></details>
+      <details class="more"><summary>Dein Wochenrhythmus</summary><ul class="points"><li>Montag nach dem Training: Schwerpunkt Pancake (27 min).</li><li>Mittwoch nach dem Training: Schwerpunkt Mittelspagat (27 min).</li><li>Freitag nach dem Training: beide Zielpositionen (27 min).</li><li>In Entlastungs-, Test- und Taper-Wochen: nur die leichte Version, damit die Beine frisch bleiben.</li></ul></details>
       <details class="more"><summary>Alle Übungen (${EX.length})</summary>${EX.map(x => `<button class="link-row" data-act="flex-ex" data-id="${e(x.id)}"><span><b>${e(x.name_de)}</b> · ${e(x.kind_de)}</span><span>Video ›</span></button>`).join('')}</details>
       ${(F.sources || []).length ? `<p class="src">Quellen: ${F.sources.map(s => `<a href="${e(s.url)}" target="_blank" rel="noopener">${e(s.label)}</a>`).join(' · ')}</p>` : ''}`, { tall: true });
   }
@@ -227,7 +227,7 @@
     sheet(x.name_de, `<p class="meta">${e(x.kind_de)}</p><p class="lead">${e(x.why_de)}</p>${clip(x.src)}
       <h4 class="sec-h">So geht’s</h4>${ol(x.steps_de)}
       <p><span class="tag">Hier spürst du es</span> ${e(x.feel_de || '')}</p><p><span class="tag">Zurück, wenn</span> ${e(x.stop_de || '')}</p>
-      <h4 class="sec-h">Dosis</h4><ul class="points"><li>Nach dem Training: ${e(x.dose_de)}</li><li>Leichte Version (Ruhetag): ${e(x.light_de)}</li></ul>
+      <h4 class="sec-h">Dosis</h4><ul class="points"><li>Nach dem Training: ${e(x.dose_de)}</li><li>Leichte Version (Entlastungswoche): ${e(x.light_de)}</li></ul>
       ${x.timer ? `<button class="btn btn-ghost btn-block" data-act="flex-timer" data-id="${e(x.id)}">⏱ Timer${x.timer.restName ? ' (eine Runde)' : ''}</button>` : ''}`, { tall: true });
   };
   A['flex-timer'] = (el) => {
@@ -279,11 +279,18 @@
     Store.save(); toast('Messwerte gespeichert.'); reopen(el);
   };
 
+  // Fortschritt je Ziel 0–1: erreichte Stufen, oder – sobald gemessen – der Weg von der ersten Messung bis 0 cm, was weiter ist
+  function progress(goal) {
+    const t = target(goal), p = pace(goal);
+    const stage = t ? (t.done ? 1 : (t.n - 1) / t.total) : 0, cm = p ? p.pct / 100 : null;
+    return { stage, cm, v: Math.max(stage, cm || 0), n: t ? t.n : null, total: t ? t.total : null, last: p ? p.last.value : null };
+  }
+
   // ---------- Einbindung ----------
   // Karte im Fortschritt-Tab
   function card() {
     const row = (goal) => { const t = target(goal), p = pace(goal), l = limits(goal)[0]; return `<button class="goal-row" data-act="flex-open"><span class="goal-main"><b>${GNAME[goal]}</b><em>${t ? `Stufe ${t.n}/${t.total}` : ''}${st().check && l.score ? ` · Engpass: ${e(limOf(l.id).name_de)}` : ''}</em>${p && p.first !== p.last ? `<span class="pbar"><i style="width:${p.pct}%"></i></span>` : ''}</span><span class="goal-pct">${p ? num(p.last.value) + '<small> cm</small>' : '–'}</span></button>`; };
-    return `<article class="card"><header class="card-head"><h3>Beweglichkeit</h3><span class="meta">${weekDone()} von 5 diese Woche</span></header>${row('pancake')}${row('split')}
+    return `<article class="card"><header class="card-head"><h3>Beweglichkeit</h3><span class="meta">${weekDone()} von 3 diese Woche</span></header>${row('pancake')}${row('split')}
       <p class="hint">${st().check ? (measDue() ? 'Die letzte Messung ist über vier Wochen her – Zeit für eine neue.' : 'Der Dehnblock am Ende jeder Einheit ist nach deinem Engpass sortiert.') : 'Mach einmal den Engpass-Check: sieben kurze Tests zeigen, was dich gerade bremst.'}</p>
       <div class="actions"><button class="btn btn-ghost" data-act="flex-open">Dehnblock & Videos</button><button class="btn btn-ghost" data-act="${st().check ? 'flex-measure' : 'flex-check'}">${st().check ? 'Messen' : 'Engpass-Check'}</button></div></article>`;
   }
@@ -311,5 +318,5 @@
     if (on && i < 0) d.push(date); else if (!on && i >= 0) d.splice(i, 1);
   }
 
-  window.Flex = { plan, lines, live, link, open, card, todayCard, routineHTML, goalNote, onCheck, limits, scores, suggest, modeOn, measDue, exercises: EX, tests: TESTS };
+  window.Flex = { progress, weekDone, plan, lines, live, link, open, card, todayCard, routineHTML, goalNote, onCheck, limits, scores, suggest, modeOn, measDue, exercises: EX, tests: TESTS };
 })();

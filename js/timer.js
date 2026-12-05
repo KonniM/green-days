@@ -59,7 +59,30 @@
   }
   const total = (c) => build(c).reduce((a, s) => a + s.d, 0);
 
-  let el = null, run = null;
+  let el = null, run = null, mini = null, curLabel = '';
+
+  // Verkleinert: oben eine schmale Leiste mit Phase und Restzeit, die App darunter bleibt bedienbar
+  function paintMini() {
+    if (!mini || !el) return;
+    const g = (q) => { const n = el.querySelector(q); return n ? n.textContent : ''; };
+    const root = el.querySelector('.timer-run'), paused = root && root.classList.contains('is-paused');
+    mini.dataset.k = root ? root.dataset.k : 'prep';
+    mini.innerHTML = `<b>${g('.timer-time') || '–'}</b><span>${paused ? 'Pausiert' : g('.timer-phase') || 'Bereit'}${g('.timer-count') ? ' · ' + g('.timer-count') : ''}</span><em>${curLabel}</em><i aria-hidden="true">⌃</i>`;
+  }
+  function minimize() {
+    if (!el || mini) return;
+    el.style.display = 'none';
+    mini = document.createElement('button');
+    mini.className = 'timer-mini'; mini.setAttribute('aria-label', 'Timer öffnen');
+    mini.onclick = restore;
+    document.body.appendChild(mini); document.body.classList.add('tmini');
+    paintMini();
+  }
+  function restore() {
+    if (mini) { mini.remove(); mini = null; }
+    document.body.classList.remove('tmini');
+    if (el) el.style.display = '';
+  }
 
   function open(config, opts) {
     opts = opts || {};
@@ -69,12 +92,14 @@
       <div class="timer-top">
         <button class="icon-btn" data-a="close" aria-label="Schließen">✕</button>
         <div class="timer-title"></div>
+        <button class="icon-btn" data-a="min" aria-label="Verkleinern – App weiter benutzen">⌄</button>
         <button class="icon-btn" data-a="sound" aria-label="Ton"></button>
       </div>
       <div class="timer-body"></div>
     </div>`);
     document.body.appendChild(el);
-    el.querySelector('.timer-title').textContent = c.label;
+    el.querySelector('.timer-title').textContent = c.label; curLabel = String(c.label || 'Timer').replace(/[<>&]/g, '');
+    el.querySelector('[data-a=min]').onclick = minimize;
     const soundBtn = el.querySelector('[data-a=sound]');
     const paintSound = () => { soundBtn.textContent = Store.s.settings.sound ? '🔔' : '🔕'; };
     paintSound();
@@ -179,9 +204,11 @@
       const n = seg[i + 1];
       q('.timer-next').textContent = n ? `Danach: ${names[n.k]} ${dur(n.d)}` : 'Letzter Abschnitt';
       if (!silent) (s.k === 'work' ? cue.work : s.k === 'prep' ? cue.tick : cue.rest)();
+      paintMini();
     }
     function finish() {
       run.finished = true;
+      restore();
       cancelAnimationFrame(run.raf); clearInterval(run.iv);
       releaseWake(); cue.done();
       const res = result();
@@ -211,6 +238,7 @@
           if (run.lastTick !== null && sec <= 3 && sec >= 1) cue.tick();
           run.lastTick = sec;
           q('.timer-time').textContent = s.d >= 60 ? mmss(left) : String(sec);
+          paintMini();
         }
         q('.ring-fg').setAttribute('stroke-dashoffset', String(C * (1 - Math.max(0, left) / s.d)));
       }
@@ -220,6 +248,7 @@
     q('[data-a=pause]').onclick = (e) => {
       if (!run.paused) { run.paused = true; run.left = run.end - performance.now(); e.currentTarget.textContent = 'Weiter'; q('.timer-run').classList.add('is-paused'); }
       else { run.paused = false; run.end = performance.now() + run.left; e.currentTarget.textContent = 'Pause'; q('.timer-run').classList.remove('is-paused'); unlockAudio(); }
+      paintMini();
     };
     const jump = (i) => {
       const wasPaused = run.paused;
@@ -238,9 +267,10 @@
   function close(silent) {
     if (run) { cancelAnimationFrame(run.raf); clearInterval(run.iv); }
     run = null; releaseWake();
+    restore();
     if (el) { el.remove(); el = null; }
   }
   document.addEventListener('visibilitychange', () => { if (run && !run.finished && document.visibilityState === 'visible') keepAwake(); });
 
-  window.Timer = { open, close, mmss, dur, total };
+  window.Timer = { open, close, mmss, dur, total, minimize, restore };
 })();

@@ -198,7 +198,8 @@
   }, o || {});
   const mob = (dow, key, routine, title, min) => S(dow, key, 'mobility', title, 'Beweglichkeit – locker, ohne Zeitdruck', [2, 3],
     [{ t: 'mob', title, min, routine, goals: ROUTINE_GOALS[routine], lines: ['Ruhetag-Routine. Zählt nicht als harter Reiz – Finger bleiben in Ruhe.'].concat(ROUTINE_GOALS[routine] ? [ROUTINE_GOALS[routine].indexOf('pancake') >= 0 ? 'Danach der leichte Dehnblock für Pancake und Mittelspagat (10 min): locker halten und aktiv bewegen, kein Anspannen-Entspannen.' : 'Danach 8–10 min an deinen Zielen: ' + ROUTINE_GOALS[routine].map(g => GOAL_TITLES[g]).join(' und ') + ' (aktuelle Stufe).'] : []) }].concat(routine === RT.forearm ? [] : [care()]), { core: false, optional: true });
-  const restDays = (hasSat) => [mob(1, 'di', RT.hips, 'Hüft-Mobility + Pancake', 28), mob(3, 'do', RT.shoulders, 'Schulter & BWS + Handstand', 23)].concat(hasSat ? [] : [mob(5, 'sa', RT.full, 'Full-Body Flexibility + Spagat', 38)]);
+  // Ruhetage bleiben frei: Dehnen läuft am Ende der drei Trainingstage (addFlex), die Finger-Reha in den Trainingstagen.
+  const restDays = () => [];
 
   // Muster für Aufbau/Deload/Test: jede 4. Woche Deload, letzte Woche Test bzw. Taper
   function pattern(n) {
@@ -570,10 +571,8 @@
   const flexB = (mode) => ({ t: 'flex', title: mode === 'light' ? 'Dehnen leicht: Pancake & Mittelspagat' : 'Dehnen: Pancake & Mittelspagat', min: 0, xmin: mode === 'light' ? 10 : 27, flex: mode, lines: [] });
   function addFlex(s, light) {
     if (NO_FILL[s.kind] || s.blocks.some(b => b.t === 'flex')) return;
-    // Der Cooldown übernimmt nur noch Unterarme und Schultern – die Hüfte kommt im Dehnblock
-    const k = s.blocks.map(b => b.t === 'mob' && b.routine === RT.cooldown).lastIndexOf(true);
-    const cd = { t: 'mob', title: 'Cooldown: Unterarme & Schultern', min: 5, lines: ['Sehnengleiten 45 s, Unterarm-Beuger 2 × 30 s pro Seite, Lat-Dehnung 40 s pro Seite.', 'Die Hüfte kommt gleich im Dehnblock.'] };
-    if (k >= 0) s.blocks[k] = cd; else if (!s.blocks.some(b => b.t === 'mob')) s.blocks.push(cd);
+    // Statt der Cooldown-Mobility-Routine kommt am Ende der Dehnblock (Pancake & Mittelspagat)
+    s.blocks = s.blocks.filter(b => !(b.t === 'mob' && b.routine === RT.cooldown));
     s.blocks.push(flexB(light ? 'light' : FLEX_MODE[s.key] || 'both'));
     s.min = s.blocks.reduce((a, b) => a + (b.min || 0), 0);
   }
@@ -607,6 +606,7 @@
       const w = ph.week(i, ph.weeks);
       w.sessions.forEach(s => {
         const wb = s.blocks.find(b => b.t === 'warmup'); if (wb && wb.extra) warmDetail(s, wb);
+        if (!s.optional) addFlex(s, !!(w.deload || w.test));
         if (!w.deload && !w.test) fillTo(s, TARGET_MIN);
         s.planId = ph.id + '-w' + (i + 1) + '-' + s.key;
         s.baseDate = D.add(mon, s.dow);
