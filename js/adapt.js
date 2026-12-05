@@ -116,11 +116,14 @@
     s.blocks.forEach((b, i) => {
       if (!b.count || !b.re) return;
       const rs = [];
-      last3.forEach(x => { const pl = Plan.findPlan(x.planId), k = Plan.logIdx(x, b.title); if (!pl || k < 0 || !x.counts[k]) return; /* 0 = Block ausgelassen, sagt nichts über dein Pensum */ const pb = pl.blocks[k]; if (!pb || !pb.count) return; const planned = mid(pb.count.n) * (x.adaptF || 1); if (planned > 0) rs.push(x.counts[k] / planned); });
+      const ds = [];
+      last3.forEach(x => { const pl = Plan.findPlan(x.planId), k = Plan.logIdx(x, b.title); if (!pl || k < 0 || !x.counts[k]) return; /* 0 = Block ausgelassen, sagt nichts über dein Pensum */ const pb = (x.bt && x.bt[k] === b.title) ? (pl.blocks.find(y => y.title === b.title) || pl.blocks[k]) : pl.blocks[k]; if (!pb || !pb.count) return; const planned = mid(pb.count.n) * (x.adaptF || 1); if (planned > 0) { rs.push(x.counts[k] / planned); ds.push(x.counts[k] + ' von ' + Math.round(planned)); } });
       if (rs.length < 2) return;
       const v = rs.reduce((a, y) => a + y, 0) / rs.length; if (Math.abs(v - 1) < 0.1) return;
+      // Nur anpassen, wenn auch die letzte Einheit in dieselbe Richtung zeigt – hast du zuletzt den Plan geschafft, zählen ältere Ausreißer nicht
+      if (v < 1 ? rs[0] >= 0.9 : rs[0] <= 1.1) return;
       const k = clamp(1 + 0.6 * (v - 1), 0.85, 1.15); mul(i, k); if (k < 1) lowDone[i] = true;
-      why(k < 1 ? 'down' : 'up', `${b.title}: zuletzt im Schnitt ${Math.round(v * 100)} % des Plans geschafft – dieser Block ${k < 1 ? '−' : '+'}${Math.abs(Math.round((k - 1) * 100))} %.`, false);
+      why(k < 1 ? 'down' : 'up', `${b.title}: in den letzten Einheiten ${ds.join(', ')} geschafft (im Schnitt ${Math.round(v * 100)} % des Plans) – dieser Block ${k < 1 ? '−' : '+'}${Math.abs(Math.round((k - 1) * 100))} %.`, false);
     });
     if (same.length) {
       const pp = [same[0], same[1]].map(x => x && x.blockRpe ? { x, pl: Plan.findPlan(x.planId) } : null);

@@ -190,13 +190,15 @@
     }
     return `<article class="block${done ? ' is-done' : ''} bt-${b.t}">
       <header>${b.t === 'info' ? '<span class="num">i</span>' : live ? `<button class="check" data-act="block-check" data-i="${i}" aria-pressed="${!!done}" aria-label="Erledigt">${done ? '✓' : ''}</button>` : `<span class="num">${i + 1}</span>`}
-        <h4>${e(b.title)}</h4>${b.min || b.xmin ? `<span class="meta">${minD(b, b0)} min</span>` : ''}</header>
+        <h4>${e(b.title)}</h4>${b.min || b.xmin ? `<span class="meta">${cntH(b, b0)}${minD(b, b0)} min</span>` : ''}</header>
       <ul>${lines.map(l => `<li>${lineD(l, src[l], dt)}</li>`).join('')}</ul>${extra}${ctrl ? `<div class="block-ctrl">${ctrl}</div>` : ''}
     </article>`;
   }
 
   // Dauer einer Einheit: Training plus der Dehnblock, der nicht in die Last zählt
   const dur = (s) => { const fx = s.blocks.find(b => b.t === 'flex'); return `ca. ${s.base && s.base.min !== s.min ? s.base.min + dl(s.min - s.base.min) : s.min} min${fx ? ' + ' + fx.xmin + ' min Dehnen' : ''}`; };
+  // Kopfzeile eines Blocks: hat die Anpassung die Dauer geändert, steht die geänderte Anzahl gleich daneben („4 +1 Boulder · 12 +2 min“)
+  const cntH = (b, b0) => b.count && b0 && b0.count && (b0.min !== b.min || String(b0.count.n) !== String(b.count.n)) ? `<span class="meta-n">${withD(b0.count.n, b.count.n)} ${e(b.count.unit)}</span>` : '';
   const cnt = (b, b0) => b.count ? ` · ${withD(b0 && b0.count ? b0.count.n : null, b.count.n)} ${e(b.count.unit)}` : '';
   const miniLi = (s, b, i) => { const b0 = baseB(s, i); return `<li><span>${e(b.title)}${cnt(b, b0)}</span>${b.min || b.xmin ? `<span>${b.t === 'flex' ? '+' : ''}${minD(b, b0).replace(/^(\d+)/, '$1′')}</span>` : ''}</li>`; };
   const logLine = (log) => `${log.climbs ? log.climbs + ' Climbs · ' : ''}${log.minSrc === 'e' ? '≈ ' : ''}${log.minutes} min · RPE ${log.rpe} · Load ${Store.sessionLoad(log)}${window.Grades && log.grades && Grades.summary(log.grades) ? ' · ' + Grades.summary(log.grades) : ''}`;
@@ -459,7 +461,9 @@
   function postEdit(v) {
     const pl = v.planId ? Plan.findPlan(v.planId) : null, pre = {};
     if (pl) (v.hangs || []).forEach(h => { const i = h.title ? pl.blocks.findIndex(b => b.title === h.title) : h.block; if (i != null && i >= 0) pre[i] = h; });
-    const blocks = pl ? Plan.counts(pl).filter(rated).map(c => field(c.title, `<label class="brpe"><span>Wie anstrengend war dieser Block?</span>${rpeSel('brpe_' + c.i, (v.blockRpe || {})[Plan.logIdx(v, c.title)])}</label>`)).join('') + hangRows(pl, null, v.date, pre) : blockNotes(v);
+    // Pro Block: wie viel geschafft (leer = nicht eingetragen) und wie anstrengend – beides fließt in die Anpassung dieses Blocks
+    const cntOf = (c) => { const k = Plan.logIdx(v, c.title); return k >= 0 && v.counts && v.counts[k] != null ? v.counts[k] : null; };
+    const blocks = pl ? Plan.counts(pl).map(c => field(c.title, stepper('cnt_' + c.i, cntOf(c), c.unit, 'Plan ' + c.range) + (rated(c) ? `<label class="brpe"><span>Wie anstrengend war dieser Block?</span>${rpeSel('brpe_' + c.i, (v.blockRpe || {})[Plan.logIdx(v, c.title)])}</label>` : ''))).join('') + hangRows(pl, null, v.date, pre) : blockNotes(v);
     return `<div class="form" id="post" data-mode="edit"${pl ? ` data-plan="${e(v.planId)}"` : ''}>
       ${v.planId ? '' : `${field('Titel', `<input type="text" name="title" value="${e(v.title || '')}">`)}${field('Datum', `<input type="date" name="date" value="${v.date}" max="${D.today()}">`)}`}
       <div class="grid2">${field('Climbs', `<input type="number" name="climbs" min="0" max="300" value="${v.climbs == null ? '' : v.climbs}" inputmode="numeric">`)}${field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minutes || ''}" inputmode="numeric">`)}</div>
@@ -489,7 +493,7 @@
       r.minutes = f.minutes || r.e.minutes; r.src = f.minutes ? 'u' : 'e'; r.climbs = r.e.climbs;
     } else if (mode === 'free') {
       r.minutes = f.minutes || Adapt.freeMinutes(f.kind, f.climbs); r.src = f.minutes ? 'u' : 'e'; r.climbs = f.climbs || 0;
-    } else { r.minutes = f.minutes; r.src = null; r.climbs = f.climbs; }
+    } else { r.minutes = f.minutes; r.src = null; r.climbs = f.climbs; if (mode === 'edit' && post.dataset.plan) { r.cnt = {}; Object.keys(f).forEach(k => { if (k.indexOf('cnt_') === 0 && f[k] != null) r.cnt[k.slice(4)] = f[k]; }); } }
     if (mode === 'plan' || mode === 'late' || (mode === 'edit' && post.dataset.plan)) {
       const s = mode === 'plan' ? curS() : Plan.findPlan(post.dataset.plan);
       r.brpe = {}; r.hangsNew = [];
@@ -667,9 +671,14 @@
           if (last && last.kg === nw.kg && last.rpe === nw.rpe && !!last.band === !!nw.band) return;
           hs = hs.filter(h => !mine(h)).concat([Object.assign({}, nw, { sets: last && last.sets ? last.sets : nw.sets })]);
         });
-        // Block-RPE unter der Position speichern, die dieses Log für den Block kennt
-        const br = {}; if (pl) Object.keys(r.brpe).forEach(i => { const b = pl.blocks[i], k = b ? Plan.logIdx(old, b.title) : -1; br[k >= 0 ? k : i] = r.brpe[i]; });
-        patch.hangs = hs; patch.blockRpe = br;
+        patch.hangs = hs;
+        if (pl) {
+          // Zahlen und Block-RPE ab jetzt unter den Positionen des aktuellen Plans, Titel dazu – so bleibt die Zuordnung eindeutig
+          const cnt = {}, br = {};
+          Object.keys(r.cnt || {}).forEach(i => { cnt[i] = r.cnt[i]; });
+          Object.keys(r.brpe).forEach(i => { br[i] = r.brpe[i]; });
+          patch.counts = cnt; patch.blockRpe = br; patch.bt = Plan.titles(pl);
+        }
       }
       if (window.Grades && (Grades.has(r.grades, r.tries) || Grades.has(old.grades, old.tries))) { patch.grades = r.grades; patch.tries = r.tries; if (Grades.has(r.grades, r.tries)) { patch.hi = Grades.hiOf(r.grades, r.tries, patch.date || old.date) + Loads.hiFromHangs(old.hangs); Grades.learn(r.grades, patch.date || old.date); } }
       Store.updateSession(el.dataset.id, patch); $$('.sheet-wrap').forEach(closeSheet); render(); toast('Aktualisiert.');
