@@ -35,7 +35,10 @@
     moves: {},           // planId -> neues Datum
     skips: {},           // planId -> true
     skillOverride: {},   // Wochen-Montag -> skillId
-    skillLevels: {},     // skillId -> 0..4 Selbsteinschätzung
+    skillLevels: {},     // skillId -> 0..4 Selbsteinschätzung (alt, nur noch Hinweis bei der Fokus-Wahl)
+    techStones: {},      // Technik-Punkt -> { '7a': Datum, '7c': Datum, '8a': Datum }
+    techFocus: {},       // 'phase:abschnitt' -> [Punkt, Punkt] – festgehalten, sobald der Abschnitt läuft
+    techOverride: {},    // 'phase:abschnitt' -> [Punkt, Punkt] – selbst gewählt
     assessments: [],     // { id, date, value }
     benchmarks: [],      // { date, label, rounds, pump, rpe, recovery, note }
     draft: null,         // laufende Session

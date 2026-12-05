@@ -34,7 +34,12 @@
        "sign_de": "Mitten im Zug musst du den Fuß umsetzen, weil die Kante nicht mehr passt.",
        "fix_de": "Kante nach der Hüftstellung am Ende des Zugs wählen, nicht nach der bequemen jetzt."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Ein 6C komplett ohne hörbares Fußgeräusch und ohne einen Nachsetzer – im Video geprüft.",
+      "7c": "Am Kilter einen 7A mit kleinen Footchips ohne einen einzigen Nachsetzer.",
+      "8a": "In einem 7C (Board oder Fels) bleibt jeder Fuß, wo er zuerst landet – auch im letzten Drittel, müde."
+     }
     },
     {
      "id": "tp-arme",
@@ -60,7 +65,12 @@
        "sign_de": "Im Überhang ziehst du dich an die Wand, und der Fuß rutscht vom abschüssigen Tritt.",
        "fix_de": "An langen Armen etwas raussacken und die Ferse senken – dann drückt der Fuß in den Tritt."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "An einem 6C im Überhang an jeder Stelle, an der du Füße umsetzt, mit gestreckten Armen hängen.",
+      "7c": "Am Board-7A sind die Arme beim Füßesetzen immer gestreckt – im Video kein Halt mit gebeugtem Arm.",
+      "8a": "Auch im 7C-Projekt keine gebeugten Haltepausen: gebeugt wird nur im Zug selbst."
+     }
     },
     {
      "id": "tp-huefte",
@@ -92,7 +102,12 @@
        "sign_de": "Es zieht an der Knie-Innenseite.",
        "fix_de": "Sofort raus. Weniger tief eindrehen und nur warm und langsam hineingehen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Bei einem 6C mit weiten Seitzügen jeden weiten Zug eingedreht (Außenkante oder Drop Knee) statt frontal.",
+      "7c": "Am Kilter einen 7A-Weitzug erreichen, der frontal nicht geht, nur durch Eindrehen.",
+      "8a": "Im 7C vor jedem Zug richtig zwischen offen und eingedreht entscheiden – im Video kein Umstellen nötig."
+     }
     },
     {
      "id": "tp-flagge",
@@ -122,7 +137,12 @@
        "sign_de": "Beim Back Flag blockiert das Knie, der Standfuß kann nicht drehen.",
        "fix_de": "Auf der Spitze stehen statt mit der ganzen Innenkante auf dem Tritt."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Outside-, Back- und Inside-Flag je einmal gezielt an 6C einsetzen, ohne auszudrehen.",
+      "7c": "Am Board einen 7A-Zug mit Backflag halten, der ohne Flag aufklappt.",
+      "8a": "In 7C-Bouldern Flag-Wechsel im Zug flüssig – im ganzen Boulder kein Aufklappen."
+     }
     },
     {
      "id": "tp-highstep",
@@ -152,7 +172,12 @@
        "sign_de": "Der Fuß kommt nicht hoch genug auf den Tritt.",
        "fix_de": "Das Becken mitkippen, statt nur das Bein zu heben."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Einen Fuß auf Hüfthöhe setzen und an einem 6C ohne Armzug aufstehen.",
+      "7c": "Rockover auf einen Tritt über Hüfthöhe an einem 7A, die Hände stützen nur.",
+      "8a": "Hoher Fuß mit Rockover als Crux eines 7C (Board oder Fels) im ersten Versuch richtig belastet."
+     }
     },
     {
      "id": "tp-zugrichtung",
@@ -178,7 +203,12 @@
        "sign_de": "An Kompression laufen die Unterarme nach wenigen Zügen zu.",
        "fix_de": "Nur so fest drücken, dass die Hand gerade nicht rutscht – die Füße pressen mit nach innen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "An 6C jeden Seit- und Untergriff gegen einen passenden Fuß drücken statt nach unten zu ziehen.",
+      "7c": "Einen 7A lösen, dessen Crux nur über Gegendruck (Seitgriff gegen Fuß) hält.",
+      "8a": "Im 7C für jeden schlechten Griff die Körperstellung finden, in der er hält – im Video kein Abrutschen und Nachgreifen."
+     }
     }
    ]
   },
@@ -218,7 +248,12 @@
        "sign_de": "In einer engen Position drückt dich das Knie von der Wand weg.",
        "fix_de": "Knie weit nach außen öffnen oder eindrehen, statt frontal zu stauchen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Am Board einen 6C ohne Fußrutscher klettern, auch bei den weiten Zügen.",
+      "7c": "Am Kilter einen 7A-Zug zu einem schlechten Griff, bei dem die Füße nur durch aktives Ziehen bleiben.",
+      "8a": "Einen 7C am Kilter (45–50°) ohne ungewollten Fußabgang."
+     }
     },
     {
      "id": "tp-hooks",
@@ -250,7 +285,12 @@
        "sign_de": "Es zieht hinten oder außen im Knie.",
        "fix_de": "Den Hook langsamer laden, das Knie nach außen fallen lassen, weniger verdrehen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Einen Heel Hook belasten und damit eine Hand lösen (6C).",
+      "7c": "Am Board einen 7A, dessen Schlüsselstelle ein Toe Hook oder Bicycle ist.",
+      "8a": "Hook-Wechsel (Heel zu Toe) oder ziehender Hook in einem 7C – der Hook bleibt beim Weitgreifen aktiv."
+     }
     },
     {
      "id": "tp-kneebar",
@@ -280,7 +320,12 @@
        "sign_de": "Das Knie rutscht seitlich aus der Klemme.",
        "fix_de": "Becken so drehen, dass der Oberschenkel flach an der Struktur anliegt."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Einen Kneebar finden, belasten und beide Hände kurz ausschütteln.",
+      "7c": "In einem 7A einen Kneebar zum Ruhen finden, schon beim Lesen vor dem ersten Versuch.",
+      "8a": "Kneebar als Teil der Crux-Sequenz eines 7C (Fels oder Halle), ohne dass das Knie rutscht."
+     }
     },
     {
      "id": "tp-cutloose",
@@ -310,7 +355,12 @@
        "sign_de": "Die Füße kommen, obwohl du das nicht geplant hast.",
        "fix_de": "Der Reihe nach prüfen: Stand der Fuß genau? Hat er gezogen? War der Tritt zu tief?"
       }
-     ]
+     ],
+     "stones": {
+      "7a": "An einem 6C kommen die Füße, du setzt sie nach einem Schwung sauber wieder auf.",
+      "7c": "Am Board-7A einen Fußabgang an schlechtem Griff halten und die Füße im selben Versuch zurückbringen.",
+      "8a": "Einen Fußabgang an 7C-Griffen (kleine Leiste, Sloper) halten und auf einem kleinen Tritt landen."
+     }
     },
     {
      "id": "tp-schulter",
@@ -340,7 +390,12 @@
        "sign_de": "Tief eingedreht fühlt sich die Halteschulter instabil an.",
        "fix_de": "Brust etwas offener zur Wand, Schulterblatt runter. Bei Schmerz den Zug abbrechen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Alle Züge eines 6C im Überhang mit aktiven Schultern – im Video nie die Schulter am Ohr.",
+      "7c": "Am Board-7A die Lock-off-Züge statisch halten, die Schulter bleibt unten.",
+      "8a": "Weite statische Züge im 7C (Gaston, Untergriff) mit stabiler Schulter, ohne Schulterschmerz danach."
+     }
     },
     {
      "id": "tp-griff",
@@ -371,7 +426,43 @@
        "sign_de": "Der Daumen hängt ungenutzt neben dem Griff.",
        "fix_de": "Seite, Delle oder Unterkante für den Daumen suchen – die Zange hält auch Zug nach außen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Jeden Griff eines 6C beim ersten Anfassen richtig formen – kein Nachgreifen.",
+      "7c": "Am Kilter 7A-Sloper und -Pinches beim Landen sofort halten, die Hand ist im Flug geformt.",
+      "8a": "Die Crux-Griffe eines 7C beim ersten Kontakt halten, auch dynamisch."
+     }
+    },
+    {
+     "id": "tp-kompression",
+     "name_de": "Kompression",
+     "skills": [
+      "zugrichtung-und-gegendruck",
+      "bicycle-und-klemmen"
+     ],
+     "cue_de": "Zwei Griffe oder Volumen gegeneinander drücken: Brust zur Wand, Ellbogen nach innen, die Füße drücken mit.",
+     "check_de": "Du hängst zwischen den Griffen, nicht an ihnen.",
+     "fine_de": [
+      "Erst die Füße auf Spannung bringen, dann mit den Händen drücken – die Kraft läuft von unten nach oben.",
+      "Ellbogen nach innen und leicht nach unten: So drücken die großen Brust- und Rückenmuskeln mit.",
+      "Bei Pinches den Daumen aktiv gegen die Finger drücken, nicht nur anlegen.",
+      "Die Hüfte nah zur Wand – jeder Zentimeter Abstand kostet Druck."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Die Hände rutschen nach außen weg.",
+       "fix_de": "Ellbogen nach innen drehen und die Füße stärker mitdrücken lassen."
+      },
+      {
+       "sign_de": "Die Füße kommen beim Weitergreifen.",
+       "fix_de": "Vor dem Lösen der Hand den Druck mit den Füßen erhöhen, Zehen ziehen."
+      }
+     ],
+     "stones": {
+      "7a": "Eine 6C-Kante oder zwei Volumen nur über Gegendruck halten.",
+      "7c": "Einen 7A-Kompressionsboulder am Board (Pinches, Blöcke) ohne Fußabgang.",
+      "8a": "7C-Kompression mit fußlosem Teil oder schlechten Pinches – Rocampus-Stil."
+     }
     }
    ]
   },
@@ -410,7 +501,12 @@
        "sign_de": "Auf schlechten Tritten löst der Ausholer die Füße.",
        "fix_de": "Nur so weit ausholen, dass die Zehen ihren Druck behalten."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "An einem 6C einen weiten Griff aus Federn und Hüftimpuls erreichen statt mit Armzug.",
+      "7c": "Am Board einen 7A-Weitzug aus den Beinen, ohne ruckartiges Ziehen.",
+      "8a": "Im 7C beginnt jeder weite Zug in der Hüfte, die Hand folgt zuletzt – im Video sichtbar."
+     }
     },
     {
      "id": "tp-deadpoint",
@@ -439,7 +535,12 @@
        "sign_de": "Die Hüfte fällt von der Wand weg, bevor die Hand am Griff ist.",
        "fix_de": "Erst über die Beine hochsteigen, die Hüfte einen Tick später an die Wand schieben."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Deadpoint zu einem guten Griff an einem 6C, die Füße bleiben dran.",
+      "7c": "Deadpoint zu einem schlechten Griff (Leiste oder Sloper) an einem 7A ohne Fußabgang.",
+      "8a": "Zwei Deadpoints hintereinander in einem 7C mit stabiler Spannung."
+     }
     },
     {
      "id": "tp-dyno",
@@ -470,7 +571,12 @@
        "sign_de": "Nach dem Fangen zieht dich der Schwung von der Wand weg.",
        "fix_de": "Schultern fest, Arme leicht gebeugt, die Beine kontrolliert zur Wand bringen und bremsen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Ein Dyno mit beiden Händen zu einem Henkel.",
+      "7c": "Ein Dyno zu einem mittleren Griff (7A) kontrolliert fangen, ohne abzupendeln.",
+      "8a": "Dyno oder Paddle-Sequenz in einem 7C oder Comp-Boulder spätestens im dritten Versuch."
+     }
     },
     {
      "id": "tp-flow",
@@ -501,7 +607,42 @@
        "sign_de": "Vor der Crux hängst du zwei, drei Sekunden und kommst dann zu kurz.",
        "fix_de": "Einen äußeren Auslöser festlegen: »Wenn der rechte Fuß steht, gehe ich.«"
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Einen 6C in gleichmäßigem Tempo ohne Stillstand klettern – im Video geprüft.",
+      "7c": "Einen 7A-Koordinationszug (Run-and-Jump oder Paddle) als eine einzige Bewegung.",
+      "8a": "Ein 7C ohne Zögern zwischen den Zügen, das Tempo passt zum Griff: schnell an schlechten, ruhig an guten."
+     }
+    },
+    {
+     "id": "tp-fusslos",
+     "name_de": "Fußlos klettern",
+     "skills": [
+      "cut-loose-und-wiederaufsetzen"
+     ],
+     "cue_de": "Sind die Füße weg: Hüfte unter die Hände, Schultern aktiv, kurze Züge aus dem Rumpf, die Beine als Schwungmasse. Schnelle Züge erst, wenn sie für den Finger schmerzfrei sind.",
+     "check_de": "Die Hüfte pendelt nicht nach, wenn du greifst.",
+     "fine_de": [
+      "Vor dem Zug die Knie kurz anziehen und wieder strecken – der Beinschwung gibt den Impuls.",
+      "Im toten Punkt greifen, nicht am Ende des Zugs.",
+      "Den haltenden Arm leicht gebeugt und die Schulter unten lassen, sonst fällt die Spannung zusammen.",
+      "Erst an guten Griffen üben; kleine Leisten fußlos sind die stärkste Belastung für Ringbänder."
+     ],
+     "errors_de": [
+      {
+       "sign_de": "Der Körper schwingt nach jedem Zug weiter.",
+       "fix_de": "Rumpf fest machen und die Beine bremsen, bevor die nächste Hand geht."
+      },
+      {
+       "sign_de": "Der Finger zieht an der Leiste.",
+       "fix_de": "Zurück an größere Griffe und ruhigeres Tempo – Gesundheit vor Stil."
+      }
+     ],
+     "stones": {
+      "7a": "Drei fußlose Züge an guten Griffen ohne Nachpendeln.",
+      "7c": "Fußloser Abschnitt (2–3 Züge) in einem 7A am Board.",
+      "8a": "Einen 7C-Abschnitt fast ohne Füße bis zum Top – Rocampus-Stil."
+     }
     }
    ]
   },
@@ -539,7 +680,12 @@
        "sign_de": "Du schaust nach oben zu den Griffen und lehnst dich zur Wand.",
        "fix_de": "Blick auf die Füße und den nächsten Tritt – das hält dich aufrecht."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Auf einer 6B-Platte ohne Hände stehen und einen Fuß umsetzen.",
+      "7c": "Eine 7A-Platte in der Halle oder eine 6C-Platte am Fels ohne Fußrutscher.",
+      "8a": "Eine 7B-Reibungsplatte am Fels mit vollem Vertrauen auf schlechte Tritte."
+     }
     },
     {
      "id": "tp-palming",
@@ -569,7 +715,12 @@
        "sign_de": "Beim Daumenstütz über Kopf liegt dein Gewicht auf dem Daumen.",
        "fix_de": "Gewicht an die Wand und auf die Füße bringen, bis der Daumen nur noch stabilisiert."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Auf einer 6B-Platte mindestens zwei Züge nur stützen, mit der Handfläche.",
+      "7c": "Eine 7A-Platte, deren Crux ein Stützen oder Palmen ist.",
+      "8a": "Am Fels eine Palm- oder Stütz-Crux in einem 7B/7C."
+     }
     },
     {
      "id": "tp-hueftefuehrt",
@@ -595,7 +746,12 @@
        "sign_de": "Der untere Fuß rutscht weg, wenn du auf den oberen steigst.",
        "fix_de": "Nicht kräftig abstoßen: kleiner, weicher Abdruck, der untere Fuß hebt lautlos ab."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Auf einer 6C-Platte jedes Antreten mit der Hüfte zuerst – im Video geprüft.",
+      "7c": "Eine 7A-Platte mit weitem Antreten, die Schultern bleiben hinten.",
+      "8a": "Eine 7B-Platte am Fels ohne Rückfall in Schultern-vor, auch mit Angst."
+     }
     },
     {
      "id": "tp-mantle",
@@ -625,7 +781,12 @@
        "sign_de": "Oben suchst du blind nach Stützfläche und Tritt.",
        "fix_de": "Ausstieg vorher von oben ansehen und putzen; einen tiefen Stützfuß als Gegenlager suchen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Den Ausstieg auf eine runde Kante eines 6C ohne Knie.",
+      "7c": "Einen 7A-Mantle auf schlechtem Ausstieg (Halle oder Fels).",
+      "8a": "Den Fels-Ausstieg eines 7C ohne Stocken, der Plan steht vorher."
+     }
     }
    ]
   },
@@ -663,7 +824,12 @@
        "sign_de": "Ein Griff ist schlechter als gedacht, und du bleibst stehen.",
        "fix_de": "Regel vorher festlegen: weitergehen und im Zug anpassen, nicht stoppen und neu überlegen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Bei einem 6C die Sequenz samt Füßen vorher ansagen – sie stimmt zu mindestens 80 %.",
+      "7c": "In einer Session 2 von 4 neuen 7A flashen, nur nach Lesen.",
+      "8a": "Einen 7B+ flashen (Board oder Fels), weil du ihn richtig gelesen hast."
+     }
     },
     {
      "id": "tp-projekt",
@@ -694,7 +860,12 @@
        "sign_de": "Alle Einzelzüge gehen, der Durchstieg nie.",
        "fix_de": "Festlegen, mit welchem Fuß und welcher Griffstelle du in den Crux-Zug kommst."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Einen 7A in höchstens 3 Sessions durch Zerlegen schaffen.",
+      "7c": "Einen 7C in höchstens 6 Sessions.",
+      "8a": "Ein 8A-Projekt: alle Einzelzüge in der ersten Session gemacht, danach Teile verbunden."
+     }
     },
     {
      "id": "tp-versuche",
@@ -720,7 +891,12 @@
        "sign_de": "Zwei Versuche ohne Fortschritt und ohne neue Idee.",
        "fix_de": "Zum nächsten Boulder wechseln oder den harten Teil der Session beenden."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Eine Limit-Session mit festem Versuchslimit und 3–5 min Pausen durchziehen.",
+      "7c": "Am Projekt aufhören, sobald zwei Versuche schlechter werden – in 4 Sessions hintereinander eingehalten.",
+      "8a": "Vier Wochen Projekt mit Notiz pro Versuch (eine Änderung), die letzten Versuche sind so gut wie die ersten."
+     }
     }
    ]
   },
@@ -758,7 +934,12 @@
        "sign_de": "Bei unsicheren Zügen gibst du 80 % und hältst das für deine Grenze.",
        "fix_de": "Erst einsteigen, wenn du ehrlich sagen kannst: »Ich gehe bis zum Griff.«"
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Einen 6C-Zug mit Sturzrisiko ohne Zögern durchziehen.",
+      "7c": "Einen 7A-Dyno oder weiten Zug am Board im ersten ernsthaften Versuch voll durchziehen.",
+      "8a": "Im 7C-Projekt keinen Versuch aus Unsicherheit abbrechen – im Video keine Zögerpause vor der Crux."
+     }
     },
     {
      "id": "tp-sturz",
@@ -788,7 +969,12 @@
        "sign_de": "Die Angst ist riesig oder die Landung wirklich gefährlich.",
        "fix_de": "Absteigen ist dann die richtige Entscheidung, nicht mit Gewalt durchziehen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Fünf geübte Stürze aus 6C-Höhe: auf den Füßen landen, abrollen.",
+      "7c": "Vom Top des Boards und von einer hohen Platte kontrolliert abspringen und abrollen.",
+      "8a": "Einen hohen Fels-Ausstieg mit Spotter- und Pad-Plan ruhig klettern."
+     }
     },
     {
      "id": "tp-atmung",
@@ -814,7 +1000,12 @@
        "sign_de": "Nach ein paar Zügen hast du einen roten Kopf und hältst die Luft an.",
        "fix_de": "Kurzes Pressen nur für einen einzelnen Maximalzug, danach sofort weiteratmen."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "In einem 6C an jeder Ruhestelle bewusst ausatmen.",
+      "7c": "In einer 7A-Crux beim harten Zug kräftig ausatmen – im Video kein Luftanhalten.",
+      "8a": "Im 7C-Projekt an den Ruhepositionen ruhig weiteratmen, der Puls fällt dort."
+     }
     }
    ]
   },
@@ -852,7 +1043,12 @@
        "sign_de": "Spät in der Session rutschen Tritte, die vorher hielten.",
        "fix_de": "Die schwersten Fußzüge früh legen, solange Zehenkraft und Schuhkante frisch sind."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Am Fels vor dem ersten Versuch eines 6C alle Tritte gefunden und gebürstet.",
+      "7c": "Einen 7A am Fels in höchstens 2 Sessions, mit Fokus auf kleine Tritte.",
+      "8a": "Bei einem 7C am Fels die Fußsequenz vor dem ersten Versuch komplett geplant und markiert."
+     }
     },
     {
      "id": "tp-haut",
@@ -882,9 +1078,104 @@
        "sign_de": "Bei warmen, feuchten Bedingungen verheizt du Haut am Projekt.",
        "fix_de": "Dann andere Griffarten klettern und das Projekt für kühle Bedingungen aufheben."
       }
-     ]
+     ],
+     "stones": {
+      "7a": "Vier Wochen Hautroutine eingehalten: feilen, eincremen, aufhören bei dünner Haut.",
+      "7c": "Einen Felstag nach Bedingungen geplant (Uhrzeit, Sonnenseite), die Haut hält bis zum letzten Versuch.",
+      "8a": "Am Projekttag die besten Versuche im besten Bedingungsfenster, die Haut hält 3 oder mehr Top-Versuche."
+     }
     }
    ]
   }
- ]
+ ],
+ "phases": {
+  "malta": [
+   "tp-tritte",
+   "tp-arme",
+   "tp-huefte",
+   "tp-flagge",
+   "tp-highstep",
+   "tp-zugrichtung",
+   "tp-fuesse-ziehen",
+   "tp-slab-gewicht",
+   "tp-hueftefuehrt",
+   "tp-flow"
+  ],
+  "strength1": [
+   "tp-fuesse-ziehen",
+   "tp-hooks",
+   "tp-schulter",
+   "tp-griff",
+   "tp-kompression",
+   "tp-cutloose",
+   "tp-zugrichtung",
+   "tp-kneebar",
+   "tp-projekt",
+   "tp-versuche"
+  ],
+  "power1": [
+   "tp-schwung",
+   "tp-deadpoint",
+   "tp-dyno",
+   "tp-fusslos",
+   "tp-flow",
+   "tp-commit",
+   "tp-cutloose"
+  ],
+  "spring": [
+   "tp-lesen",
+   "tp-fels",
+   "tp-sturz"
+  ],
+  "strength2": [
+   "tp-kompression",
+   "tp-hooks",
+   "tp-griff",
+   "tp-fuesse-ziehen",
+   "tp-huefte",
+   "tp-tritte",
+   "tp-palming",
+   "tp-mantle",
+   "tp-hueftefuehrt",
+   "tp-lesen"
+  ],
+  "power2": [
+   "tp-fusslos",
+   "tp-deadpoint",
+   "tp-schwung",
+   "tp-dyno",
+   "tp-flow",
+   "tp-atmung",
+   "tp-commit",
+   "tp-versuche"
+  ],
+  "spec": [
+   "tp-fels",
+   "tp-lesen",
+   "tp-projekt",
+   "tp-tritte",
+   "tp-slab-gewicht",
+   "tp-mantle",
+   "tp-kneebar",
+   "tp-haut"
+  ],
+  "taper": [
+   "tp-projekt",
+   "tp-versuche",
+   "tp-commit",
+   "tp-atmung",
+   "tp-haut",
+   "tp-lesen"
+  ]
+ },
+ "phase_why": {
+  "malta": "Viel Volumen an leichten Bouldern – ideal, um Fußarbeit und Körperstellung so oft zu wiederholen, bis sie automatisch laufen.",
+  "strength1": "Statisches, kontrolliertes Klettern am Kilter: genau das, was Spannung, Hooks, Griff und Kompression brauchen.",
+  "power1": "Explosive Züge stehen im Plan – jetzt lernst du, Schwung aus dem Körper zu holen und ihn zu fangen.",
+  "spring": "Testwoche: Lesen, Fels und sicheres Fallen.",
+  "strength2": "Zweiter Kraftblock: Steilwand-Technik vertiefen und die Platten-/Fels-Grundlagen für den Herbst vorbereiten.",
+  "power2": "Kraftausdauer und Dynamik: fußlose Passagen, Rhythmus und Atmung unter Pump.",
+  "spec": "Fels und Projekt simulieren: Lesen, kleine Tritte, Ausstiege, Haut.",
+  "taper": "Kein neues Lernen mehr – Projekt-Taktik, Versuchsqualität und Kopf."
+ }
 }

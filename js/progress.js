@@ -98,7 +98,7 @@
     { k: 'board', label: 'Board', name: 'Board-Limit', tipp: 'Limit-Bouldern am Board (ab Phase 2): Kraft in harte Einzelzüge umsetzen.' },
     { k: 'cap', label: 'Kapazität', name: 'Kapazität', est: 1, tipp: 'Submax Circuits und Long Circuits – genau dafür ist der Malta-Block da.' },
     { k: 'mob', label: 'Mobility', name: 'Beweglichkeit', est: 1, tipp: 'Pancake- und Spagat-Stufen im Dehnblock am Ende der drei Trainingstage. Kurz und regelmäßig schlägt lang und selten.' },
-    { k: 'tech', label: 'Technik', name: 'Technik', est: 1, tipp: 'Beim Bouldern auf die zwei Punkte der Woche achten und sie danach ehrlich einschätzen.' }
+    { k: 'tech', label: 'Technik', name: 'Technik', est: 1, tipp: 'Die zwei Fokus-Punkte im Technik-Block lernen und am Board anwenden. Prüfsteine im Wissen-Tab abhaken, sobald sie sauber sitzen.' }
   ];
   function techShare() {
     if (window.TT) return TT.share();
@@ -115,7 +115,9 @@
     if (inp.cap != null) v.cap = Math.min(14, inp.cap + 3);
     const mob = [[inp.pancake, PANCAKE], [inp.split, SPLIT], [inp.fold, FOLD]].filter(x => x[0] != null).map(x => x[0] / (x[1].length - 1));
     if (mob.length) v.mob = 2 + 10 * mob.reduce((a, b) => a + b, 0) / mob.length;
-    const ts = techShare(); if (ts.rated >= 8) v.tech = 2 + 10 * (ts.avg - 1) / 3;   // Ø deiner eingeschätzten Technik-Punkte: neu = V2 … automatisch = V12
+    const ts = techShare();
+    if (ts.s != null) { if (ts.ticked >= 5) v.tech = ts.s < 1 ? 2 + 4 * ts.s : ts.s < 2 ? 6 + 3 * (ts.s - 1) : 9 + 2 * (ts.s - 2); }   // Technik-Niveau aus den Prüfsteinen: 7A = V6, 7C = V9, 8A = V11
+    else if (ts.rated >= 8) v.tech = 2 + 10 * (ts.avg - 1) / 3;
     Object.keys(v).forEach(k => { v[k] = Math.max(0, Math.min(14, Math.round(v[k] * 10) / 10)); });
     return { v, raw };
   }
@@ -166,7 +168,7 @@
       <p class="hint">4× in Folge: derselbe Boulder, je 1 min Pause dazwischen.</p>
       <span class="eyebrow">Beweglichkeit</span>
       ${field('Pancake (Grätsche, Vorbeuge)', stageSelect('pancake', i.pancake, PANCAKE))}${field('Mittelspagat', stageSelect('split', i.split, SPLIT))}${field('Vorbeuge im Stehen, Knie gestreckt', stageSelect('fold', i.fold, FOLD))}
-      <span class="eyebrow">Technik</span><p class="hint">Kommt automatisch aus deinen Einschätzungen im Wissen-Tab: ${ts.rated} von ${ts.total} Skills bewertet${ts.rated < 8 ? ' – ab 8 erscheint die Achse' : ''}.</p>
+      <span class="eyebrow">Technik</span><p class="hint">${ts.s != null ? `Kommt automatisch aus deinen Prüfsteinen im Wissen-Tab: ${ts.ticked} abgehakt, Niveau ${e(ts.label)}${ts.ticked < 5 ? ' – ab 5 erscheint die Achse' : ''}.` : `Kommt automatisch aus deinen Einschätzungen im Wissen-Tab: ${ts.rated} von ${ts.total} Skills bewertet${ts.rated < 8 ? ' – ab 8 erscheint die Achse' : ''}.`}</p>
       <button class="btn btn-primary btn-block" data-act="test-save">Speichern</button></div>`, { tall: true });
   };
   A['test-save'] = (el) => {
@@ -206,7 +208,8 @@
     [4, 8, 16].forEach(n => add(n + ' Wochen im ACWR-Sweet-Spot', f.sweet, n));
     add('Standort bestimmt', S().tests.length, 1); add('Standort zum zweiten Mal bestimmt', S().tests.length, 2);
     GOALS.forEach(g => { const c = cur(g.id); if (c) add(g.name_de, c.done ? c.total : c.n - 1, c.total, 'Stufen'); });
-    const ts = techShare(); add('10 Technik-Punkte eingeschätzt', ts.rated, 10); add('10 Technik-Punkte sitzen sicher', ts.sure != null ? ts.sure : LIB.skills.filter(s => (S().skillLevels[s.id] || 0) >= 3).length, 10);
+    const ts = techShare();
+    if (ts.s != null) { add('Erster Prüfstein abgehakt', ts.ticked, 1); add('10 Prüfsteine abgehakt', ts.ticked, 10); add('Alle Punkte auf 7A', ts.n7a, ts.total); add('Alle Punkte auf 7C', ts.n7c, ts.total); add('Alle Punkte auf 8A', ts.n8a, ts.total); }
     [10, 30].forEach(n => add(n + ' Mobility-Einheiten', f.mob, n));
     return m;
   }
@@ -384,9 +387,9 @@
   // ============================ CLIMBING IQ & FLEX ============================
   // Zwei Leisten: Technik (Kennenlernen → Anwenden) und Beweglichkeit. Antippen zeigt die Details.
   function iqVal() {
-    const ts = techShare(), sum = ts.avg * ts.rated;
+    const ts = techShare();
     const techDays = S().sessions.filter(x => x.bt && Object.values(x.bt).some(t => /^Technik/.test(t))).length;
-    return { iq: Math.round(sum / (4 * ts.total) * 100), known: ts.rated, sure: ts.sure || 0, total: ts.total, days: techDays };
+    return Object.assign({ days: techDays }, ts);
   }
   function flexVal() {
     if (!window.Flex || !Flex.progress) return null;
@@ -397,15 +400,15 @@
     const q = iqVal(), f = flexVal();
     const bar = (act, name, val, unit, sub) => `<button class="skillbar" data-act="${act}"><span class="sb-top"><b>${name}</b><span><strong>${val}</strong>${unit}</span></span><span class="pbar pbar-lg"><i style="width:${Math.max(2, Math.min(100, val))}%"></i></span><em>${sub}</em></button>`;
     return `<article class="card skillbars">
-      ${bar('iq-open', 'Climbing IQ', q.iq, ' / 100', `${q.known} von ${q.total} Technik-Punkten kennengelernt · ${q.sure} sitzen · ${q.days} Technik-Einheiten`)}
+      <button class="skillbar" data-act="iq-open"><span class="sb-top"><b>Technik-Niveau</b><span><strong>${e(q.label)}</strong></span></span><span class="pbar pbar-lg"><i style="width:${Math.max(2, q.pct)}%"></i></span><em>${q.ticked} ${q.ticked === 1 ? 'Prüfstein' : 'Prüfsteine'} · ${q.n7a}/${q.total} Punkte auf 7A · ${q.n7c} auf 7C · ${q.days} Technik-Einheiten</em></button>
       ${f ? bar('flexbar-open', 'Flex', f.v, ' %', `Pancake ${f.pa.n ? 'Stufe ' + f.pa.n + '/' + f.pa.total : ''}${f.pa.last != null ? ' · ' + String(f.pa.last).replace('.', ',') + ' cm' : ''} · Mittelspagat ${f.sp.n ? 'Stufe ' + f.sp.n + '/' + f.sp.total : ''}${f.sp.last != null ? ' · ' + String(f.sp.last).replace('.', ',') + ' cm' : ''}`) : ''}
     </article>`;
   }
   A['iq-open'] = () => {
     const q = iqVal(), themes = window.TT ? TT.themeStats() : [];
-    sheet('Climbing IQ', `<p class="lead"><b>${q.iq} / 100</b> · ${q.known} von ${q.total} Punkten kennengelernt, ${q.sure} sitzen sicher oder automatisch.</p>
-      ${themes.map(x => `<div class="th-row" data-act="tt-open" data-id="${e(x.t)}"><span>${e(x.name)}</span><span class="pbar"><i style="width:${Math.round(x.avg / 4 * 100)}%"></i></span><em>${x.rated}/${x.n}</em></div>`).join('')}
-      <p class="hint">So wächst der Wert: Jeder der ${q.total} Punkte zählt von Neu (1) über Bewusst (2) und Sicher (3) bis Automatisch (4). 100 heißt: alles sitzt automatisch. Tippe ein Thema an und schätze nach einer Technik-Einheit ehrlich ein, was du angewendet hast.</p>`, { tall: true });
+    sheet('Technik-Niveau', `<p class="lead"><b>${e(q.label)}</b> · ${q.ticked} Prüfsteine abgehakt · ${q.n7a} von ${q.total} Punkten auf 7A, ${q.n7c} auf 7C, ${q.n8a} auf 8A.</p>
+      ${themes.map(x => `<div class="th-row" data-act="tt-open" data-id="${e(x.t)}"><span>${e(x.name)}</span><span class="pbar"><i style="width:${Math.round(x.s / 3 * 100)}%"></i></span><em>${x.done}/${3 * x.n}</em></div>`).join('')}
+      <p class="hint">So wächst der Wert: Jeder der ${q.total} Punkte hat drei Prüfsteine (7A, 7C, 8A), die der Reihe nach zählen. Das Niveau ist der Schnitt über alle Punkte: alle auf 7A heißt 7A, alle auf 7C heißt 7C. Tippe ein Thema an und hak ab, was du sauber geschafft hast.</p>`, { tall: true });
   };
   A['flexbar-open'] = () => { if (window.Flex) sheet('Flex', `<p class="lead">Ziel: voller Pancake und Mittelspagat. Der Balken zeigt den Weg je Ziel – erreichte Stufen oder, sobald du misst, die Zentimeter bis zum Boden. Das Weitere zählt.</p>${Flex.card()}`, { tall: true }); };
 

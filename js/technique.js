@@ -13,6 +13,9 @@
   const order = () => ORDER.length ? ORDER : P.map(p => p.id);
   function ofWeek(w) {
     const o = order(); if (!w || !o.length) return null;
+    // Folgt dem Technik-Fokus: das Prinzip hinter den beiden Punkten, sonst die feste Reihenfolge
+    const f = window.TT && TT.focus ? TT.focus(w) : null;
+    if (f) { const hit = o.map(byId).find(p => f.points.some(q => q.skills.some(id => (p.skills || []).indexOf(id) >= 0))); if (hit) return hit; }
     const k = Math.round(D.diff(w.monday, Plan.layout()[0].start) / 7);
     return byId(o[((k % o.length) + o.length) % o.length]);
   }
@@ -140,5 +143,14 @@
       <a class="video-link" href="https://www.instagram.com/boogipark_climber/" target="_blank" rel="noopener">Profil @boogipark_climber in Instagram öffnen ↗</a>`, { tall: true });
   };
 
-  window.Tech = { list: P, ofWeek, forSkill, listHTML, weekRow, blockExtra, skillLinks, tipsSection, tipsFor, igForTheme, igCard };
+  // Hinweise zu einem Technik-Punkt (Videos und Reels über seine Skills): die 3 wichtigsten offen, der Rest eingeklappt
+  function pointTips(p) {
+    const seen = {}, ts = [];
+    p.skills.forEach(id => tipsFor('skills', id).forEach(t => { if (!seen[t.id]) { seen[t.id] = 1; ts.push(t); } }));
+    if (!ts.length) return '';
+    ts.sort((a, b) => rank(b) - rank(a));
+    const first = ts.slice(0, 3), rest = ts.slice(3, 15);
+    return `<h4 class="tt-h">Hinweise aus Videos (${ts.length})</h4>${first.map(t => tipHTML(t, true)).join('')}${rest.length ? det(`Weitere ${rest.length}`, rest.map(t => tipHTML(t, true)).join('')) : ''}`;
+  }
+  window.Tech = { list: P, ofWeek, forSkill, listHTML, weekRow, blockExtra, skillLinks, tipsSection, tipsFor, pointTips, igForTheme, igCard };
 })();

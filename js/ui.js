@@ -116,6 +116,8 @@
   }
   function skillOfWeek(w) {
     if (!w) return null;
+    // Technik-Fokus des Blocks: der erste Skill des ersten Punkts (für Ziel-Beispiele und Verweise)
+    if (window.TT && TT.focus) { const f = TT.focus(w), sk = f && f.points[0].skills.map(id => find(id)).find(Boolean); if (sk) return sk.item; }
     const ov = S().skillOverride[w.monday];
     if (ov && find(ov)) return find(ov).item;
     const pool = skillPool(w);
@@ -166,7 +168,9 @@
     }
     if (b.t === 'flex' && window.Flex) { lines = live ? Flex.lines(b, dt).slice(0, 1) : Flex.lines(b, dt); extra += live ? Flex.live(b) : Flex.link(); }   // live: jede Übung als Karte mit Video statt als Zeile
     // Technik-Block: Thema der Woche mit zwei Punkten, worauf du beim Bouldern achtest
-    if (b.t === 'tech' && window.TT) { const tl = TT.blockLines(Plan.weekAt(dt)); if (tl) { lines = [lines[0]].concat(tl.lines); extra += `<button class="link-row" data-act="tt-open" data-id="${e(tl.theme.id)}"><span>${e(tl.theme.name_de)}: alle Punkte</span><span>›</span></button>`; } }
+    if (b.t === 'tech' && window.TT) { const tw = Plan.weekAt(dt), tl = TT.blockLines(tw); if (tl) { lines = [lines[0]].concat(tl.lines); extra += `<button class="link-row" data-act="tf-open" data-mon="${tw.monday}"><span>Prüfsteine, Fehler und Videos</span><span>›</span></button>`; } }
+    // Board-Blöcke: den Technik-Fokus auch am Limit anwenden
+    if (b.t === 'board' && window.TT) { const bl = TT.boardLine(Plan.weekAt(dt)); if (bl) lines = lines.concat(bl); }
     // Übung aus dem Block heraus öffnen: die Zeilen des Blocks gehen mit, damit oben „Heute laut Plan“ steht
     const planRef = () => { const k = 'p' + (++planRefN); planRefs[k] = { title: b.title, lines: () => lines.map(l => gfill(l, dt)) }; return k; };   // liest die Zeilen erst beim Öffnen, inkl. Tagesziel in kg
     if (ex && !(b.t === 'goal' && window.Goals && Goals.cur(b.goal))) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex)}" data-ref="${planRef()}"><span>${e(ex.item.name_de)}</span><span>Cues & Video ›</span></button>`;
