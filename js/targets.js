@@ -76,15 +76,19 @@
   const isSec = (h) => !!h && h.title === (window.Plan && Plan.SECOND_HANG);
   const lastLog = (grip) => S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1).map(s => (s.hangs || []).find(h => h.grip === grip && !isSec(h))).find(Boolean) || null;
   const lastMain = (grip) => { const ss = S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1); for (const s of ss) { const h = (s.hangs || []).find(x => x.grip === grip && !isSec(x) && !x.band); if (h) return { h, date: s.date }; } return null; };
-  // Freitag: Montags-Last dieser Woche (oder der Vorschlag für den Montag) minus 5 kg, RPE 7, keine eigene Steigerung
+  // Freitag: Montags-Last dieser Woche (oder der Vorschlag für den Montag) minus einem Abstand, RPE 7, keine eigene Steigerung.
+  // Der Abstand richtet sich nach dem letzten Freitag: RPE 6 oder leichter → 2,5 kg, RPE 7 → 5 kg, RPE 8 oder mehr → 7,5 kg
+  const lastSec = (grip, date) => { const ss = S().sessions.filter(s => s.date < date).sort((x, y) => x.date < y.date ? 1 : -1); for (const s of ss) { const h = (s.hangs || []).find(x => x.grip === grip && isSec(x) && x.rpe); if (h) return h; } return null; };
   function second(h, date) {
     const fg = Adapt.finger(date).v, m = lastMain(h.grip), thisWeek = m && D.monday(m.date) === D.monday(date) && m.date <= date;
     const base = thisWeek ? m.h.kg : (next(Object.assign({}, h, { sec: false, hold: false, target: 8 }), date) || {}).kg;
     if (base == null) return null;
-    const kg = snap(base - 5, h.step || 1.25);
+    const ls = lastSec(h.grip, date), gap = !ls ? 5 : ls.rpe <= 6 && fg <= 1 ? 2.5 : ls.rpe >= 8 ? 7.5 : 5;
+    const why = !ls ? '' : ` (letzter Freitag RPE ${ls.rpe}${gap < 5 ? ' – heute näher an den Montag' : gap > 5 ? ' – heute mehr Abstand' : ''})`;
+    const kg = snap(base - gap, h.step || 1.25), gt = kgs(gap);
     if (fg >= 2) return { kg, skip: true, text: `Finger ${fg}/10 – die zweite Einheit heute auslassen.` };
     if (thisWeek && m.h.rpe >= 9) return { kg, skip: true, text: `Montag lag bei RPE ${m.h.rpe} – die zweite Einheit heute auslassen.` };
-    return { kg, text: thisWeek ? `Montag ${base >= 0 ? '+' : ''}${kgs(base)} kg, heute 5 kg weniger, RPE 7.` : 'Montags-Last minus 5 kg, RPE 7.' };
+    return { kg, text: thisWeek ? `Montag ${base >= 0 ? '+' : ''}${kgs(base)} kg, heute ${gt} kg weniger${why}, RPE 7.` : `Montags-Last minus ${gt} kg${why}, RPE 7.` };
   }
   const bw = () => S().profile.bodyweight || null;
   function estimate(h, date) {   // Griffe ohne eigenen Eintrag: Startwert aus der Half-Crimp-Last ableiten
@@ -117,7 +121,7 @@
   function line(b, date) {
     const h = b.hang; if (!h || !window.Adapt) return null;
     const today = D.today(); date = date || today; if (date < today) return null;
-    if (h.sec) { if (D.diff(date, today) > 6) return 'Last: etwa 5 kg unter deiner Montags-Last dieser Woche, RPE 7.'; const sc = second(h, date); if (!sc) return null; return sc.skip ? `Heute auslassen – ${sc.text}` : `Ziel heute: ${sc.kg >= 0 ? '+' : ''}${kgs(sc.kg)} kg – ${sc.text}`; }
+    if (h.sec) { if (D.diff(date, today) > 6) return 'Last: 2,5–7,5 kg unter deiner Montags-Last dieser Woche, je nachdem wie sich der letzte Freitag angefühlt hat. Ziel RPE 7.'; const sc = second(h, date); if (!sc) return null; return sc.skip ? `Heute auslassen – ${sc.text}` : `Ziel heute: ${sc.kg >= 0 ? '+' : ''}${kgs(sc.kg)} kg – ${sc.text}`; }
     let now = next(h, today); if (!now) return null;
     if (h.test) return now.prev ? `Test: Deine letzte Trainingslast war ${(now.prev.kg >= 0 ? '+' : '') + kgs(now.prev.kg)} kg bei RPE ${now.prev.rpe}. Arbeite dich in drei Versuchen darüber hinaus.` : null;
     if (now.band) return `Ziel heute: Band – ${now.text}`;
