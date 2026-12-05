@@ -159,7 +159,8 @@
   }
   function itemHTML(it, open) {
     const x = it.ex, t = x && x.timer, src = it.step ? null : x.src;
-    const cl = it.step ? clipHTML(it.step, 'clip-sm') : clip(src, 'clip-sm');
+    // Eigenes Video der Übung (Stay Flexy) vor dem Video der Ziel-Stufe
+    const cl = x && x.clip ? clipHTML(x, 'clip-sm') : it.step ? clipHTML(it.step, 'clip-sm') : clip(src, 'clip-sm');
     return `<div class="drill fx-item"><span class="eyebrow">${e(it.role)} · ${it.min} min</span><b>${e(it.name)}</b>
       ${it.why ? `<p><span class="tag">Engpass</span> ${e(it.why)}</p>` : ''}<p><span class="tag">Dosis</span> ${e(it.dose || '')}</p>
       ${it.crit ? `<p><span class="tag">Nächste Stufe, wenn</span> ${e(it.crit)}</p>` : ''}${it.lt && x && x.kind_de === 'Anspannen-Entspannen' ? '<p class="hint">Heute nur locker halten – die Schritte mit Anspannen lässt du weg.</p>' : ''}${cl}
@@ -224,7 +225,7 @@
   A['flex-open'] = (el) => open(el && el.dataset ? el.dataset.mode : null);
   A['flex-ex'] = (el) => {
     const x = exOf(el.dataset.id); if (!x) return;
-    sheet(x.name_de, `<p class="meta">${e(x.kind_de)}</p><p class="lead">${e(x.why_de)}</p>${clip(x.src)}
+    sheet(x.name_de, `<p class="meta">${e(x.kind_de)}</p><p class="lead">${e(x.why_de)}</p>${x.clip ? clipHTML(x) : clip(x.src)}
       <h4 class="sec-h">So geht’s</h4>${ol(x.steps_de)}
       <p><span class="tag">Hier spürst du es</span> ${e(x.feel_de || '')}</p><p><span class="tag">Zurück, wenn</span> ${e(x.stop_de || '')}</p>
       <h4 class="sec-h">Dosis</h4><ul class="points"><li>Nach dem Training: ${e(x.dose_de)}</li><li>Leichte Version (Entlastungswoche): ${e(x.light_de)}</li></ul>
