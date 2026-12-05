@@ -197,13 +197,15 @@
   "needs_sound": false
  },
  "warmup-finger-ladder": {
-  "video": "Vkf8-BF56gw",
-  "start_s": 11,
-  "end_s": 37,
-  "confidence": "medium",
-  "note": "Instagram-style montage with captions: finger curls (0:11), squeeze (0:15), extensor band (0:19), no hangs (0:23), bodyweight hangs (0:28), floor traversing (0:33-0:37); pick-ups/other tools after 0:38 excluded. Captions give progression; no transcript.",
-  "replaced": false,
-  "needs_sound": false
+  "video": "I_-YapmymjA",
+  "start_s": 845,
+  "end_s": 897,
+  "confidence": "high",
+  "note": "Hooper's Beta Block-Pulls-Guide, Abschnitt Form: einhändiger No-Hang am Block, Füße am Boden, Technikpunkte eingeblendet (2026-12-05 ersetzt; vorher Lattice-Short mit Hängen bei Füßen am Boden statt No-Hangs).",
+  "replaced": true,
+  "title": "How to Train Finger Strength for Climbing [Block Pulls Guide]",
+  "channel": "Hooper's Beta",
+  "needs_sound": true
  },
  "warmup-open-hip-wall-drill": {
   "video": "MSaI-rBJgFA",

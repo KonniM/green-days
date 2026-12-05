@@ -799,10 +799,10 @@
         "setRest": 30
       },
       "video": {
-        "url": "https://www.youtube.com/watch?v=Vkf8-BF56gw",
-        "title": "Climbing Finger Warm-up",
-        "channel": "Lattice Training",
-        "start_s": 23
+        "url": "https://www.youtube.com/watch?v=I_-YapmymjA&t=845s",
+        "title": "How to Train Finger Strength for Climbing [Block Pulls Guide]",
+        "channel": "Hooper's Beta",
+        "start_s": 845
       },
       "sources": [
         "https://www.youtube.com/watch?v=Veppe-SARoc",
@@ -810,9 +810,10 @@
         "https://latticetraining.com/blog/the-fastest-and-best-way-to-warm-up-for-climbing"
       ],
       "clip": {
-        "v": "Vkf8-BF56gw",
-        "s": 23,
-        "e": 37
+        "v": "I_-YapmymjA",
+        "s": 845,
+        "e": 897,
+        "snd": 1
       }
     },
     {
