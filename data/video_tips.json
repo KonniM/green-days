@@ -12215,6 +12215,135 @@
      "step": "tp-lesen:2"
     }
    ]
+  },
+  "-AJKB0XidWc": {
+   "title": "Climbing Movement: 14. Posturing | Climbing Tech Tips",
+   "channel": "Climbing Tech Tips",
+   "name_de": "Climbing Movement: 14. Posturing | Climbing Tech Tips",
+   "summary_de": "",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Kurz weg von der Wand, um die Tritte zu sehen",
+     "do_de": "Um einen tiefen Tritt anzusteuern, musst du ihn erst sehen: Lass die Schultern kurz hängen, schieb die Hüfte von der Wand weg, senk die Fersen und schau nach unten. Danach gehst du wieder in die Grundposition mit Hüfte nah an der Wand, bevor du zum nächsten Griff greifst.",
+     "why_de": "Mit der Hüfte direkt an der Wand verdeckt dein Körper die Tritte unter dir.",
+     "check_de": "Du siehst den Tritt, bevor der Fuß hingeht, und setzt ihn beim ersten Versuch genau.",
+     "mistake_de": "Nach dem Schauen in der weggelehnten Haltung bleiben, statt die Hüfte wieder an die Wand zu bringen.",
+     "context": "vertical",
+     "level": "basis",
+     "start_s": 125,
+     "end_s": 158,
+     "skills": [
+      "praezise-leise-tritte",
+      "kantenwahl-und-zehendruck"
+     ],
+     "principles": [],
+     "step": "tp-tritte:2"
+    }
+   ]
+  },
+  "QrhHE1yBeDk": {
+   "title": "Barn Door Physics & Climbing Techniques🚪Analytic Bouldering",
+   "channel": "Mani the Monkey",
+   "name_de": "Barn Door Physics & Climbing Techniques🚪Analytic Bouldering",
+   "summary_de": "",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Fuß unter die Haltehand: Drehachse steil machen",
+     "do_de": "Haltehand und Fuß derselben Seite bilden die Achse, um die du aufdrehst. Setz den Fuß so, dass er möglichst senkrecht unter der Haltehand steht – im Vergleich nebeneinander hält die steilere Achse, die schräge dreht auf.",
+     "why_de": "Je senkrechter die Linie Hand–Fuß, desto kleiner die Kraft, die dich von der Wand aufklappt.",
+     "check_de": "Du kannst den anderen Fuß lösen und weitersteigen, ohne dass der Körper aufdreht.",
+     "mistake_de": "Den Fuß weit seitlich setzen, sodass die Achse schräg liegt und du beim Weitersteigen aufklappst.",
+     "context": "vertical",
+     "level": "fortgeschritten",
+     "start_s": 204,
+     "end_s": 262,
+     "skills": [
+      "hueftposition-offen-geschlossen",
+      "drop-knee"
+     ],
+     "principles": [],
+     "step": "tp-huefte:3"
+    }
+   ]
+  },
+  "uW7f2D7XlDU": {
+   "title": "Boulder-Basics: Eindrehen",
+   "channel": "Grundkurs Bouldern",
+   "name_de": "Boulder-Basics: Eindrehen",
+   "summary_de": "",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Frontal bleiben, wenn Eindrehen Extra-Züge kostet",
+     "do_de": "Am selben Boulder nebeneinander: eingedreht wäre möglich, aber frontal bleibst du stehen, schiebst dich auf den Tritt und gehst weiter. Eingedreht müsstest du den Körper von rechts nach links wechseln und die Füße umsetzen.",
+     "why_de": "Jedes Ein- und Zurückdrehen kostet Fußwechsel und Zeit an der Wand; frontal sparst du diese Züge.",
+     "check_de": "Du kommst mit weniger Fußumsetzen durch die Stelle und hängst kürzer an der Wand.",
+     "mistake_de": "Aus Gewohnheit jeden Zug eindrehen, obwohl der nächste Zug zur anderen Seite geht.",
+     "context": "vertical",
+     "level": "fortgeschritten",
+     "start_s": 436,
+     "end_s": 468,
+     "skills": [
+      "hueftposition-offen-geschlossen",
+      "drop-knee"
+     ],
+     "principles": [],
+     "step": "tp-huefte:4"
+    }
+   ]
+  },
+  "O2SZzi2E94s": {
+   "title": "End Hesitation in Your Climbing: Committing Moves Drill",
+   "channel": "Paradigm Climbing",
+   "name_de": "End Hesitation in Your Climbing: Committing Moves Drill",
+   "summary_de": "",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "Ein festes Mantra, dann voll los",
+     "do_de": "Wähl einen kurzen Satz wie „come here“ und sag ihn vor jedem Versuch an einem harten Zug, mit denselben Worten im selben Moment. Direkt danach legst du dich voll fest, ohne Abbruch mitten im Zug.",
+     "why_de": "Das feste Wort ersetzt das Nachdenken und nimmt dir die Entscheidung ab, ob du jetzt gehst.",
+     "check_de": "Nach dem Wort startet der Zug ohne Pause.",
+     "mistake_de": "Zögern nach dem Wort – dann ist der Satz zu lang oder wechselt; kürzer machen und gleich lassen.",
+     "context": "all",
+     "level": "fortgeschritten",
+     "start_s": 51,
+     "end_s": 90,
+     "skills": [
+      "klettern-mit-intention",
+      "commitment-drill"
+     ],
+     "principles": [],
+     "step": "tp-commit:2"
+    }
+   ]
+  },
+  "8AF4ElgRCrI": {
+   "title": "What Climbing Actually Does to Your Fingertips",
+   "channel": "TakeASecondLook",
+   "name_de": "What Climbing Actually Does to Your Fingertips",
+   "summary_de": "",
+   "topic": "technik",
+   "tips": [
+    {
+     "title_de": "Warum Kuppen rosa und glatt werden",
+     "do_de": "Achte auf rosa Kuppen und glatte Fingerabdrücke: Dann ist die äußere Hautschicht abgerieben und darunter schimmert lebende Haut durch. Schweiß verstärkt den Abrieb, Pause lässt die Schicht nachwachsen.",
+     "why_de": "Jeder Zug schabt mit harten Körnern am Griff ein paar Zellen der äußeren Hornschicht ab, bis sie dünn ist.",
+     "check_de": "Deine Fingerabdrücke sind noch sichtbar und die Kuppe ist nicht rosa.",
+     "mistake_de": "Mit feuchter, verschwitzter Haut weiterziehen – weiche Haut nutzt sich schneller ab.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 0,
+     "end_s": 39,
+     "skills": [
+      "haut-und-conditions"
+     ],
+     "principles": [],
+     "step": "tp-haut:1"
+    }
+   ]
   }
  },
  "notes": {
