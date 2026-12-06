@@ -49,7 +49,7 @@
       ${t.why_de ? `<p><span class="tag">Warum</span> ${e(t.why_de)}</p>` : ''}${t.check_de ? `<p><span class="tag">Prüfen</span> ${e(t.check_de)}</p>` : ''}
       ${t.mistake_de ? `<p><span class="tag">Fehler</span> ${e(t.mistake_de)}</p>` : ''}${t.drill_de ? `<p><span class="tag">Übung</span> ${e(t.drill_de)}</p>` : ''}
       ${t.ig ? igHTML(t) : UI.clipHTML({ clip: { v: t.video, s: t.start_s, e: t.end_s, snd: 1 } }, 'clip-sm')}
-      ${noSource ? '' : `<button class="link-row" data-act="guide-open" data-id="${e(t.guide || t.video)}"><span>${e(g.channel || '')}: ${e(g.name_de || g.title || '')}</span><span>${t.ig ? 'alle Tipps zum Thema' : 'ganze Lektion'} ›</span></button>`}</div>`;
+      ${noSource || window.TT ? '' : `<button class="link-row" data-act="guide-open" data-id="${e(t.guide || t.video)}"><span>${e(g.channel || '')}: ${e(g.name_de || g.title || '')}</span><span>${t.ig ? 'alle Tipps zum Thema' : 'ganze Lektion'} ›</span></button>`}</div>`;
   }
   function tipsSection(kind, id) {
     const ts = tipsFor(kind, id); if (!ts.length) return '';
@@ -100,7 +100,7 @@
       ${det('Stufe 3 – Feinheiten auf Elite-Niveau', list(p.elite_de, 'cues'), true)}
       ${det(`Wenn es schiefgeht (${(p.faults || []).length})`, (p.faults || []).map(f => `<div class="drill"><b>${e(f.sign_de)}</b><p><span class="tag">Ursache</span> ${e(f.cause_de)}</p><p><span class="tag">Ändern</span> ${e(f.fix_de)}</p></div>`).join(''))}
       ${det(`Übungen (${(p.drills || []).length})`, (p.drills || []).map(d => `<div class="drill"><b>${e(d.name_de)}</b><p>${e(d.how_de)}</p>${d.focus_de ? `<p><span class="tag">Fokus</span> ${e(d.focus_de)}</p>` : ''}<span class="meta">${e(d.dose_de || '')}</span></div>`).join(''))}
-      ${tipsSection('principles', p.id)}
+      ${window.TT ? '' : tipsSection('principles', p.id)}
       ${skills.length ? `<h4 class="sec-h">Techniken, die darauf aufbauen</h4>${skills.map(s => `<button class="link-row" data-act="lib-open" data-id="${e(s.item.id)}"><span>${e(s.item.name_de)}</span><span>›</span></button>`).join('')}` : ''}
       ${det('Wie belastbar ist das?', `<p>${e(p.evidence_de || '')}</p>${(p.sources || []).length ? `<p class="src">Quellen: ${p.sources.map(u => `<a href="${e(u)}" target="_blank" rel="noopener">${e(host(u))}</a>`).join(' · ')}</p>` : ''}`)}`;
   }
@@ -118,39 +118,31 @@
   }
   const skillLinks = (id) => { const ps = forSkill(id); return ps.length ? `<h4 class="sec-h">Dahinter steht</h4>${ps.map(p => row(p)).join('')}` : ''; };
 
-  // ---------- Tipps von @boogipark_climber (Instagram) in den 7 Technik-Themen ----------
-  const IG = VT.tips.filter(t => t.ig);
-  const TOPIC_THEME = { fuss: 'foundations', koerper: 'foundations', technik: 'foundations', board: 'tension', griff: 'tension', dynamik: 'dynamic', taktik: 'tactics' };
-  const topicOf = (t) => (guideOf[t.guide] || {}).topic || 'technik';
-  function themeOfTip(t) {
-    const p = window.TT && t.skills.map(TT.pointOfSkill).find(Boolean);
-    return p ? p.theme : TOPIC_THEME[topicOf(t)] || null;
-  }
-  // Im Thema: eingeklappt, die für Board/steil und die feineren Hinweise zuerst
-  function igForTheme(id) {
-    const ts = IG.filter(t => themeOfTip(t) === id).sort((a, b) => rank(b) - rank(a)); if (!ts.length) return '';
-    return det(`Tipps von @boogipark_climber (${ts.length})`, `<p class="hint">Aus seinen Instagram-Reels, auf Deutsch zusammengefasst. Zu jedem Tipp gibt es den Reel.</p>${ts.map(t => tipHTML(t, true)).join('')}`);
-  }
-  // Eigene Karte im Wissen-Tab: alle Tipps nach Thema, auch Training und Verletzungen
-  function igCard() {
-    if (!IG.length) return '';
-    return `<button class="lib-card" data-act="ig-all"><span class="lib-main"><b>Tipps von @boogipark_climber</b><em>${IG.length} Hinweise aus ${VT.igPosts || ''} Instagram-Reels: Technik, Griffe, Training, Verletzungen</em></span><span class="lib-side"><span class="vid">▶</span></span></button>`;
-  }
-  A['ig-all'] = () => {
-    const groups = {}; IG.forEach(t => { (groups[topicOf(t)] = groups[topicOf(t)] || []).push(t); });
-    sheet('Tipps von @boogipark_climber', `<p class="lead">Der koreanische Boulderer Boogipark erklärt in kurzen Reels einzelne Züge, Griffe, Training und Pflege. Hier sind seine Hinweise auf Deutsch zusammengefasst, jeweils mit dem Reel.</p>
-      ${Object.keys(TOPICS).filter(k => groups[k]).map(k => det(`${TOPICS[k]} (${groups[k].length})`, groups[k].sort((a, b) => rank(b) - rank(a)).map(t => tipHTML(t, true)).join(''))).join('')}
-      <a class="video-link" href="https://www.instagram.com/boogipark_climber/" target="_blank" rel="noopener">Profil @boogipark_climber in Instagram öffnen ↗</a>`, { tall: true });
-  };
+  // ---------- Bausteine für die Teil-Schritte (TT): Clip, Notizen, weitere Videos ----------
+  const tip = (id) => (id && tipById[id]) || null;
+  const srcOf = (t) => { const g = guideOf[t.guide || t.video] || {}; return t.ig ? '@boogipark_climber' : (g.channel || ''); };
+  // Nur das Video: YouTube-Ausschnitt oder (bei Reels) der Knopf, der das ganze Reel lädt
+  const tipMedia = (t) => t ? (t.ig ? igHTML(t) : UI.clipHTML({ clip: { v: t.video, s: t.start_s, e: t.end_s, snd: 1 } }, 'clip-sm')) : '';
+  // Was im Video gesagt wird, kurz: Warum, Prüfen, Fehler
+  const tipNotes = (t) => t ? `${t.why_de ? `<p><span class="tag">Warum</span> ${e(t.why_de)}</p>` : ''}${t.check_de ? `<p><span class="tag">Prüfen</span> ${e(t.check_de)}</p>` : ''}${t.mistake_de ? `<p><span class="tag">Fehler</span> ${e(t.mistake_de)}</p>` : ''}<p class="tt-src">Video: ${e(srcOf(t))}</p>` : '';
 
-  // Hinweise zu einem Technik-Punkt (Videos und Reels über seine Skills): die 3 wichtigsten offen, der Rest eingeklappt
-  function pointTips(p) {
-    const seen = {}, ts = [];
-    p.skills.forEach(id => tipsFor('skills', id).forEach(t => { if (!seen[t.id]) { seen[t.id] = 1; ts.push(t); } }));
-    if (!ts.length) return '';
-    ts.sort((a, b) => rank(b) - rank(a));
-    const first = ts.slice(0, 3), rest = ts.slice(3, 15);
-    return `<h4 class="tt-h">Hinweise aus Videos (${ts.length})</h4>${first.map(t => tipHTML(t, true)).join('')}${rest.length ? det(`Weitere ${rest.length}`, rest.map(t => tipHTML(t, true)).join('')) : ''}`;
+  // ---------- Reels zu Training und Verletzungen: Karte im Wissen-Tab (Prinzipien) und im Physio-Tab ----------
+  const IG = VT.tips.filter(t => t.ig);
+  const topicOf = (t) => (guideOf[t.guide] || {}).topic || 'technik';
+  const REEL_TOPIC = { training: ['Training & Aufwärmen', 'Kurze Hinweise aus Instagram-Reels von @boogipark_climber zu Aufwärmen, Kraft und Trainingsaufbau.'], gesund: ['Pflege & Vorbeugung', 'Kurze Hinweise aus Instagram-Reels von @boogipark_climber zu Fingern, Haut und Verletzungen. Orientierung, keine Diagnose.'] };
+  const reelsOf = (k) => IG.filter(t => topicOf(t) === k).sort((a, b) => rank(b) - rank(a));
+  function reelsCard(k) {
+    const ts = reelsOf(k), m = REEL_TOPIC[k]; if (!ts.length || !m) return '';
+    return `<button class="lib-card" data-act="reels-open" data-k="${e(k)}"><span class="lib-main"><b>${e(m[0])}: Hinweise aus Reels</b><em>${ts.length} Hinweise von @boogipark_climber, jeweils mit dem Reel</em></span><span class="lib-side"><span class="vid">▶</span></span></button>`;
   }
-  window.Tech = { list: P, ofWeek, forSkill, listHTML, weekRow, blockExtra, skillLinks, tipsSection, tipsFor, pointTips, igForTheme, igCard };
+  A['reels-open'] = (el) => { const k = el.dataset.k, m = REEL_TOPIC[k]; if (!m) return; sheet(m[0], `<p class="lead">${e(m[1])}</p>${reelsOf(k).map(t => tipHTML(t, true)).join('')}`, { tall: true }); };
+
+  // Weitere Videos zu einem Technik-Punkt (aus data/tech_themes.json → more), sonst über seine Skills
+  function pointTips(p) {
+    let ts = (p.more || []).map(tip).filter(Boolean);
+    if (!p.more) { const seen = {}; p.skills.forEach(id => tipsFor('skills', id).forEach(t => { if (!seen[t.id]) { seen[t.id] = 1; ts.push(t); } })); ts.sort((a, b) => rank(b) - rank(a)); }
+    if (!ts.length) return '';
+    return det(`Weitere Videos zu diesem Punkt (${ts.length})`, ts.map(t => tipHTML(t, true)).join(''));
+  }
+  window.Tech = { list: P, ofWeek, forSkill, listHTML, weekRow, blockExtra, skillLinks, tipsSection, tipsFor, pointTips, tip, tipHTML, tipMedia, tipNotes, reelsCard };
 })();

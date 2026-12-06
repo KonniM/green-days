@@ -208,6 +208,7 @@
         ${sug.length ? `<p class="banner tone-yellow"><b>Am ehesten passt:</b> ${sug.map(id => e(cond(id).name_de)).join(' oder ')}. Orientierung, keine Diagnose.</p>` : ''}</article>
       <span class="eyebrow">Übungen ansehen für</span>
       <div class="phy-list">${conds.map(c => `<button class="lib-card${hit(c) ? ' is-hit' : ''}" data-act="phy-open" data-c="${e(c.id)}"><span><b>${e(c.name_de)}</b><em>${hit(c) ? 'passt zu deiner Auswahl · ' : ''}${c.phases.length} Phasen · ${c.phases.reduce((n, p) => n + (p.exercises || []).length, 0)} Übungen</em></span><span class="meta">›</span></button>`).join('')}</div>
+      ${window.Tech && Tech.reelsCard ? Tech.reelsCard('gesund') : ''}
       <p class="hint">${e(DB.disclaimer_de || 'Orientierung, keine Diagnose. Bei Unsicherheit untersuchen lassen.')}</p>`;
   };
   A['phy-pick'] = (el) => { const k = el.dataset.k, v = el.dataset.v; if (k === 'region') { if (pv.region !== v) { pv.loc = ''; pv.answers = {}; } pv.region = v; } else pv[k] = pv[k] === v ? '' : v; pv.ask = !!(($('#phy-ask') || {}).open); UI.render(); };

@@ -168,7 +168,7 @@
     }
     if (b.t === 'flex' && window.Flex) { lines = live ? Flex.lines(b, dt).slice(0, 1) : Flex.lines(b, dt); extra += live ? Flex.live(b) : Flex.link(); }   // live: jede Übung als Karte mit Video statt als Zeile
     // Technik-Block: Thema der Woche mit zwei Punkten, worauf du beim Bouldern achtest
-    if (b.t === 'tech' && window.TT) { const tw = Plan.weekAt(dt), tl = TT.blockLines(tw); if (tl) { lines = [lines[0]].concat(tl.lines); extra += `<button class="link-row" data-act="tf-open" data-mon="${tw.monday}"><span>Prüfsteine, Fehler und Videos</span><span>›</span></button>`; } }
+    if (b.t === 'tech' && window.TT) { const tw = Plan.weekAt(dt), tl = TT.blockLines(tw); if (tl) { lines = [lines[0]].concat(tl.lines); extra += `<button class="link-row" data-act="tf-open" data-mon="${tw.monday}"><span>Teil-Schritte mit Videos</span><span>›</span></button>`; } }
     // Board-Blöcke: den Technik-Fokus auch am Limit anwenden
     if (b.t === 'board' && window.TT) { const bl = TT.boardLine(Plan.weekAt(dt)); if (bl) lines = lines.concat(bl); }
     // Übung aus dem Block heraus öffnen: die Zeilen des Blocks gehen mit, damit oben „Heute laut Plan“ steht

@@ -5,7 +5,7 @@
    Gewählt werden die Punkte mit der schwächsten Einschätzung. Der Technik-Wert ist der Schnitt aller Teil-Schritte in Prozent. */
 (function () {
   'use strict';
-  const { e, S, LIB, sheet, closeSheet, clipHTML } = UI;
+  const { e, S, LIB, sheet, closeSheet } = UI;
   const A = UI.actions;
   const TD = LIB.tthemes || {};
   const THEMES = TD.themes || [], PH = TD.phases || {}, WHY = TD.phase_why || {};
@@ -13,8 +13,9 @@
   const byId = (id) => POINTS.find(p => p.id === id) || null;
   const pointOfSkill = (id) => POINTS.find(p => p.skills.indexOf(id) >= 0) || null;
   const themeOf = (id) => THEMES.find(t => t.id === id) || null;
-  const skill = (id) => { const f = UI.find(id); return f ? f.item : null; };
-  const clipOf = (p) => p.skills.map(skill).find(x => x && x.clip) || null;
+  // Video je Teil-Schritt: clip = YouTube-Ausschnitt, reel = Instagram-Reel, extra = weitere Videos (ids aus LIB.vtips)
+  const tipOf = (id) => window.Tech && Tech.tip ? Tech.tip(id) : null;
+  const mediaOf = (s) => [tipOf(s.clip), tipOf(s.reel)].filter(Boolean);
   // Frühere Selbsteinschätzung (1–4) des ganzen Punkts: nur noch als Hinweis bei Gleichstand in der Auswahl
   const level = (p) => S().skillLevels[p.id] || Math.max(0, ...p.skills.map(id => S().skillLevels[id] || 0));
 
@@ -65,21 +66,27 @@
   // ---------- Darstellung ----------
   const legendHTML = () => `<details class="tt-legend"><summary>Skala 0–4: so schätzt du ein</summary><ul class="tt-leg">${SCALE.map((x, i) => `<li><b>${i}</b><span>${e(x)}</span></li>`).join('')}</ul>
     <p class="hint">Bewerte jeden Teil-Schritt danach, wo er schon zuverlässig klappt. Hochstufen, sobald es stimmt – auch wieder runter, wenn es nicht mehr hält.</p></details>`;
-  const stepHTML = (p, s, i) => { const v = rating(p, i);
+  // Genauer: was im Video gesagt wird und weitere Videos zum selben Teil-Schritt (eingeklappt)
+  function stepMore(s) {
+    const m = tipOf(s.clip) || tipOf(s.reel), ex = (s.extra || []).map(tipOf).filter(Boolean);
+    const body = (m ? Tech.tipNotes(m) : '') + (ex.length ? `<h4 class="tt-h">Weitere Videos dazu</h4>${ex.map(t => Tech.tipHTML(t, true)).join('')}` : '');
+    return body ? `<details class="tt-more"><summary>Aus dem Video${ex.length ? ` · ${ex.length} ${ex.length === 1 ? 'weiteres' : 'weitere'}` : ''}</summary>${body}</details>` : '';
+  }
+  const stepHTML = (p, s, i) => { const v = rating(p, i), md = mediaOf(s);
     return `<div class="tt-step"><div class="tt-step-h"><b>${e(s.de)}</b><span class="tt-step-v">${v == null ? 'noch nicht eingeschätzt' : v + ' · ' + e(SCALE[v])}</span></div>${s.how_de ? `<p>${e(s.how_de)}</p>` : ''}
+      ${md.map(Tech.tipMedia).join('')}${s.more_de ? `<p class="tt-more-t">${e(s.more_de)}</p>` : ''}${stepMore(s)}
       <div class="tt-scale" role="radiogroup" aria-label="Einschätzung 0 bis 4">${SCALE.map((t, k) => `<button type="button" role="radio" data-act="tt-rate" data-id="${e(p.id)}" data-i="${i}" data-v="${k}" aria-checked="${v === k}" aria-label="${k}: ${e(t)}">${k}</button>`).join('')}</div></div>`; };
   const pctTag = (p) => `<span class="tt-pct">${Math.round(ptScore(p) * 100)} %</span>`;
   function pointHTML(p, full) {
-    const c = clipOf(p), errs = p.errors_de || [], wk = weakest(p);
-    if (!full) return `<div class="tt-point"><b>${e(p.name_de)}</b><p>${e(p.cue_de)}</p>${wk ? `<p class="tt-next">Besonders: ${e(wk.s.de)} (${rating(p, wk.i) == null ? 'noch nicht eingeschätzt' : 'jetzt ' + wk.v + '/4'})</p>` : ''}</div>`;
-    const tips = window.Tech && Tech.pointTips ? Tech.pointTips(p) : '';
-    const det = errs.length || c || tips ? `<details class="tt-det"><summary>Fehler und Videos</summary>
-      ${errs.length ? `<h4 class="tt-h">Typische Fehler</h4>${errs.map(x => `<div class="tt-err"><span>${e(x.sign_de)}</span><span>→ ${e(x.fix_de)}</span></div>`).join('')}` : ''}
-      ${c ? `<h4 class="tt-h">Video</h4>${clipHTML(c, 'clip-sm')}` : ''}${tips}</details>` : '';
+    const errs = p.errors_de || [], wk = weakest(p);
+    // Kurzform (Heute): Cue und der schwächste Teil-Schritt mit seinem Video
+    if (!full) return `<div class="tt-point"><b>${e(p.name_de)}</b><p>${e(p.cue_de)}</p>${wk ? `<p class="tt-next">Besonders: ${e(wk.s.de)} (${rating(p, wk.i) == null ? 'noch nicht eingeschätzt' : 'jetzt ' + wk.v + '/4'})</p>${mediaOf(wk.s).slice(0, 1).map(Tech.tipMedia).join('')}` : ''}</div>`;
+    const det = (errs.length ? `<details class="tt-det"><summary>Typische Fehler (${errs.length})</summary>${errs.map(x => `<div class="tt-err"><span>${e(x.sign_de)}</span><span>→ ${e(x.fix_de)}</span></div>`).join('')}</details>` : '')
+      + (window.Tech && Tech.pointTips ? Tech.pointTips(p) : '');
     return `<div class="tt-point" id="tt-${e(p.id)}"><div class="tt-point-h"><b>${e(p.name_de)}</b>${pctTag(p)}</div><p>${e(p.cue_de)}</p>
       <div class="tt-steps">${stepsOf(p).map((s, i) => stepHTML(p, s, i)).join('')}</div>${det}</div>`;
   }
-  const themeHTML = (t) => `<p class="lead">${e(t.one_de)}</p>${legendHTML()}${t.points.map(p => pointHTML(p, true)).join('')}${window.Tech && Tech.igForTheme ? Tech.igForTheme(t.id) : ''}`;
+  const themeHTML = (t) => `<p class="lead">${e(t.one_de)}</p>${legendHTML()}${t.points.map(p => pointHTML(p, true)).join('')}`;
   A['tt-open'] = (el) => { const t = themeOf(el.dataset.id); if (t) sheet(t.name_de, themeHTML(t), { tall: true }); };
   A['tt-rate'] = (el) => {
     const p = byId(el.dataset.id), i = +el.dataset.i, v = +el.dataset.v; if (!p) return;
@@ -113,7 +120,7 @@
   const themePct = (t) => Math.round(t.points.reduce((a, p) => a + ptScore(p), 0) / t.points.length * 100);
   function listHTML() {
     return topCard() + THEMES.map(t => `<button class="lib-card tt-card" data-act="tt-open" data-id="${e(t.id)}"><span class="lib-main"><b>${e(t.name_de)}</b><em>${e(t.one_de)}</em>
-        <span class="pbar"><i style="width:${themePct(t)}%"></i></span></span><span class="lib-side"><span class="vid">${themePct(t)} %</span></span></button>`).join('') + (window.Tech && Tech.igCard ? Tech.igCard() : '');
+        <span class="pbar"><i style="width:${themePct(t)}%"></i></span></span><span class="lib-side"><span class="vid">${themePct(t)} %</span></span></button>`).join('');
   }
   // Heute: das Paar mit Modus und dem schwächsten Teil-Schritt je Punkt
   function weekCard(w) {

@@ -4352,6 +4352,22 @@
      ],
      "context": "steep",
      "level": "fortgeschritten"
+    },
+    {
+     "title_de": "Ganzen unteren Oberschenkel anlegen",
+     "do_de": "Bring möglichst viel Fläche an den Griff: Starte mit der Hüfte etwas höher als nötig, leg den ganzen unteren Oberschenkel an die Struktur und sink dann in die Position hinein, statt dich mit der Wade hochzudrücken.",
+     "why_de": "So arbeiten die großen Muskeln mit und die Wade, die meist zuerst aufgibt, wird entlastet.",
+     "check_de": "Der untere Oberschenkel liegt breit an und die Wade brennt nicht sofort.",
+     "mistake_de": "Mit tiefer Hüfte starten und den Kneebar nur mit der Wade nach oben festdrücken.",
+     "context": "all",
+     "level": "fortgeschritten",
+     "start_s": 284,
+     "end_s": 345,
+     "skills": [
+      "kneebar"
+     ],
+     "principles": [],
+     "step": "tp-kneebar:2"
     }
    ]
   },
@@ -10100,6 +10116,23 @@
      ],
      "context": "rock",
      "level": "fortgeschritten"
+    },
+    {
+     "title_de": "Felstritt lesen: nicht nur die Kante nehmen",
+     "do_de": "Schau dir den Tritt genau an – Mulde, Kante oder Mikroleiste. Setz nicht reflexartig die Schuhspitze auf die vorderste Kante, sondern stell den Fuß so weit nach hinten, dass möglichst viel Gummi auf dem Fels liegt.",
+     "why_de": "Draußen hält oft die Reibung von viel Gummi in der Mulde besser als nur die Spitze an der Kante.",
+     "check_de": "Der Fuß sitzt satt und rutscht nicht, auch wenn die Spitze nicht auf der Kante steht.",
+     "mistake_de": "Nur die Schuhspitze auf den positivsten Punkt stellen und so Reibung verschenken.",
+     "context": "rock",
+     "level": "basis",
+     "start_s": 1047,
+     "end_s": 1109,
+     "skills": [
+      "outdoor-session-und-fels-lesen",
+      "kleine-tritte-am-fels"
+     ],
+     "principles": [],
+     "step": "tp-fels:0"
     }
    ]
   },
@@ -11035,6 +11068,22 @@
      ],
      "context": "board",
      "level": "basis"
+    },
+    {
+     "title_de": "Vor dem Zug einatmen, beim Greifen scharf aus",
+     "do_de": "Atme ein, bevor du losziehst, und atme scharf aus, wenn du den Griff triffst. Probier es an einem Zug, der dich sonst herausdreht.",
+     "why_de": "Das scharfe Ausatmen spannt den Rumpf automatisch an und stoppt das Herausdrehen.",
+     "check_de": "Du bleibst beim Greifen 'tot' stehen, statt zu pendeln.",
+     "mistake_de": "Ohne Einatmen loslegen und beim Griff keine Luft mehr zum Ausatmen haben.",
+     "context": "board",
+     "level": "basis",
+     "start_s": 315,
+     "end_s": 347,
+     "skills": [
+      "atmung-und-koerperspannung"
+     ],
+     "principles": [],
+     "step": "tp-atmung:0"
     }
    ]
   },
@@ -11653,6 +11702,517 @@
      ],
      "context": "all",
      "level": "fortgeschritten"
+    }
+   ]
+  },
+  "p7jHvrQE-qA": {
+   "title": "DYNO like a Pro: Speed, Timing, Form a what NOT to do!",
+   "channel": "Paradigm Climbing",
+   "name_de": "DYNO like a Pro: Speed, Timing, Form a what NOT to do!",
+   "summary_de": "",
+   "topic": "dynamik",
+   "tips": [
+    {
+     "title_de": "Nur einmal ausholen",
+     "do_de": "Hol vor dem Dyno höchstens einmal aus oder nutz das erste Absenken in die tiefe Position als Ausholer, der die Sprungrichtung vorgibt. Dann direkt springen.",
+     "why_de": "Jedes weitere Pumpen kostet Kraft in Armen und Körper und kann dich von der Ideallinie abbringen.",
+     "check_de": "Du springst nach einem Ausholer frisch ab und fliegst sauber auf der Linie zum Zielgriff.",
+     "mistake_de": "Viele Male auf und ab pumpen, bis die Arme schon müde sind.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 172,
+     "end_s": 231,
+     "skills": [
+      "dyno",
+      "paddle-dyno"
+     ],
+     "principles": [],
+     "step": "tp-dyno:1"
+    }
+   ]
+  },
+  "H8i-o_Gvk7A": {
+   "title": "Tips to make your DYNO Technique CRACKED",
+   "channel": "Bryce Markle-Amaral",
+   "name_de": "Tips to make your DYNO Technique CRACKED",
+   "summary_de": "",
+   "topic": "dynamik",
+   "tips": [
+    {
+     "title_de": "Hoher Fuß für mehr Sprunghöhe",
+     "do_de": "Setz für den Dyno einen Fuß ruhig hoch, auch wenn es sich unbequem anfühlt, und zieh den Körper über diesen Fuß. Dann ist es ein ganz normaler Sprung.",
+     "why_de": "Je höher der Fuß steht, solange du noch über ihn kommst, desto höher kommst du mit weniger Aufwand.",
+     "check_de": "Der Sprung fühlt sich kürzer an, obwohl du weiter kommst.",
+     "mistake_de": "Den Fuß so hoch setzen, dass du den Körper nicht mehr darüber ziehen kannst.",
+     "context": "all",
+     "level": "fortgeschritten",
+     "start_s": 393,
+     "end_s": 465,
+     "skills": [
+      "dyno",
+      "paddle-dyno"
+     ],
+     "principles": [],
+     "step": "tp-dyno:0"
+    }
+   ]
+  },
+  "JFgnPGGn3Ws": {
+   "title": "This will change your campusing forever!",
+   "channel": "ROAP Coaching",
+   "name_de": "This will change your campusing forever!",
+   "summary_de": "",
+   "topic": "dynamik",
+   "tips": [
+    {
+     "title_de": "Beinkick beim fußlosen Zug timen",
+     "do_de": "Beim fußlosen Zug bringst du die Hüfte an die Wand und kickst mit den Beinen. Greif den nächsten Griff genau in dem Moment, in dem der Kick dich am höchsten Punkt trägt.",
+     "why_de": "Der Beinkick hebt deinen Schwerpunkt noch ein Stück, wenn der Armzug allein nicht mehr weiter reicht.",
+     "check_de": "Du erreichst den Griff im toten Punkt, ohne dass der Körper beim Greifen schon wieder absackt.",
+     "mistake_de": "Zu früh kicken: dann sackt der Schwerpunkt ab, bevor die Hand am Griff ist.",
+     "context": "board",
+     "level": "fortgeschritten",
+     "start_s": 920,
+     "end_s": 1000,
+     "skills": [
+      "cut-loose-und-wiederaufsetzen"
+     ],
+     "principles": [],
+     "step": "tp-fusslos:0"
+    }
+   ]
+  },
+  "Lbsjf3PFUHo": {
+   "title": "50 Climbing Tips | Hands & Arms",
+   "channel": "Cheng is Always Climbing",
+   "name_de": "50 Climbing Tips | Hands & Arms",
+   "summary_de": "",
+   "topic": "board",
+   "tips": [
+    {
+     "title_de": "Finger zusammen an der Leiste",
+     "do_de": "Bündel den Druck an der Leiste auf einen Punkt der Hand und bring die Finger eng zusammen. Beim Aufstellen drückst du kleinen Finger, Ringfinger und Daumen zum Zeigefinger hin.",
+     "why_de": "Eng geschlossene Finger erzeugen Spannung untereinander und bringen mehr Kraft auf die Kante als gespreizte.",
+     "check_de": "Die Hand fühlt sich an der Leiste wie ein fester Block an, kein Finger hängt lose.",
+     "mistake_de": "Finger gespreizt auf die Leiste legen.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 19,
+     "end_s": 51,
+     "skills": [
+      "griff-setup-pregrip-daumen",
+      "sloper-handgelenk-ellbogen"
+     ],
+     "principles": [],
+     "step": "tp-griff:1"
+    }
+   ]
+  },
+  "sBjFXl4frkk": {
+   "title": "How to Find the Perfect Body Position",
+   "channel": "Movement for Climbers",
+   "name_de": "How to Find the Perfect Body Position",
+   "summary_de": "",
+   "topic": "board",
+   "tips": [
+    {
+     "title_de": "Gegenüberliegende Hand und Fuß",
+     "do_de": "Leg vor dem Zug fest, welche Hand greift, und setz den Fuß auf derselben Seite auf einen Tritt, erst dann richtest du die Hände ein. Greifst du mit links, drückst du dich vom linken Fuß ab – so trägt der Fuß gegenüber der Haltehand.",
+     "why_de": "Hand und Fuß auf gegenüberliegenden Seiten spannen den Körper diagonal, statt nur auf einer Seite.",
+     "check_de": "Beim Greifen bleibt der Körper ruhig und dreht nicht wie eine Tür auf.",
+     "mistake_de": "Hand und Fuß auf derselben Seite belasten, dann klappt der Körper auf (Barn Door).",
+     "context": "all",
+     "level": "basis",
+     "start_s": 119,
+     "end_s": 177,
+     "skills": [
+      "koerperspannung-ueber-die-fuesse",
+      "toe-screwing"
+     ],
+     "principles": [],
+     "step": "tp-fuesse-ziehen:2"
+    }
+   ]
+  },
+  "N0Dn6NJ7jCI": {
+   "title": "Kneebar Mastery: Nail Your First Kneebar ⚡ | Tips & Tricks by Adam Ondra",
+   "channel": "Adam Ondra",
+   "name_de": "Kneebar Mastery: Nail Your First Kneebar ⚡ | Tips & Tricks by Adam Ondra",
+   "summary_de": "",
+   "topic": "board",
+   "tips": [
+    {
+     "title_de": "Abstand Tritt–Knie passend wählen",
+     "do_de": "Ideal ist ein Abstand, bei dem dein Fußgelenk etwa im rechten Winkel steht. Ist die Lücke länger oder kürzer, gleichst du über den Fußwinkel aus: auf die Zehenspitze gehen oder die Ferse tief absenken.",
+     "why_de": "Über den Winkel im Fußgelenk deckst du überraschend viele Abstände ab, ohne die Klemme zu verlieren.",
+     "check_de": "Die Wade arbeitet nur mäßig und du kannst im Kneebar entspannt hängen.",
+     "mistake_de": "Lange Lücke auf winzigem Tritt nur auf der Zehenspitze überbrücken – das ist extrem hart für die Wade.",
+     "context": "all",
+     "level": "fortgeschritten",
+     "start_s": 302,
+     "end_s": 351,
+     "skills": [
+      "kneebar"
+     ],
+     "principles": [],
+     "step": "tp-kneebar:0"
+    },
+    {
+     "title_de": "Tief bleiben und Fußposition suchen",
+     "do_de": "Geh für den Kneebar nicht zu hoch, sondern bleib tief, der Kopf kann auf Kniehöhe sein. Setz den Fuß dorthin, wo die Position für deinen Körper perfekt ist, auch wenn das nicht der offensichtliche große Tritt ist.",
+     "why_de": "Aus der tiefen Position mit passend gesetztem Fuß kannst du die Hände lösen, ohne viel Kraft zu brauchen.",
+     "check_de": "Du kannst im Kneebar beide Hände loslassen oder sogar kopfüber hängen.",
+     "mistake_de": "Den Fuß auf dem großen Tritt in der falschen Stellung lassen und dann loslassen wollen.",
+     "context": "all",
+     "level": "fortgeschritten",
+     "start_s": 428,
+     "end_s": 500,
+     "skills": [
+      "kneebar"
+     ],
+     "principles": [],
+     "step": "tp-kneebar:1"
+    }
+   ]
+  },
+  "OzvXfao2Ncs": {
+   "title": "How to Start Your Climbs | Bouldering",
+   "channel": "Cheng is Always Climbing",
+   "name_de": "How to Start Your Climbs | Bouldering",
+   "summary_de": "",
+   "topic": "board",
+   "tips": [
+    {
+     "title_de": "Startposition ausnutzen",
+     "do_de": "Nimm dir am Start Zeit: Solange du noch am Boden stehst, suchst du die bestmögliche Position, statt die Startgriffe nur zu packen und sofort loszuklettern.",
+     "why_de": "Am Boden hast du die meiste Kontrolle, um Körper und Griffe optimal einzurichten.",
+     "check_de": "Du hebst ab und hängst sofort stabil, ohne nachzugreifen.",
+     "mistake_de": "Startgriffe schnell packen und direkt losziehen – das wird zur schlechten Gewohnheit.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 17,
+     "end_s": 69,
+     "skills": [
+      "griff-setup-pregrip-daumen",
+      "sloper-handgelenk-ellbogen"
+     ],
+     "principles": [],
+     "step": "tp-griff:2"
+    }
+   ]
+  },
+  "oKrATkvFOck": {
+   "title": "The Art of the Mantle — Chris Schulte’s Guide to Topping Out in Fontainebleau",
+   "channel": "Friction Labs",
+   "name_de": "The Art of the Mantle — Chris Schulte’s Guide to Topping Out in Fontainebleau",
+   "summary_de": "",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Handfläche nach innen drehen",
+     "do_de": "Sobald du an der Kante drückst, drehst du die Handfläche nach innen (Finger zeigen zur anderen Hand). Probier es schon früh im Drücken und spür, wie es dich nach vorn schiebt.",
+     "why_de": "So schiebt die Armmechanik den Körper nach oben und vorn, statt dass du gegen die Spannung im eigenen Handgelenk arbeitest.",
+     "check_de": "Die Brust kommt leichter über die Kante, besonders an runden oder schrägen Ausstiegen.",
+     "mistake_de": "Wie beim Aussteigen aus dem Pool gerade nach unten drücken, obwohl der Ausstieg rund oder schräg ist.",
+     "context": "rock",
+     "level": "basis",
+     "start_s": 118,
+     "end_s": 189,
+     "skills": [
+      "mantle"
+     ],
+     "principles": [],
+     "step": "tp-mantle:1"
+    },
+    {
+     "title_de": "Schwung im Mantle nutzen",
+     "do_de": "Drück den Mantle nicht nur langsam und statisch raus: richte dich ein und schwing dich in die Position, die du erreichen willst.",
+     "why_de": "Schwung spart Kraft und macht die Bewegung oft effizienter und sogar genauer als zitternde Kontrolle.",
+     "check_de": "Du kommst mit weniger Kraft über die Kante.",
+     "mistake_de": "Jeden Mantle zitternd und ganz statisch drücken.",
+     "context": "rock",
+     "level": "fortgeschritten",
+     "start_s": 192,
+     "end_s": 248,
+     "skills": [
+      "mantle"
+     ],
+     "principles": [],
+     "step": "tp-mantle:0"
+    }
+   ]
+  },
+  "o5xch0IKTPs": {
+   "title": "How to Climb Harder Simply By Breathing Better | ft. Louis Parkinson from Catalyst Climbing",
+   "channel": "The Nugget Climbing",
+   "name_de": "How to Climb Harder Simply By Breathing Better | ft. Louis Parkinson from Catalyst Climbing",
+   "summary_de": "",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "Durch gespitzte Lippen ausatmen",
+     "do_de": "Atme beim Zug ein und beim Treffen des Griffs scharf durch gespitzte Lippen aus. Das fühlt sich an, als bliebst du 'aufgepumpt'.",
+     "why_de": "Der Druck im Rumpf bleibt erhalten, so hältst du die Spannung auf den Tritten.",
+     "check_de": "Bei präzisen Zügen an kleine Griffe im Überhang bleiben die Füße stehen.",
+     "mistake_de": "Unbewusst die Luft anhalten oder offen ausatmen und dabei die Spannung verlieren.",
+     "context": "steep",
+     "level": "fortgeschritten",
+     "start_s": 162,
+     "end_s": 193,
+     "skills": [
+      "atmung-und-koerperspannung"
+     ],
+     "principles": [],
+     "step": "tp-atmung:2"
+    }
+   ]
+  },
+  "X6qr8dC9lRQ": {
+   "title": "The Rhythm in Climbing | Breath & Tempo",
+   "channel": "Cheng is Always Climbing",
+   "name_de": "The Rhythm in Climbing | Breath & Tempo",
+   "summary_de": "",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "Atmen, sobald der Griff sitzt",
+     "do_de": "Nimm vor der Position, in der du nicht atmen kannst, einen großen Atemzug und zieh sofort. Erst wenn du den Griff hast und der Körper sich setzt, atmest du schnell aus und holst gleich neue Luft.",
+     "why_de": "Schnelles Ausatmen nach dem Greifen gibt dir Zeit, vor dem nächsten Zug wieder voll einzuatmen.",
+     "check_de": "Du kommst nach jedem Griff wieder zu Luft und bist oben nicht außer Atem.",
+     "mistake_de": "Die Luft über mehrere Züge anhalten, bis du am Ende außer Atem bist.",
+     "context": "board",
+     "level": "fortgeschritten",
+     "start_s": 63,
+     "end_s": 124,
+     "skills": [
+      "atmung-und-koerperspannung"
+     ],
+     "principles": [],
+     "step": "tp-atmung:3"
+    },
+    {
+     "title_de": "Atmung in bekannte Züge einbauen",
+     "do_de": "Nimm einen mittelschweren Boulder, den du schon geklettert bist, geh alle Züge durch und füge bewusst deine Atemzüge ein. Das Tempo soll gleichmäßig sein, nicht hastig.",
+     "why_de": "Wenn Atmung und Züge zusammen eingeübt sind, kletterst du im Rhythmus und zögerst weniger.",
+     "check_de": "Du kannst sagen, wo im Boulder du ein- und ausatmest, und kletterst flüssiger.",
+     "mistake_de": "Die Atmung dem Zufall überlassen und erst am Projekt daran denken.",
+     "context": "all",
+     "level": "fortgeschritten",
+     "start_s": 380,
+     "end_s": 415,
+     "skills": [
+      "atmung-und-koerperspannung"
+     ],
+     "principles": [],
+     "step": "tp-atmung:4"
+    }
+   ]
+  },
+  "d8rquDougSg": {
+   "title": "How to Fall in Bouldering | Fear of Falling Masterclass",
+   "channel": "Allegra Maguire Climbing Psychologist",
+   "name_de": "How to Fall in Bouldering | Fear of Falling Masterclass",
+   "summary_de": "",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "T-Rex-Arme, Kinn rein, nach hinten rollen",
+     "do_de": "Zieh die Hände nah an die Brust ('T-Rex'), nimm das Kinn zur Brust und roll über den Rücken ab. Stütz dich weder nach vorn noch nach hinten oder seitlich mit den Händen ab.",
+     "why_de": "Das Abrollen verteilt die Kraft auf eine große Fläche statt auf Knöchel und Handgelenke.",
+     "check_de": "Du landest und rollst, ohne dass eine Hand den Boden zuerst berührt.",
+     "mistake_de": "Den Sturz mit ausgestrecktem Arm abfangen – so brechen sich Kletterer Handgelenk oder Arm.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 87,
+     "end_s": 152,
+     "skills": [
+      "sturzangst-beim-bouldern"
+     ],
+     "principles": [],
+     "step": "tp-sturz:2"
+    },
+    {
+     "title_de": "In der Hocke landen, Knie auseinander",
+     "do_de": "Lande in einer tiefen Hocke und roll dann nach hinten ab. Halte die Knie dabei nicht ganz zusammen.",
+     "why_de": "Mit geöffneten Knien schlägst du beim Abrollen nicht mit den Knien gegen das Gesicht.",
+     "check_de": "Du sinkst weich in die Hocke und rollst ohne Knie-Gesicht-Kontakt ab.",
+     "mistake_de": "Mit geschlossenen Knien oder gestreckten Beinen landen.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 236,
+     "end_s": 252,
+     "skills": [
+      "sturzangst-beim-bouldern"
+     ],
+     "principles": [],
+     "step": "tp-sturz:1"
+    }
+   ]
+  },
+  "D0u5npgwtus": {
+   "title": "3 ESSENTIAL Tips For Spotting While Bouldering",
+   "channel": "The Adventure Junkies",
+   "name_de": "3 ESSENTIAL Tips For Spotting While Bouldering",
+   "summary_de": "",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "Vor dem Versuch mit dem Spotter reden",
+     "do_de": "Sprich vor dem Einsteigen mit deinem Spotter: welche Linie, ob Variante oder Quergang, wo die Schlüsselstelle ist und wo Pads und Spotter stehen sollen.",
+     "why_de": "Ohne Absprache nützt auch eine gute Spot-Technik wenig, weil der Spotter nicht weiß, wo du fallen wirst.",
+     "check_de": "Dein Spotter steht an der Schlüsselstelle schon richtig, bevor du dort bist.",
+     "mistake_de": "Einfach losklettern und hoffen, dass der Spotter mitdenkt.",
+     "context": "rock",
+     "level": "basis",
+     "start_s": 111,
+     "end_s": 152,
+     "skills": [
+      "sturzangst-beim-bouldern"
+     ],
+     "principles": [],
+     "step": "tp-sturz:4"
+    }
+   ]
+  },
+  "dSbNqltm6Nk": {
+   "title": "How To Mantle (Climbing Technique)",
+   "channel": "yourfavdogsname",
+   "name_de": "How To Mantle (Climbing Technique)",
+   "summary_de": "",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Ferse statt Zehe auf die Kante",
+     "do_de": "Vergleich: Mit der Zehe statt der Ferse auf der Ausstiegskante drückt dich die Hüfte zurück in die Hände, und du kommst nicht frei zum Drücken. Mit der Ferse hoch verlagerst du das Gewicht über den Fuß.",
+     "why_de": "Die Ferse zieht die Hüfte zur Seite über den Fuß, so wird die Hand zum Drücken frei.",
+     "check_de": "Du kannst eine Hand lösen und umsetzen, ohne zurückzukippen.",
+     "mistake_de": "Mit der Zehe antreten und sich dann mit Blockieren und Schnappen hochkämpfen.",
+     "context": "all",
+     "level": "fortgeschritten",
+     "start_s": 144,
+     "end_s": 178,
+     "skills": [
+      "mantle"
+     ],
+     "principles": [],
+     "step": "tp-mantle:3"
+    }
+   ]
+  },
+  "FJcU_IKL6t4": {
+   "title": "Learn to top out on boulders outside with this climbing tips video from Boulder Lab",
+   "channel": "Boulder Lab",
+   "name_de": "Learn to top out on boulders outside with this climbing tips video from Boulder Lab",
+   "summary_de": "",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Schultern über die Hände bringen",
+     "do_de": "Handflächen allein reichen nicht: bring die Schultern über die Hände. Die Bewegung startet aus der Hüfte, du drückst dich über die Tritte hoch und lehnst dich mit dem ganzen Körper über die Hände.",
+     "why_de": "Erst wenn der Schwerpunkt über den Händen ist, tragen die Handflächen und du kannst aufstehen.",
+     "check_de": "Du kippst nicht mehr nach hinten, sobald du die Füße hochnimmst.",
+     "mistake_de": "Nur mit den Armen drücken, während Schultern und Hüfte hinter den Händen bleiben.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 49,
+     "end_s": 86,
+     "skills": [
+      "mantle"
+     ],
+     "principles": [],
+     "step": "tp-mantle:2"
+    }
+   ]
+  },
+  "vHtQrfeE4cE": {
+   "title": "Ultimate Guide to Climbing Skin Care",
+   "channel": "Lattice Training",
+   "name_de": "Ultimate Guide to Climbing Skin Care",
+   "summary_de": "",
+   "topic": "technik",
+   "tips": [
+    {
+     "title_de": "Trockene Haut kurz befeuchten, dann chalken",
+     "do_de": "Wenn die Haut zu trocken ist und keine Reibung gibt, tupf die Finger etwa 20 Sekunden auf ein feuchtes Tuch (oder nimm ein Hautspray) und chalke erst danach.",
+     "why_de": "Kurzfristige Feuchtigkeit macht die Haut wieder elastisch und griffig.",
+     "check_de": "Die Finger fühlen sich nach dem Chalken wieder klebrig statt glasig an.",
+     "mistake_de": "Auf glasige, trockene Haut immer mehr Chalk geben.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 823,
+     "end_s": 880,
+     "skills": [
+      "haut-und-conditions"
+     ],
+     "principles": [],
+     "step": "tp-haut:3"
+    }
+   ]
+  },
+  "uDm_sm7uz0s": {
+   "title": "Slab Climbing 101: Techniques and Exercises for Beginners",
+   "channel": "Lattice Training",
+   "name_de": "Slab Climbing 101: Techniques and Exercises for Beginners",
+   "summary_de": "",
+   "topic": "fuss",
+   "tips": [
+    {
+     "title_de": "Babyschritte in der 'Reibungsbox'",
+     "do_de": "Mach auf Reibungstritten kleine Schritte. Setz die Füße in die Zone zwischen Hüfte und Knie: zu hoch verlierst du Druck, und die Hände müssen mehr halten; zu tief verlierst du Spannung.",
+     "why_de": "In dieser Zone kannst du am meisten Druck in die Wand geben, so halten die Füße.",
+     "check_de": "Die Füße fühlen sich fest an und die Hände müssen kaum ziehen.",
+     "mistake_de": "Große, hohe Schritte machen und dann die Spannung auf den Füßen verlieren.",
+     "context": "slab",
+     "level": "basis",
+     "start_s": 96,
+     "end_s": 141,
+     "skills": [
+      "no-hands-klettern"
+     ],
+     "principles": [],
+     "step": "tp-hueftefuehrt:1"
+    },
+    {
+     "title_de": "Gewicht über den Fuß schieben bis freihändig",
+     "do_de": "Stell den Fuß auf die Leiste und verschieb das Gewicht langsam, bis es genau über dem Fuß liegt – dann kannst du die Hände lösen. Beim Aufstehen suchst du den Kipppunkt und nutzt das andere Bein als Gegengewicht.",
+     "why_de": "Auf Platte steckt viel in Füßen und Zehen; wenn das Gewicht über Hüfte und Fuß liegt, brauchst du die Hände nicht.",
+     "check_de": "Du kannst an zwei Stellen im Zug kurz beide Hände wegnehmen.",
+     "mistake_de": "Zu früh aufstehen, bevor das Gewicht ganz über dem Fuß ist.",
+     "context": "slab",
+     "level": "fortgeschritten",
+     "start_s": 292,
+     "end_s": 365,
+     "skills": [
+      "no-hands-klettern"
+     ],
+     "principles": [],
+     "step": "tp-hueftefuehrt:4"
+    }
+   ]
+  },
+  "v22zlz6UEYI": {
+   "title": "Most Climbers Read Routes Wrong",
+   "channel": "Movement for Climbers",
+   "name_de": "Most Climbers Read Routes Wrong",
+   "summary_de": "",
+   "topic": "taktik",
+   "tips": [
+    {
+     "title_de": "Von den Schlüsselgriffen rückwärts lesen",
+     "do_de": "Lies nicht vom Start nach oben, sondern geh von jedem Schlüsselgriff rückwärts: Muss die rechte Hand dort ankommen, gehört der Griff davor der linken Hand – und so weiter bis zum vorherigen Schlüsselgriff.",
+     "why_de": "Weil du von der Hand ausgehst, mit der du ankommen musst, ergibt sich die Handfolge fast von selbst.",
+     "check_de": "Die rückwärts gelesene Folge trifft genau auf den vorherigen Schlüsselgriff mit der richtigen Hand.",
+     "mistake_de": "Vom Start aus vorwärts raten und oben mit der falschen Hand ankommen.",
+     "context": "all",
+     "level": "basis",
+     "start_s": 244,
+     "end_s": 314,
+     "skills": [
+      "route-reading",
+      "flash-strategie"
+     ],
+     "principles": [],
+     "step": "tp-lesen:2"
     }
    ]
   }

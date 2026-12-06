@@ -217,9 +217,9 @@
     let h = `<div class="date-head"><h1>Wissen</h1><span>Übungen, Skills, Mobility</span></div>${seg('lib', ui.lib, [['ex', 'Kraft'], ['skill', 'Technik'], ['mob', 'Mobility'], ['pr', 'Prinzipien']])}`;
     if (ui.lib === 'pr') {
       return h + LIB.principles.map((p, i) => `<article class="card principle"><span class="eyebrow">${e(p.tag || '')}</span><h3>${e(p.title_de)}</h3>${(p.paras || [p.text_de]).map(t => `<p>${e(t)}</p>`).join('')}
-        ${p.list ? `<ul class="points">${p.list.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}${p.source ? `<p class="src">Quelle: ${p.source.indexOf('http') === 0 ? `<a href="${e(p.source)}" target="_blank" rel="noopener">${e(p.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : e(p.source)}</p>` : ''}</article>`).join('');
+        ${p.list ? `<ul class="points">${p.list.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}${p.source ? `<p class="src">Quelle: ${p.source.indexOf('http') === 0 ? `<a href="${e(p.source)}" target="_blank" rel="noopener">${e(p.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>` : e(p.source)}</p>` : ''}</article>`).join('') + (window.Tech && Tech.reelsCard ? Tech.reelsCard('training') : '');
     }
-    if (ui.lib === 'skill' && window.TT) return h + `<p class="hint">Sieben Themen mit 30 Punkten, je Punkt 5 kleine Teil-Schritte. Jeden schätzt du von 0 bis 4 ein, je nachdem, wo er schon klappt. Der Fokus wechselt alle zwei Wochen passend zum Trainingsblock.</p>` + TT.listHTML();
+    if (ui.lib === 'skill' && window.TT) return h + `<p class="hint">Sieben Themen mit 30 Punkten, je Punkt 5 kleine Teil-Schritte mit Videoausschnitt. Jeden schätzt du von 0 bis 4 ein, je nachdem, wo er schon klappt. Der Fokus wechselt alle zwei Wochen passend zum Trainingsblock.</p>` + TT.listHTML();
     const list = ui.lib === 'ex' ? LIB.exercises : ui.lib === 'skill' ? LIB.skills : LIB.mobility;
     const key = ui.lib === 'skill' ? 'theme' : 'group', groups = GROUPS[ui.lib];
     h += `<div class="chips" role="group" aria-label="Filter">${[['all', 'Alle']].concat(Object.keys(groups).filter(g => list.some(x => x[key] === g)).map(g => [g, groups[g]])).map(g => `<button class="chip chip-btn" aria-pressed="${ui.libGroup === g[0]}" data-act="lib-group" data-v="${g[0]}">${e(g[1])}</button>`).join('')}</div>
@@ -261,7 +261,7 @@
         ${x.right_de ? ul('Daran merkst du, dass es stimmt', x.right_de) : ''}
         ${x.elite_de ? `<details class="more" open><summary>Feinheiten für Fortgeschrittene</summary><ul class="cues">${x.elite_de.map(c => `<li>${e(c)}</li>`).join('')}</ul></details>` : ''}
         ${x.when_de ? `<p class="meta"><b>Wann einsetzen:</b> ${e(x.when_de)}</p>` : ''}
-        ${window.Tech ? Tech.tipsSection('skills', x.id) : ''}
+        ${window.Tech && !window.TT ? Tech.tipsSection('skills', x.id) : ''}
         ${window.Tech ? Tech.skillLinks(x.id) : ''}
         <details class="more" ${x.clip || x.watch_de ? '' : 'open'}><summary>Hintergrund</summary><p>${e(x.concept_de || '')}</p></details>
         <details class="more"${x.watch_de ? '' : ' open'}><summary>Kurz-Cues für die Wand</summary><ul class="cues">${(x.cues_de || []).map(c => `<li>${e(c)}</li>`).join('')}</ul></details>

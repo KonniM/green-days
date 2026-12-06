@@ -470,7 +470,7 @@ details.more .field + .field { margin-top: 10px; }
 
 /* Bewegungsprinzipien */
 .lib-card.is-week { border-color: var(--chalk); }
-.drill .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.drill .tag, .tt-more .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 .block.bt-prin { border-style: dashed; }
 
 /* Grad-Log */
@@ -559,6 +559,12 @@ details.more .field + .field { margin-top: 10px; }
 .tt-step-h b { font-size: 14.5px; font-weight: 650; color: var(--text); }
 .tt-step-v { font-size: 12.5px; color: var(--muted); }
 .tt-step p { font-size: 13.5px !important; color: var(--text-2); line-height: 1.38; }
+.tt-step .clip, .tt-step .ig-reel { margin-top: 2px; max-width: none; }
+.tt-step p.tt-more-t { color: var(--text); }
+.tt-more summary { font-size: 13px; color: var(--muted); font-weight: 650; padding: 2px 0; }
+.tt-more[open] { display: grid; gap: 5px; }
+.tt-src { font-size: 12px !important; color: var(--muted) !important; }
+.tt-point .ig-reel, .tt-point > .clip { margin-top: 4px; }
 .tt-scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
 .tt-scale button { min-height: 38px; border-radius: 10px; background: var(--surface); color: var(--text-2); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; text-align: center; display: flex; align-items: center; justify-content: center; }
 .tt-scale button[aria-checked=true] { background: var(--chalk); color: var(--ink); }
