@@ -75,6 +75,8 @@
   // Die zweite Max-Hang-Einheit der Woche (Freitag) zählt nicht für die Steigerung – sonst würde ihre leichtere Last den Montag bremsen
   const isSec = (h) => !!h && h.title === (window.Plan && Plan.SECOND_HANG);
   const lastLog = (grip) => S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1).map(s => (s.hangs || []).find(h => h.grip === grip && !isSec(h))).find(Boolean) || null;
+  // Der Eintrag derselben Übung vor dem Eintrag h (ohne zweite Einheit und Band)
+  const before = (grip, h0) => { let seen = false; for (const s of S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1)) { const h = (s.hangs || []).find(x => x.grip === grip && !isSec(x)); if (!h) continue; if (seen) return h.band || h.rpe == null ? null : h; if (h === h0) seen = true; } return null; };
   const lastMain = (grip) => { const ss = S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1); for (const s of ss) { const h = (s.hangs || []).find(x => x.grip === grip && !isSec(x) && !x.band); if (h) return { h, date: s.date }; } return null; };
   // Freitag: Montags-Last dieser Woche (oder der Vorschlag für den Montag) minus einem Abstand, RPE 7, keine eigene Steigerung.
   // Der Abstand richtet sich nach dem letzten Freitag: RPE 6 oder leichter → 2,5 kg, RPE 7 → 5 kg, RPE 8 oder mehr → 7,5 kg
@@ -104,6 +106,10 @@
     let prev = lastLog(h.grip), fromLog = !!prev, sug;
     if (!prev) { prev = (S().profile.startKg || {})[h.grip] || START[h.grip]; if (!prev) return estimate(h, date); }
     sug = !fromLog ? { kg: prev.kg, text: 'Startwert – für diese Übung ist noch kein Gewicht mit RPE eingetragen. Trag es nach der Einheit ein (auch nachträglich über „Bearbeiten“), dann rechnet die App den nächsten Schritt.' } : h.hold ? (() => { const g = Adapt.hangSuggest(prev, date, h); if (g && g.band) return /stärkeres/.test(g.text) ? { kg: 0, band: true, text: 'Diese Woche gleiches Band, nicht steigern.' } : g; return g && g.kg < prev.kg ? g : { kg: prev.kg, text: 'Diese Woche die Last halten, nicht steigern.' }; })() /* halten heißt: nicht steigern – zu schwer wird trotzdem leichter */ : Adapt.hangSuggest(prev, date, h);
+    // Am Ziel-RPE, aber dieselbe oder höhere Last fühlt sich leichter an als beim Eintrag davor: Die Anpassung ist da → ein kleiner Schritt statt halten
+    const step = h.step || 1.25, tg = h.target || 8, old = fromLog && !h.hold && !prev.band && sug && !sug.band && sug.kg === prev.kg && prev.rpe === tg ? before(h.grip, prev) : null;
+    if (old && old.rpe > prev.rpe && prev.kg >= old.kg && (old.reps || 0) === (prev.reps || 0) && (h.lift || Adapt.finger(date).v <= 1))
+      sug = { kg: prev.kg + step, text: `Letztes Mal RPE ${prev.rpe} – genau am Ziel, aber leichter als davor (${old.kg >= 0 ? '+' : ''}${kgs(old.kg)} kg bei RPE ${old.rpe}). Du hast dich angepasst: +${kgs(step)} kg.` };
     if (h.reps && prev.reps && prev.reps !== h.reps) sug = { kg: sug.kg + 2.5 * (prev.reps - h.reps), text: sug.text + ` Umgerechnet von ${prev.reps} auf ${h.reps} Wiederholungen.` };
     return Object.assign({ prev: fromLog ? prev : null }, sug);
   }
