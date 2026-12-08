@@ -378,8 +378,7 @@
         <p class="meta">Ziel-RPE ${s.rpe[0]}–${s.rpe[1]} · ${dur(s)}</p>
         ${s.low ? `<p class="hint"><b>Low-Energy-Version:</b> ${e(gfill(s.low, Plan.dateOf(s)))}</p>` : ''}</article>`;
     } else if (d.stage === 'run') {
-      const mins = Math.round((Date.now() - d.startedAt) / 60000);
-      body = `<div class="run-meta"><span>${mins} min</span>${d.goal ? `<span class="goal">Ziel: ${e(d.goal)}</span>` : ''}</div>
+      body = `${d.goal ? `<div class="run-meta"><span class="goal">Ziel: ${e(d.goal)}</span></div>` : ''}
         ${d.adapt && d.adapt.reasons.length ? `<p class="banner tone-${d.f < 1 ? 'orange' : 'green'}"><b>${d.f < 1 ? 'Heute −' + Math.abs(Math.round((d.f - 1) * 100)) + ' % Umfang' : d.f > 1 ? 'Heute +' + Math.round((d.f - 1) * 100) + ' % Umfang' : 'Hinweis'}:</b> ${e(d.adapt.reasons.map(r => r.text).join(' '))}${d.adapt.noHard && s.low ? ' ' + e(s.low) : ''}</p>` : ''}
         ${window.Injury ? Injury.sessionCard() : ''}
         ${s.blocks.map((b, i) => blockHTML(b, i, true, d, null, baseB(s, i))).join('')}
@@ -403,7 +402,7 @@
   }
   // ---------- Log ----------
   const moreFields = (v, o) => `<details class="more"><summary>Mehr notieren (optional)</summary>
-      ${o && o.noMin ? '' : field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minSrc === 'u' ? v.minutes : ''}" placeholder="automatisch" inputmode="numeric">`, 'Leer lassen: die App misst oder schätzt die Dauer. Der Dehnblock zählt nicht mit.')}
+      ${o && o.noMin ? '' : field('Dauer in Minuten', `<input type="number" name="minutes" min="5" max="600" value="${v.minSrc === 'u' ? v.minutes : ''}" placeholder="automatisch" inputmode="numeric">`, 'Leer lassen: Die App schätzt die Dauer aus deinen Climbs und Blöcken – Pausen zählen nicht extra. Der Dehnblock zählt nicht mit.')}
       ${field('Board, Winkel, Grade', `<input type="text" name="board" value="${e(v.board || '')}" placeholder="z. B. TB2 40°, V2–V3">`)}
       ${field('Eine Sache, die besser wurde', `<textarea name="improved" rows="2">${e(v.improved || '')}</textarea>`)}
       ${field('Eine Sache, die ich gelernt habe', `<textarea name="learned" rows="2">${e(v.learned || '')}</textarea>`)}
@@ -486,9 +485,7 @@
     if (mode === 'plan') {
       const d = S().draft, s = curS(); r.cnt = {};
       Object.keys(f).forEach(k => { if (k.indexOf('cnt_') === 0 && f[k] != null) r.cnt[k.slice(4)] = f[k]; });
-      // Der Dehnblock zählt nicht in die Trainingslast: wurde er live abgehakt, seine Zeit von der gemessenen Dauer abziehen
-      const fx = s.blocks.findIndex(b => b.t === 'flex'), off = fx >= 0 && d.checks && d.checks[fx] ? s.blocks[fx].xmin * 60000 : 0;
-      r.e = Adapt.duration(s, r.cnt, d.startedAt, d.postAt ? d.postAt - off : d.postAt);
+      r.e = Adapt.duration(s, r.cnt);
       r.minutes = f.minutes || r.e.minutes; r.src = f.minutes ? 'u' : r.e.src; r.climbs = r.e.climbs;
     } else if (mode === 'late') {
       const s = Plan.findPlan(post.dataset.plan); r.cnt = {};
@@ -518,7 +515,7 @@
   function paintLoad(root) {
     const r = calcPost(root); if (!r) return;
     const p = $('#load-preview', root); if (!p) return;
-    const how = r.src === 'u' ? 'von dir eingetragen' : r.src === 'm' ? 'in der App gemessen' : r.src === 'e' ? (r.mode === 'plan' || r.mode === 'late' ? 'geschätzt aus deinen Zahlen' + (r.e.calibrated ? ', kalibriert an ' + r.e.calibrated + ' gemessenen Sessions' : '') : 'geschätzt aus deinen Climbs') : '';
+    const how = r.src === 'u' ? 'von dir eingetragen' : r.src === 'e' ? (r.mode === 'plan' || r.mode === 'late' ? 'geschätzt aus Plan und deinen Climbs' : 'geschätzt aus deinen Climbs') : '';
     p.innerHTML = r.minutes ? `${r.src === 'e' ? '≈ ' : ''}<b>${r.minutes} min</b>${how ? ' (' + how + ')' : ''}${r.f.rpe ? ` · Load <b>${Math.round(r.minutes * r.f.rpe)}</b>` : ' · RPE wählen für die Last'}` : '';
   }
   function collectPost(root) {
@@ -760,5 +757,18 @@
     });
     S().fixBt = 1; Store.save();
   }
-  document.addEventListener('DOMContentLoaded', () => { try { fixOldCounts(); } catch (err) {} render(); if (S().draft) renderSession(); });
+  // Früher hat die App die Dauer mit der Uhr gemessen und daraus ein Tempo je Einheit gelernt. Beides ist raus:
+  // gemessene und mit dem Tempo hochgerechnete Einträge werden einmalig aus Plan und Climbs neu geschätzt.
+  function fixClock() {
+    if (S().fixClock) return;
+    // Hochgerechnet wurde erst ab der ersten gemessenen Einheit derselben Art
+    const firstM = {}; S().sessions.forEach(x => { if (x.minSrc === 'm' && (!firstM[x.kind] || x.date < firstM[x.kind])) firstM[x.kind] = x.date; });
+    S().sessions.forEach(x => {
+      if (!x.planId || !x.counts || !firstM[x.kind] || x.date < firstM[x.kind] || (x.minSrc !== 'm' && x.minSrc !== 'e')) return;
+      const p = Plan.findPlan(x.planId); if (!p) return;
+      x.minutes = Adapt.est(Plan.scale(p, x.adaptF || 1), x.counts).minutes; x.minSrc = 'e'; x.load = Store.sessionLoad(x);
+    });
+    delete S().learn.pace; S().fixClock = 1; Store.invalidate && Store.invalidate(); Store.save();
+  }
+  document.addEventListener('DOMContentLoaded', () => { try { fixOldCounts(); } catch (err) {} try { fixClock(); } catch (err) {} render(); if (S().draft) renderSession(); });
 })();

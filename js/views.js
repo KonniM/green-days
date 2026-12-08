@@ -363,10 +363,9 @@
   };
   function learnedText() {
     const L = S().learn, out = [];
-    Object.keys(L.pace || {}).forEach(k => out.push(`${Plan.KINDS[k] ? Plan.KINDS[k].label : k}: dauert bei dir ${Math.round(L.pace[k].v * 100)} % der Planzeit (${L.pace[k].n} gemessen)`));
     Object.keys(L.ratio || {}).forEach(k => out.push(`${Plan.KINDS[k] ? Plan.KINDS[k].label : k}: du schaffst im Schnitt ${Math.round(L.ratio[k].v * 100)} % des Umfangs (${L.ratio[k].n} Einheiten)`));
     Object.keys(L.perClimb || {}).forEach(k => out.push(`${Plan.KINDS[k] ? Plan.KINDS[k].label : k}: ca. ${String(Math.round(L.perClimb[k].v * 10) / 10).replace('.', ',')} min pro Climb`));
-    return out.length ? e(out.join(' · ')) : 'Noch nichts – mit jeder geloggten Session werden Dauer- und Last-Schätzung genauer. Am genauesten: Session in der App starten und am Ende dort beenden, dann wird die Dauer gemessen.';
+    return out.length ? e(out.join(' · ')) : 'Noch nichts – mit jeder geloggten Session lernt die App, wie viel vom Plan du schaffst.';
   }
   A['settings-save'] = (el) => {
     const w = el.closest('.sheet-wrap'), f = readForm(w), p = S().profile;

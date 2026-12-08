@@ -1,5 +1,5 @@
 /* Green Days — Anpassung an dein tatsächliches Training.
-   1) Last schätzen: aus der Zahl deiner Climbs statt aus Minuten; gemessene Sessions kalibrieren die Schätzung.
+   1) Last schätzen: aus deinen Climbs und Blöcken, nie aus der Uhr – Pausen und Videos gehören zum Bouldern dazu.
    2) Sessions anpassen: Fingerstatus, ACWR, Extra-Sessions, Green-Day-Verlauf und dein übliches Pensum
       ergeben einen Faktor (0,5–1,2) für den Umfang der heutigen Einheit.
    Grundsatz: beim Gesamtumfang zügig steigern, solange Einheiten grün sind; gebremst wird dort, wo das
@@ -28,16 +28,11 @@
       }
       min += (b.min || 0) * (b.count ? 0.15 + 0.85 * Math.min(2, r) : 1);
     });
-    const pace = Store.learned('pace', s.kind);
-    return { raw: Math.round(min), minutes: Math.round(min * (pace ? pace.v : 1)), climbs, planClimbs: plan, capMin: Math.round(capSec / 60), ratio: rn ? rs / rn : 1, calibrated: pace ? pace.n : 0 };
+    return { raw: Math.round(min), minutes: Math.round(min), climbs, planClimbs: plan, capMin: Math.round(capSec / 60), ratio: rn ? rs / rn : 1 };
   }
-  // Dauer: gemessen, wenn die Session live in der App lief und plausibel ist – sonst geschätzt.
-  function duration(s, cnt, startedAt, endedAt) {
-    const e = est(s, cnt);
-    const el = startedAt && endedAt ? (endedAt - startedAt) / 60000 : 0;
-    if (el >= Math.max(15, e.raw * 0.5) && el <= e.raw * 1.7) return Object.assign(e, { minutes: Math.round(el), src: 'm' });
-    return Object.assign(e, { src: 'e' });
-  }
+  // Dauer: immer aus dem, was du gemacht hast – die Uhr misst Pausen, Videos und Quatschen mit, und dieselbe Einheit
+  // würde je nach Tag mal leichter, mal schwerer zählen als der Plan.
+  const duration = (s, cnt) => Object.assign(est(s, cnt), { src: 'e' });
   function freeMinutes(kind, climbs) {
     const l = Store.learned('perClimb', kind);
     return Math.round(BASE_MIN + (climbs || 0) * (l ? l.v : (PER_CLIMB[kind] || 5)));
@@ -45,7 +40,6 @@
   // Nach dem Speichern: Kalibrierung aktualisieren
   function learnFrom(log, e) {
     if (log.kind === 'mobility') return;
-    if (e && e.src === 'm' && e.raw > 0) Store.learn('pace', log.kind, clamp(log.minutes / e.raw, 0.6, 1.6));
     if (e && e.planClimbs > 0 && log.adaptF != null && !log.adaptT) Store.learn('ratio', log.kind, clamp((e.ratio || 1) * (log.adaptF || 1), 0.4, 1.5));
     if (!log.planId && log.minSrc === 'u' && log.climbs > 0 && log.minutes > BASE_MIN) Store.learn('perClimb', log.kind, clamp((log.minutes - BASE_MIN) / log.climbs, 0.5, 20));
   }

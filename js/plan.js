@@ -641,9 +641,8 @@
     const w = weekAt(D.add(ph.start, (+m[1] - 1) * 7));
     return w ? w.week.sessions.find(s => s.planId === planId) : null;
   }
-  // Mit deinem gelernten Tempo für diese Art Einheit (Adapt.est rechnet geloggte Einheiten genauso) – sonst zählt eine
-  // Einheit, die du genau nach Plan gemacht hast, als Extra-Last, nur weil sie bei dir länger dauert als die Plan-Minuten.
-  const plannedLoad = (s) => { if (s.kind === 'mobility' && !Store.s.settings.mobilityCounts) return 0; const p = Store.learned('pace', s.kind); return Math.round(s.min * (p ? p.v : 1) * (s.rpe[0] + s.rpe[1]) / 2); };
+  // Gleiche Rechnung wie für geloggte Einheiten (Adapt.est): Plan-Minuten × RPE. Eine Einheit nach Plan ist damit nie Extra-Last.
+  const plannedLoad = (s) => (s.kind === 'mobility' && !Store.s.settings.mobilityCounts) ? 0 : Math.round(s.min * (s.rpe[0] + s.rpe[1]) / 2);
   function plannedWeekLoad(monday) {
     const w = weekAt(monday); if (!w) return 0;
     return w.week.sessions.filter(s => !s.optional && !Store.s.skips[s.planId]).reduce((a, s) => a + plannedLoad(s), 0);
