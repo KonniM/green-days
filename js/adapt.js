@@ -173,9 +173,13 @@
     // 7) Extra-Last in dieser Woche
     //    Bis 15 % der Wochenlast (mindestens 150) sind freier Puffer – erst was darüber liegt, wird vom Rest der Woche abgezogen.
     const extra = weekExtra(date), rem = remainingPlanned(date), buf = Math.max(150, Math.round(0.15 * weekPlanned(date))), over = extra - buf;
+    //    Über dem Puffer entfallen alle Steigerungen: Das Mehr hast du diese Woche schon trainiert – sonst stünde „wird kürzer“ neben einem Plus.
     if (over > 0 && rem > 0) {
-      const k = clamp(1 - 0.7 * over / rem, 0.6, 1);
-      if (k < 0.97) { f = Math.min(f, f * k); why('down', `Diese Woche schon ${extra} Load zusätzlich zum Plan, ${over} mehr als der Puffer von ${buf} – der Rest der Woche wird ${k < 0.8 ? 'deutlich' : 'etwas'} kürzer.`); }
+      const k = clamp(1 - 0.7 * over / rem, 0.6, 1), ups = out.reasons.some(r => r.tone === 'up');
+      if (ups) { out.reasons = out.reasons.filter(r => r.tone !== 'up'); f = Math.min(f, 1); Object.keys(bf).forEach(i => { if (bf[i] > 1) delete bf[i]; }); }
+      const cut = k < 0.97;
+      if (cut) f *= k;
+      if (ups || cut) why(cut ? 'down' : 'info', `Diese Woche schon ${extra} Load zusätzlich zum Plan, ${over} mehr als der Puffer von ${buf}.${ups ? ' Die Steigerung, die dir deine Green Days gebracht hätten, hast du damit schon trainiert – heute nichts obendrauf.' : ''}${cut ? ` Der Rest der Woche wird ${k < 0.8 ? 'deutlich' : 'etwas'} kürzer.` : ''}`, cut);
     }
     // 8) Fingerlast in Punkten (js/fingerload.js): statisch und dynamisch getrennt – die eigentliche Risikogröße für Ringbänder und Gelenke.
     //    Über der Grenze werden nur die betroffenen Blöcke gekürzt, nicht die ganze Einheit.
