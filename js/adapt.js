@@ -33,6 +33,14 @@
   // Dauer: immer aus dem, was du gemacht hast – die Uhr misst Pausen, Videos und Quatschen mit, und dieselbe Einheit
   // würde je nach Tag mal leichter, mal schwerer zählen als der Plan.
   const duration = (s, cnt) => Object.assign(est(s, cnt), { src: 'e' });
+  // Dauer einer geloggten Plan-Einheit neu schätzen: Zählwerte über die gespeicherten Blocknamen zuordnen, nicht über die Position –
+  // der Plan kann sich seit dem Eintrag geändert haben. (Block-Faktoren von damals sind nicht gespeichert; es gilt adaptF.)
+  function estLog(x) {
+    const p = x && x.planId && Plan.findPlan(x.planId); if (!p || !x.counts) return null;
+    const s = Plan.scale(p, x.adaptF || 1), cnt = {};
+    s.blocks.forEach((b, i) => { if (!b.count) return; const k = Plan.logIdx(x, b.title); if (k >= 0 && x.counts[k] != null) cnt[i] = x.counts[k]; });
+    return est(s, cnt).minutes;
+  }
   function freeMinutes(kind, climbs) {
     const l = Store.learned('perClimb', kind);
     return Math.round(BASE_MIN + (climbs || 0) * (l ? l.v : (PER_CLIMB[kind] || 5)));
@@ -63,7 +71,13 @@
       if (s.date < mon || s.date > date) return;
       const load = Store.sessionLoad(s);
       if (!s.planId) extra += load;
-      else { const p = Plan.findPlan(s.planId); if (p) extra += Math.max(0, load - Plan.plannedLoad(p) * 1.1); }
+      else {
+        // Erwartet ist, was die App für diese Einheit vorgesehen hat: Plan-Minuten × Anpassung (adaptF) × dein RPE, solange er im
+        // Zielbereich liegt. Extra ist nur, was darüber hinausgeht – mehr Umfang als vorgesehen oder härter als der Rahmen.
+        const p = Plan.findPlan(s.planId); if (!p) return;
+        const fr = p.rpe || s.rpePlan, r = fr ? Math.min(s.rpe, fr[1]) : s.rpe, exp = p.min * (s.adaptF || 1) * r;
+        extra += Math.max(0, load - exp * 1.1);
+      }
     });
     return Math.round(extra);
   }
@@ -232,5 +246,5 @@
     return { kg: prev.kg, text: `Letztes Mal RPE ${prev.rpe}: Last halten, bis sie sich wie RPE ${target - 1} anfühlt.` };
   }
 
-  window.Adapt = { est, duration, freeMinutes, learnFrom, finger, factor, today, hangSuggest, weekExtra, PER_CLIMB };
+  window.Adapt = { est, estLog, duration, freeMinutes, learnFrom, finger, factor, today, hangSuggest, weekExtra, PER_CLIMB };
 })();

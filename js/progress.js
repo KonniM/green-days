@@ -299,8 +299,8 @@
       // Runden zählen, wie du sie einträgst. Nur wenn der Block härter war als sein Zielbereich (Block-RPE, sonst Pump über 6),
       // zählen sie etwas weniger – leichter als geplant macht aus 20 Runden aber nie mehr als 20.
       const eff = (title) => { const k = Plan.logIdx(x, title), br = x.blockRpe && k >= 0 ? x.blockRpe[k] : null, bl = pl.blocks.find(b => b.title === title), hi = bl && bl.rpeT ? bl.rpeT[1] : 6; return br ? Math.min(1, hi / Math.min(9, br)) : x.pump != null ? Math.min(1, 6 / Math.min(9, x.pump)) : 1; };
-      let rounds = 0, rTitle = null;
-      pl.blocks.forEach(b => { if (b.count && b.count.unit === 'Runden') { const n = cntOf(b.title); if (n != null) { rounds += n; rTitle = b.title; } } });
+      let rounds = 0, seR = 0;   // rounds: wie eingetragen (für die Minuten), seR: je Block mit dessen eigener Anstrengung
+      pl.blocks.forEach(b => { if (b.count && b.count.unit === 'Runden') { const n = cntOf(b.title); if (n != null) { rounds += n; seR += n * eff(b.title); } } });
       // Kapazität als EIN Wert: jede Einheit wird an ihrem eigenen Startwert aus Plan-Woche 1 gemessen (Circuits an Circuits,
       // ARC an ARC, Long Circuits an Long Circuits) und mit der Anstrengung verrechnet. So passen Montag, Mittwoch und Freitag zusammen.
       const ph = Plan.layout().find(q => q.id === pl.phaseId);
@@ -314,12 +314,12 @@
           const plan = blk.count.unit === 'Runden' ? midN(blk.count.n) * 40 / 60 : midN(blk.count.n) * (blk.count.sec || 0) / 60;   // was der Plan für diese Einheit vorsah
           const ref = blk.rpeT ? (blk.rpeT[0] + blk.rpeT[1]) / 2 : 5;
           // Im Zielbereich zählt die Einheit, wie sie ist; nur darüber oder darunter wird umgerechnet
-          const ef = br ? (blk.rpeT && br > blk.rpeT[1] ? blk.rpeT[1] / br : blk.rpeT && br < blk.rpeT[0] ? blk.rpeT[0] / br : blk.rpeT ? 1 : ref / br) : x.pump != null ? (arc ? 2 : 4) / Math.max(1, x.pump) : 1;
+          const ef = br ? (blk.rpeT && br > blk.rpeT[1] ? blk.rpeT[1] / br : blk.rpeT && br < blk.rpeT[0] ? blk.rpeT[0] / br : blk.rpeT ? 1 : ref / br) : x.pump != null ? Math.min(1, (arc ? 3 : 6) / Math.max(1, x.pump)) : 1;   // Pump: ARC bis 3/10, sonst bis 6/10 ist normal
           capP.push({ date: x.date, t: blk.title, min, plan, ef: Math.max(0.7, Math.min(1.2, ef)) });
         };
         if (rb) part(rb, cMin); if (lb) part(lb, lMin);
       }
-      if (rounds > 0 && !eased) put('se', 'Kraftausdauer', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Die Runden der 40-s-Circuits, so wie du sie einträgst. Nur wenn der Block härter war als geplant (Block-RPE über dem Zielbereich, ohne RPE: Pump über 6/10), zählen sie etwas weniger – mehr Runden nur durch Durchbeißen sind kein Fortschritt. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(rounds * eff(rTitle)));
+      if (rounds > 0 && !eased) put('se', 'Kraftausdauer', { short: 'Kraftausdauer', unit: 'Runden', fmt: rndF, pad: 2, note: 'Die Runden der 40-s-Circuits, so wie du sie einträgst. Nur wenn der Block härter war als geplant (Block-RPE über dem Zielbereich, ohne RPE: Pump über 6/10), zählen sie etwas weniger – mehr Runden nur durch Durchbeißen sind kein Fortschritt. Der echte Test ist der Benchmark-Circuit unter „Belastung“.' }, x.date, Math.round(seR));
     });
     // Ein Wert, ein Punkt pro Einheit: der Schnitt aus deinem jeweils letzten Stand bei Circuits, ARC und Long Circuits.
     // Die Linie beginnt erst, wenn jede Art einmal eingetragen ist (sonst fiele der Schnitt nur, weil eine neue Art dazukommt) –
@@ -335,7 +335,7 @@
       const vals = Object.keys(capLast).map(k => capLast[k]), avg = vals.reduce((x, y) => x + y, 0) / vals.length;
       if (anchor == null) { if (vals.length < need && D.diff(q.date, capP[0].date) < 10) return; anchor = avg; }
       put('cap', 'Kapazität (geschätzt)', { short: 'Kapazität', unit: '%', fmt: (y) => num(y, 0) + ' %', pad: 10, cur: true,
-        note: 'Ein Wert, der sich mit jeder eingetragenen Einheit bewegt. 100 % ist dein Start: dein Stand, sobald Circuits, ARC und Long Circuits je einmal eingetragen sind. Danach wird jede Einheit mit deiner ersten Einheit derselben Art verglichen – geschaffte Runden oder Minuten, im Zielbereich der Anstrengung so, wie du sie einträgst. Nur eine Einheit über dem Ziel-RPE zählt etwas weniger, eine unter dem Ziel etwas mehr (ohne Block-RPE: nach dem Pump). Dein Wert ist der Schnitt aus dem letzten Stand der drei Arten. Entlastungs- und Test-Wochen zählen nicht mit. War deine erste Woche kürzer oder härter als geplant, fällt der erste Sprung größer aus – das ist dann Aufholen, kein reiner Fitnessgewinn. Gilt für den Capacity-Block und ist ein Trend, kein Test – der Test ist der Benchmark-Circuit.' }, q.date, Math.round(avg / anchor * 100));
+        note: 'Ein Wert, der sich mit jeder eingetragenen Einheit bewegt. 100 % ist dein Start: dein Stand, sobald Circuits, ARC und Long Circuits je einmal eingetragen sind. Danach wird jede Einheit mit deiner ersten Einheit derselben Art verglichen – geschaffte Runden oder Minuten, im Zielbereich der Anstrengung so, wie du sie einträgst. Nur eine Einheit über dem Ziel-RPE zählt etwas weniger, eine unter dem Ziel etwas mehr. Ohne Block-RPE zählt nur ein Pump über dem Normalbereich etwas weniger (ARC über 3/10, sonst über 6/10). Dein Wert ist der Schnitt aus dem letzten Stand der drei Arten. Entlastungs- und Test-Wochen zählen nicht mit. War deine erste Woche kürzer oder härter als geplant, fällt der erste Sprung größer aus – das ist dann Aufholen, kein reiner Fitnessgewinn. Gilt für den Capacity-Block und ist ein Trend, kein Test – der Test ist der Benchmark-Circuit.' }, q.date, Math.round(avg / anchor * 100));
     });
     (S().benchmarks || []).forEach(b => { if (b.rounds != null) put('bench', 'Benchmark-Circuit', { short: 'Benchmark', unit: 'Runden', fmt: rndF, pad: 2, note: 'Dein Test: derselbe 40-s-Circuit bei gleichem Winkel, gleichen Griffen, gleichem Tempo. Hier zählt jede Runde direkt.' }, b.date, +b.rounds); });
     const ts = S().profile.trackingStart;

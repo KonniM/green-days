@@ -757,18 +757,31 @@
     });
     S().fixBt = 1; Store.save();
   }
-  // Früher hat die App die Dauer mit der Uhr gemessen und daraus ein Tempo je Einheit gelernt. Beides ist raus:
-  // gemessene und mit dem Tempo hochgerechnete Einträge werden einmalig aus Plan und Climbs neu geschätzt.
+  // Früher hat die App die Dauer mit der Uhr gemessen und daraus ein Tempo je Einheit gelernt. Beides ist raus.
+  // Einmalig: Geschätzte Einträge werden durch das damalige Tempo geteilt (so bleiben Block-Faktoren und Plan von damals erhalten),
+  // gemessene aus Plan und Climbs neu geschätzt – Zählwerte über die Blocknamen zugeordnet.
   function fixClock() {
-    if (S().fixClock) return;
-    // Hochgerechnet wurde erst ab der ersten gemessenen Einheit derselben Art
-    const firstM = {}; S().sessions.forEach(x => { if (x.minSrc === 'm' && (!firstM[x.kind] || x.date < firstM[x.kind])) firstM[x.kind] = x.date; });
-    S().sessions.forEach(x => {
-      if (!x.planId || !x.counts || !firstM[x.kind] || x.date < firstM[x.kind] || (x.minSrc !== 'm' && x.minSrc !== 'e')) return;
-      const p = Plan.findPlan(x.planId); if (!p) return;
-      x.minutes = Adapt.est(Plan.scale(p, x.adaptF || 1), x.counts).minutes; x.minSrc = 'e'; x.load = Store.sessionLoad(x);
-    });
-    delete S().learn.pace; S().fixClock = 1; Store.invalidate && Store.invalidate(); Store.save();
+    const v = S().fixClock || 0; if (v >= 2) return;
+    const touch = (x, m) => { if (m == null || m === x.minutes) return; x.minutes = m; x.load = Store.sessionLoad(x); };
+    if (!v) {
+      const pace = S().learn.pace || {}, firstM = {};   // hochgerechnet wurde erst ab der ersten gemessenen Einheit derselben Art
+      S().sessions.forEach(x => { if (x.minSrc === 'm' && (!firstM[x.kind] || x.date < firstM[x.kind])) firstM[x.kind] = x.date; });
+      S().sessions.forEach(x => {
+        if (!x.planId || !firstM[x.kind] || x.date < firstM[x.kind]) return;
+        if (x.minSrc === 'm') { const m = Adapt.estLog(x); if (m != null) { touch(x, m); x.minSrc = 'e'; } }
+        else if (x.minSrc === 'e' && pace[x.kind]) touch(x, Math.round(x.minutes / pace[x.kind].v));
+      });
+    } else {
+      // Die erste Fassung (fixClock 1) hat Zählwerte über die Blockposition im heutigen Plan zugeordnet. Wo das von der Zuordnung
+      // über die Blocknamen abweicht und der Eintrag genau ihren Wert trägt, war sie es – dann richtig neu schätzen.
+      S().sessions.forEach(x => {
+        if (!x.planId || !x.counts || x.minSrc !== 'e') return;
+        const p = Plan.findPlan(x.planId); if (!p) return;
+        const raw = Adapt.est(Plan.scale(p, x.adaptF || 1), x.counts).minutes, m = Adapt.estLog(x);
+        if (m != null && x.minutes === raw && m !== raw) touch(x, m);
+      });
+    }
+    delete S().learn.pace; S().fixClock = 2; Store.invalidate(); Store.save();
   }
   document.addEventListener('DOMContentLoaded', () => { try { fixOldCounts(); } catch (err) {} try { fixClock(); } catch (err) {} render(); if (S().draft) renderSession(); });
 })();

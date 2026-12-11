@@ -76,7 +76,17 @@
   const isSec = (h) => !!h && h.title === (window.Plan && Plan.SECOND_HANG);
   const lastLog = (grip) => S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1).map(s => (s.hangs || []).find(h => h.grip === grip && !isSec(h))).find(Boolean) || null;
   // Der Eintrag derselben Übung vor dem Eintrag h (ohne zweite Einheit und Band)
-  const before = (grip, h0) => { let seen = false; for (const s of S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1)) { const h = (s.hangs || []).find(x => x.grip === grip && !isSec(x)); if (!h) continue; if (seen) return h.band || h.rpe == null ? null : h; if (h === h0) seen = true; } return null; };
+  //   Nur vergleichbar bei gleicher Hängezeit und Leiste und ohne Test-Hänge (dort arbeitest du dich zum Maximum hoch)
+  const isTestH = (s, h) => { const p = s.planId && Plan.findPlan(s.planId), b = p && p.blocks[h.block]; return !!(b && b.hang && b.hang.test); };
+  const before = (grip, h0) => {
+    let seen = false;
+    for (const s of S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1)) {
+      const h = (s.hangs || []).find(x => x.grip === grip && !isSec(x)); if (!h) continue;
+      if (seen) return h.band || h.rpe == null || isTestH(s, h) || (h.secs || 0) !== (h0.secs || 0) || (h.edge || 0) !== (h0.edge || 0) ? null : h;
+      if (h === h0) { if (isTestH(s, h)) return null; seen = true; }
+    }
+    return null;
+  };
   const lastMain = (grip) => { const ss = S().sessions.slice().sort((x, y) => x.date < y.date ? 1 : -1); for (const s of ss) { const h = (s.hangs || []).find(x => x.grip === grip && !isSec(x) && !x.band); if (h) return { h, date: s.date }; } return null; };
   // Freitag: Montags-Last dieser Woche (oder der Vorschlag für den Montag) minus einem Abstand, RPE 7, keine eigene Steigerung.
   // Der Abstand richtet sich nach dem letzten Freitag: RPE 6 oder leichter → 2,5 kg, RPE 7 → 5 kg, RPE 8 oder mehr → 7,5 kg
