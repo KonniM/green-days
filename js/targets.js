@@ -32,7 +32,18 @@
     mod: (L) => fmt(R(L - 3.5), R(L - 2.5)), tech: (L) => fmt(R(L - 3), R(L - 2)), circ: (L) => fmt(R(L - 4.5), R(L - 3.5)),
     warm: (L) => fmt(0, Math.max(1, R(L - 4.5))), easy: (L) => fmt(0, Math.max(0, R(L - 5.5)))
   };
-  const fill = (line, date) => String(line).indexOf('{g:') < 0 ? line : String(line).replace(/\{g:(\w+)\}/g, (m, k) => TOK[k] ? TOK[k](level(date)) : m);
+  // Finger-Leiter am Block (No-Hangs, je Hand): Lasten aus dem heutigen Max-Hang-Vorschlag (Half Crimp, RPE 8) und dem Körpergewicht.
+  // (Körpergewicht + Zusatzlast) / 2 ist die Last pro Hand bei RPE 8 – die Leiter steigt bis knapp darunter.
+  const LADDER = { 4: [0.3, 0.5, 0.65, 0.75], 5: [0.3, 0.5, 0.65, 0.75, 0.85] };
+  function ladder(n, date) {
+    const w = bw(); if (!w) return '. Trag dein Körpergewicht im Profil ein, dann rechnet die App hier die kg aus deinem Max-Hang aus';
+    const hc = next({ grip: 'Half Crimp', target: 8, step: 1.25 }, date); if (!hc || hc.band || hc.kg == null) return '';
+    const per = (w + hc.kg) / 2, a = LADDER[n].map(f => Math.max(2.5, snap(per * f, 2.5)));
+    return `. Gewicht am Block: ${a.map(kgs).join(' → ')} kg (aus deinem Max-Hang: ${kgs(w)} kg ${hc.kg >= 0 ? '+' : '−'} ${kgs(Math.abs(hc.kg))} kg auf zwei Hände ≈ ${kgs(Math.round(per))} kg pro Hand). Fühlt sich ein Zug deutlich leichter oder schwerer an als die Zahl, nimm 2,5 kg mehr oder weniger`;
+  }
+  const fill = (line, date) => String(line).indexOf('{') < 0 ? line : String(line)
+    .replace(/\{g:(\w+)\}/g, (m, k) => TOK[k] ? TOK[k](level(date)) : m)
+    .replace(/\{k:ladder(\d)\}/g, (m, n) => LADDER[n] ? ladder(+n, date) : '');
   // Harte Fingerbelastungen aus dem Grad-Log: Durchstiege ab einem Grad unter dem Limit zählen voll, zwei Grade darunter halb,
   // jeder harte Versuch ohne Durchstieg zählt voll.
   function hiOf(grades, tries, date) {
