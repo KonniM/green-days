@@ -134,6 +134,13 @@
       sug = { kg: prev.kg + step, text: old.rpe > prev.rpe
         ? `Letztes Mal RPE ${prev.rpe} – genau am Ziel, aber leichter als davor (${old.kg >= 0 ? '+' : ''}${kgs(old.kg)} kg bei RPE ${old.rpe}). Du hast dich angepasst: +${kgs(step)} kg.`
         : `Letztes Mal RPE ${prev.rpe} – genau am Ziel, mit mehr Last als davor (${old.kg >= 0 ? '+' : ''}${kgs(old.kg)} kg bei RPE ${old.rpe}). Du hast dich angepasst: +${kgs(step)} kg.` };
+    // Hangboard-Hänge (Max Hangs, Grip-Rotation): Am Ziel-RPE gibt es immer einen kleinen Schritt – progressive Überlastung.
+    // Gebremst wird erst darüber (RPE Ziel+1: halten, 9+: runter) oder wenn die Finger sich melden.
+    else if (fromLog && !h.hold && !h.label && !h.lift && !h.test && !prev.band && sug && !sug.band && sug.kg === prev.kg && prev.rpe === tg) {
+      const fv = Adapt.finger(date).v;
+      sug = fv <= 1 ? { kg: prev.kg + step, text: `Letztes Mal RPE ${prev.rpe} – genau am Ziel: +${kgs(step)} kg. So steigt die Last jede Woche ein wenig. Wird es RPE ${tg + 1}, hält die App die Last.` }
+        : { kg: prev.kg, text: `Letztes Mal RPE ${prev.rpe} – am Ziel, aber die Finger melden sich (${fv}/10): diese Woche Last halten.` };
+    }
     if (h.reps && prev.reps && prev.reps !== h.reps) sug = { kg: sug.kg + 2.5 * (prev.reps - h.reps), text: sug.text + ` Umgerechnet von ${prev.reps} auf ${h.reps} Wiederholungen.` };
     return Object.assign({ prev: fromLog ? prev : null }, sug);
   }
@@ -158,14 +165,14 @@
     const plus = !h.label || /Zusatz/.test(h.label), sign = (v) => (plus && v >= 0 ? '+' : '') + kgs(v);
     if (D.diff(date, today) <= 6) return `Ziel heute: ${sign(now.kg)} kg – ${now.text}`;
     if (h.hold) now = next(Object.assign({}, h, { hold: false }), today) || now;   // Vorschau für eine Halte-Woche: vom selben Stand aus rechnen wie die Wochen davor
-    // Vorschau: ein Schritt pro Aufbauwoche, solange die letzte Einheit unter dem Ziel-RPE lag (so schlägt die App es auch vor);
-    // lag sie am Ziel, ein Schritt alle zwei Wochen. „now“ ist schon der Wert für die nächste Einheit – ist diese Woche
+    // Vorschau: ein Schritt pro Aufbauwoche, solange die letzte Einheit höchstens am Ziel-RPE lag (so schlägt die App es auch vor);
+    // bei Block- und Zusatzgewicht-Übungen am Ziel nur ein Schritt alle zwei Wochen. „now“ ist schon der Wert für die nächste Einheit – ist diese Woche
     // schon gehangen, gilt er für nächste Woche, und diese Woche zählt nicht noch einmal.
     const kNow = absWeek(today), k = absWeek(date), mon = D.monday(today);
     const doneWk = S().sessions.some(s => s.date >= mon && s.date <= today && (s.hangs || []).some(x => x.grip === h.grip && !isSec(x)));
     let build = 0; for (let i = kNow + 1; i <= k; i++) { const w = Plan.weekAt(D.add(lay()[0].start, i * 7)); if (w && !w.week.deload && !w.week.test) build++; }
     build = Math.max(0, build - (doneWk ? 1 : 0));
-    const rate = !now.prev ? 1 : now.prev.rpe > (h.target || 8) ? 0 : now.prev.rpe === (h.target || 8) ? 0.5 : 1;
+    const rate = !now.prev ? 1 : now.prev.rpe > (h.target || 8) ? 0 : now.prev.rpe === (h.target || 8) && h.label ? 0.5 : 1;   // Hangboard: auch am Ziel ein Schritt pro Woche
     const proj = snap(now.kg + (h.step || 1.25) * rate * build, h.step || 1.25);
     const goal = goalKg(h), p2 = lay().find(p => p.id === 'power2');
     const end = p2 ? absWeek(p2.start) - 1 : lastWeek();   // bis zum Test am Ende des zweiten Kraftblocks

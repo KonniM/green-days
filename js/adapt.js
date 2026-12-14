@@ -243,7 +243,7 @@
     if (target <= 6 && prev.rpe >= target + 2) return { kg: prev.kg - step * 2, text: `Letztes Mal Anstrengung ${prev.rpe}, Ziel ${target}: ${kgs(step * 2)} kg weniger – hier zählt Tempo, nicht Last.` };
     if (prev.rpe <= target - 2) return { kg: prev.kg + step * 2, text: `Letztes Mal RPE ${prev.rpe} – deutlich unter dem Ziel (${target}): +${kgs(step * 2)} kg.` };
     if (prev.rpe < target) return { kg: prev.kg + step, text: `Letztes Mal RPE ${prev.rpe}, Ziel ${target}: +${kgs(step)} kg.` };
-    return { kg: prev.kg, text: `Letztes Mal RPE ${prev.rpe}: Last halten, bis sie sich wie RPE ${target - 1} anfühlt.` };
+    return { kg: prev.kg, text: `Letztes Mal RPE ${prev.rpe}: Last halten, bis sie sich wie RPE ${!h.label && !h.lift ? target : target - 1} anfühlt.` };
   }
 
   window.Adapt = { est, estLog, duration, freeMinutes, learnFrom, finger, factor, today, hangSuggest, weekExtra, PER_CLIMB };
