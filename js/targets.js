@@ -32,12 +32,12 @@
     mod: (L) => fmt(R(L - 3.5), R(L - 2.5)), tech: (L) => fmt(R(L - 3), R(L - 2)), circ: (L) => fmt(R(L - 4.5), R(L - 3.5)),
     warm: (L) => fmt(0, Math.max(1, R(L - 4.5))), easy: (L) => fmt(0, Math.max(0, R(L - 5.5)))
   };
-  // Finger-Leiter am Block (No-Hangs, je Hand): Lasten aus dem heutigen Max-Hang-Vorschlag (Half Crimp, RPE 8) und dem Körpergewicht.
-  // (Körpergewicht + Zusatzlast) / 2 ist die Last pro Hand bei RPE 8 – die Leiter steigt bis knapp darunter.
+  // Finger-Leiter am Block (No-Hangs, je Hand): Lasten aus deinem letzten Max-Hang (Half Crimp, RPE 7–8) und dem Körpergewicht.
+  // (Körpergewicht + Zusatzlast) / 2 ist die Last pro Hand bei RPE 7–8 – die Leiter steigt bis knapp darunter.
   const LADDER = { 4: [0.3, 0.5, 0.65, 0.75], 5: [0.3, 0.5, 0.65, 0.75, 0.85] };
   function ladder(n, date) {
     const w = bw(); if (!w) return '. Trag dein Körpergewicht im Profil ein, dann rechnet die App hier die kg aus deinem Max-Hang aus';
-    const hc = next({ grip: 'Half Crimp', target: 8, step: 1.25 }, date); if (!hc || hc.band || hc.kg == null) return '';
+    const hc = lastLog('Half Crimp') || next({ grip: 'Half Crimp', target: 8, step: 1.25 }, date); if (!hc || hc.band || hc.kg == null) return '';   // was du zuletzt wirklich gehangen hast
     const per = (w + hc.kg) / 2, a = LADDER[n].map(f => Math.max(2.5, snap(per * f, 2.5)));
     return `. Gewicht am Block: ${a.map(kgs).join(' → ')} kg (aus deinem Max-Hang: ${kgs(w)} kg ${hc.kg >= 0 ? '+' : '−'} ${kgs(Math.abs(hc.kg))} kg auf zwei Hände ≈ ${kgs(Math.round(per))} kg pro Hand). Fühlt sich ein Zug deutlich leichter oder schwerer an als die Zahl, nimm 2,5 kg mehr oder weniger`;
   }
@@ -129,8 +129,11 @@
     sug = !fromLog ? { kg: prev.kg, text: 'Startwert – für diese Übung ist noch kein Gewicht mit RPE eingetragen. Trag es nach der Einheit ein (auch nachträglich über „Bearbeiten“), dann rechnet die App den nächsten Schritt.' } : h.hold ? (() => { const g = Adapt.hangSuggest(prev, date, h); if (g && g.band) return /stärkeres/.test(g.text) ? { kg: 0, band: true, text: 'Diese Woche gleiches Band, nicht steigern.' } : g; return g && g.kg < prev.kg ? g : { kg: prev.kg, text: 'Diese Woche die Last halten, nicht steigern.' }; })() /* halten heißt: nicht steigern – zu schwer wird trotzdem leichter */ : Adapt.hangSuggest(prev, date, h);
     // Am Ziel-RPE, aber dieselbe oder höhere Last fühlt sich leichter an als beim Eintrag davor: Die Anpassung ist da → ein kleiner Schritt statt halten
     const step = h.step || 1.25, tg = h.target || 8, old = fromLog && !h.hold && !prev.band && sug && !sug.band && sug.kg === prev.kg && prev.rpe === tg ? before(h.grip, prev) : null;
-    if (old && old.rpe > prev.rpe && prev.kg >= old.kg && (old.reps || 0) === (prev.reps || 0) && (h.lift || Adapt.finger(date).v <= 1))
-      sug = { kg: prev.kg + step, text: `Letztes Mal RPE ${prev.rpe} – genau am Ziel, aber leichter als davor (${old.kg >= 0 ? '+' : ''}${kgs(old.kg)} kg bei RPE ${old.rpe}). Du hast dich angepasst: +${kgs(step)} kg.` };
+    // Angepasst heißt: mehr oder gleich viel Last bei niedrigerem oder gleichem RPE – nicht beides unverändert
+    if (old && old.rpe >= prev.rpe && prev.kg >= old.kg && (old.rpe > prev.rpe || prev.kg > old.kg) && (old.reps || 0) === (prev.reps || 0) && (h.lift || Adapt.finger(date).v <= 1))
+      sug = { kg: prev.kg + step, text: old.rpe > prev.rpe
+        ? `Letztes Mal RPE ${prev.rpe} – genau am Ziel, aber leichter als davor (${old.kg >= 0 ? '+' : ''}${kgs(old.kg)} kg bei RPE ${old.rpe}). Du hast dich angepasst: +${kgs(step)} kg.`
+        : `Letztes Mal RPE ${prev.rpe} – genau am Ziel, mit mehr Last als davor (${old.kg >= 0 ? '+' : ''}${kgs(old.kg)} kg bei RPE ${old.rpe}). Du hast dich angepasst: +${kgs(step)} kg.` };
     if (h.reps && prev.reps && prev.reps !== h.reps) sug = { kg: sug.kg + 2.5 * (prev.reps - h.reps), text: sug.text + ` Umgerechnet von ${prev.reps} auf ${h.reps} Wiederholungen.` };
     return Object.assign({ prev: fromLog ? prev : null }, sug);
   }
@@ -155,18 +158,23 @@
     const plus = !h.label || /Zusatz/.test(h.label), sign = (v) => (plus && v >= 0 ? '+' : '') + kgs(v);
     if (D.diff(date, today) <= 6) return `Ziel heute: ${sign(now.kg)} kg – ${now.text}`;
     if (h.hold) now = next(Object.assign({}, h, { hold: false }), today) || now;   // Vorschau für eine Halte-Woche: vom selben Stand aus rechnen wie die Wochen davor
-    const goal = goalKg(h), kNow = absWeek(today), k = absWeek(date), p2 = lay().find(p => p.id === 'power2');
+    // Vorschau: ein Schritt pro Aufbauwoche, solange die letzte Einheit unter dem Ziel-RPE lag (so schlägt die App es auch vor);
+    // lag sie am Ziel, ein Schritt alle zwei Wochen. „now“ ist schon der Wert für die nächste Einheit – ist diese Woche
+    // schon gehangen, gilt er für nächste Woche, und diese Woche zählt nicht noch einmal.
+    const kNow = absWeek(today), k = absWeek(date), mon = D.monday(today);
+    const doneWk = S().sessions.some(s => s.date >= mon && s.date <= today && (s.hangs || []).some(x => x.grip === h.grip && !isSec(x)));
+    let build = 0; for (let i = kNow + 1; i <= k; i++) { const w = Plan.weekAt(D.add(lay()[0].start, i * 7)); if (w && !w.week.deload && !w.week.test) build++; }
+    build = Math.max(0, build - (doneWk ? 1 : 0));
+    const rate = !now.prev ? 1 : now.prev.rpe > (h.target || 8) ? 0 : now.prev.rpe === (h.target || 8) ? 0.5 : 1;
+    const proj = snap(now.kg + (h.step || 1.25) * rate * build, h.step || 1.25);
+    const goal = goalKg(h), p2 = lay().find(p => p.id === 'power2');
     const end = p2 ? absWeek(p2.start) - 1 : lastWeek();   // bis zum Test am Ende des zweiten Kraftblocks
     if (goal != null && goal > now.kg && end > kNow) {
-      const kg = snap(now.kg + (goal - now.kg) * Math.min(1, (k - kNow) / (end - kNow)), h.step || 1.25);
-      return `Geplant: ca. ${sign(kg)} kg – Leiter von heute ${sign(now.kg)} kg zum Richtwert für V11 / 8A (${sign(goal)} kg). Der genaue Wert kommt aus deinem letzten Eintrag.`;
+      const ramp = snap(now.kg + (goal - now.kg) * Math.min(1, (k - kNow) / (end - kNow)), h.step || 1.25);
+      if (ramp > proj) return `Geplant: ca. ${sign(ramp)} kg – Leiter von heute ${sign(now.kg)} kg zum Richtwert für V11 / 8A (${sign(goal)} kg). Der genaue Wert kommt aus deinem letzten Eintrag.`;
+      return `Geplant: ca. ${sign(proj)} kg, wenn es wie bisher läuft (nächste Einheit ${sign(now.kg)} kg, Richtwert für V11 / 8A ${sign(goal)} kg). Der genaue Wert kommt aus deinem letzten Eintrag.`;
     }
-    let build = 0; for (let i = absWeek(D.add(today, 6)) + 1; i <= k; i++) { /* alles bis in 6 Tagen zeigt noch „Ziel heute“ – gezählt wird erst danach */ const w = Plan.weekAt(D.add(lay()[0].start, i * 7)); if (w && !w.week.deload && !w.week.test) build++; }
-    // Vorschau: ein Schritt pro Aufbauwoche, solange die letzte Einheit unter dem Ziel-RPE lag (so schlägt die App es auch vor);
-    // lag sie am Ziel, ein Schritt alle zwei Wochen.
-    const rate = now.prev && now.prev.rpe >= (h.target || 8) ? 0.5 : 1;
-    const kg = snap(now.kg + (h.step || 1.25) * rate * build, h.step || 1.25);
-    return `Geplant: ca. ${sign(kg)} kg, wenn es wie bisher läuft (heute ${sign(now.kg)} kg). Der genaue Wert kommt aus deinem letzten Eintrag.${goal == null && (h.grip === 'Half Crimp' || h.grip === 'Weighted Pull-up') && !bw() ? ' Trag dein Körpergewicht in den Einstellungen ein, dann rechnet die App die Leiter bis zum Richtwert für 8A.' : ''}`;
+    return `Geplant: ca. ${sign(proj)} kg, wenn es wie bisher läuft (nächste Einheit ${sign(now.kg)} kg). Der genaue Wert kommt aus deinem letzten Eintrag.${goal == null && (h.grip === 'Half Crimp' || h.grip === 'Weighted Pull-up') && !bw() ? ' Trag dein Körpergewicht in den Einstellungen ein, dann rechnet die App die Leiter bis zum Richtwert für 8A.' : ''}`;
   }
   const hiFromHangs = (hangs) => R((hangs || []).reduce((a, x) => a + (x.grip !== 'Weighted Pull-up' && x.rpe >= 7 ? (x.sets || 1) : 0), 0));
 
