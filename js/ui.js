@@ -152,7 +152,7 @@
   }
   const baseB = (s, i) => s && s.base && s.base.blocks[i] !== s.blocks[i] ? s.base.blocks[i] : null;
   const planRefs = {}; let planRefN = 0;
-  function blockHTML(b, i, live, draft, date, b0) {
+  function blockHTML(b, i, live, draft, date, b0, open) {
     const src = Object.create(null);
     if (b0 && b0.lines && b.lines && b0.lines.length === b.lines.length) b.lines.forEach((l, k) => { src[l] = b0.lines[k]; });
     const dt = date || (draft && draft.date) || D.today();
@@ -177,7 +177,7 @@
     (b.phyList || (b.phy ? [b.phy] : [])).forEach(x => { extra += `<button class="link-row" data-act="phy-ex" data-c="${e(x[0])}" data-p="${x[1]}" data-ex="${e(x[2])}"><span>${e(x[3] || 'So geht die Übung')}</span><span>Ablauf & Video ›</span></button>`; });
     if (b.ex2 && find(b.ex2)) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex2)}" data-ref="${planRef()}"><span>${e(find(b.ex2).item.name_de)}</span><span>Cues & Video ›</span></button>`;
     if (rt) extra += b.t === 'warmup' ? `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>Die Übungen dazu mit Video</span><span>Ansehen ›</span></button>` : `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>${e(rt.item.name_de)}</span><span>Routine ›</span></button>`;
-    if (b.log === 'hang' && window.Loads) { const wl = Loads.line(b, dt); if (wl) lines = [wl].concat(lines); }
+    if (b.log === 'hang' && window.Loads) { const wl = Loads.line(b, dt, open); if (wl) lines = [wl].concat(lines); }
     // Ziel-RPE sichtbar machen, wo der Block eins hat und die Zeilen es nicht schon nennen (z. B. Technik-Fokus: 4–6)
     // Technik-Block: auch die Anzahl Boulder gehört in die erste Zeile (steht sonst nur in der Übersicht)
     const cntTxt = b.t === 'tech' && b.count ? `${Array.isArray(b.count.n) ? b.count.n.join('–') : b.count.n} ${b.count.unit} · ` : '';
@@ -698,8 +698,9 @@
     unskip: (el) => { delete S().skips[el.dataset.plan]; Store.save(); render(); },
     'plan-detail': (el) => {
       const p0 = Plan.findPlan(el.dataset.plan), s = (p0 && Adapt.today(el.dataset.plan, Plan.dateOf(p0))) || p0; if (!s) return;
+      const open = !Store.sessionForPlan(s.planId) && !S().skips[s.planId];
       sheet(s.title, `<p class="focus">${e(s.focus)}</p><p class="meta">${e(D.long(Plan.dateOf(s)))} · ${dur(s)} · Ziel-RPE ${s.rpe[0]}–${s.rpe[1]}${s.factor ? ' · angepasst' : ''}</p>
-        ${s.blocks.map((b, i) => blockHTML(b, i, false, null, Plan.dateOf(s), baseB(s, i))).join('')}
+        ${s.blocks.map((b, i) => blockHTML(b, i, false, null, Plan.dateOf(s), baseB(s, i), open)).join('')}
         ${s.low ? `<article class="card"><span class="eyebrow">Low-Energy-Version</span><p>${e(gfill(s.low, Plan.dateOf(s)))}</p></article>` : ''}
         <article class="card stop"><span class="eyebrow">Session beenden, wenn …</span><ul>${s.stop.map(x => `<li>${e(x)}</li>`).join('')}</ul></article>
         ${Store.sessionForPlan(s.planId) ? '' : `<button class="btn btn-primary btn-block" data-act="start" data-plan="${s.planId}">Session starten</button>`}`, { tall: true });

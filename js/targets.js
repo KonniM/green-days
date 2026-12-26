@@ -155,9 +155,10 @@
     if (key === 'pull' && h.reps) total *= 1 - 0.03 * (h.reps - 1);   // Tabelle = 1 Wiederholung; pro Wiederholung mehr ca. 3 % weniger
     return snap(total - w, h.step || 1.25);
   }
-  function line(b, date) {
+  // open: noch nicht geloggt und nicht ausgelassen – eine verpasste Einheit holst du heute nach, also gilt die Last von heute
+  function line(b, date, open) {
     const h = b.hang; if (!h || !window.Adapt) return null;
-    const today = D.today(); date = date || today; if (date < today) return null;
+    const today = D.today(); date = date || today; if (date < today) { if (!open) return null; date = today; }
     if (h.sec) { if (D.diff(date, today) > 6) return 'Last: 2,5–7,5 kg unter deiner Montags-Last dieser Woche, je nachdem wie sich der letzte Freitag angefühlt hat. Ziel RPE 7.'; const sc = second(h, date); if (!sc) return null; return sc.skip ? `Heute auslassen – ${sc.text}` : `Ziel heute: ${sc.kg >= 0 ? '+' : ''}${kgs(sc.kg)} kg – ${sc.text}`; }
     let now = next(h, today); if (!now) return null;
     if (h.test) return now.prev ? `Test: Deine letzte Trainingslast war ${(now.prev.kg >= 0 ? '+' : '') + kgs(now.prev.kg)} kg bei RPE ${now.prev.rpe}. Arbeite dich in drei Versuchen darüber hinaus.` : null;
