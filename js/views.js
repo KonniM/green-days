@@ -108,10 +108,10 @@
 
   // =============================== TIMER ===============================
   function presets() {
-    const w = Plan.weekAt(D.today());
     const fromPlan = [];
-    if (w) w.week.sessions.forEach(s0 => { const s = Adapt.today(s0.planId, Plan.dateOf(s0)) || s0;   // angepasste Zahlen, wie auf der Karte
-      s.blocks.forEach(b => ExTimer.block(b, D.today(), true).forEach(x => { if (!x.minor && !fromPlan.some(y => y.t.label === x.c.label && Timer.describe(y.t) === Timer.describe(x.c))) fromPlan.push({ t: x.c, sub: `${D.DAYS[s.dow]} · ${s.title}` }); })); });
+    const dow = D.dow(D.today());                     // heute und die kommenden Tage zuerst, Erledigtes danach
+    [0, 1, 2, 3, 4, 5, 6].forEach(i => Plan.plannedOn(D.add(D.monday(D.today()), (dow + i) % 7)).forEach(s0 => { const s = Adapt.today(s0.planId, Plan.dateOf(s0)) || s0;   // angepasste Zahlen, wie auf der Karte
+      s.blocks.forEach(b => ExTimer.block(b, D.today(), true).forEach(x => { if (!x.minor && !fromPlan.some(y => y.t.label === x.c.label && Timer.describe(y.t) === Timer.describe(x.c))) fromPlan.push({ t: x.c, sub: `${D.DAYS[D.dow(Plan.dateOf(s0))]} · ${s.title}` }); })); }));
     const std = [
       { t: { label: 'Max Hangs', prep: 10, work: 7, rest: 240, reps: 2, repName: 'Hang', workName: 'Hängen', repLabel: 'Hangs' }, sub: '2 × 7 s · 4 min Pause' },
       { t: { label: 'Aufwärm-Hangs', prep: 5, work: 7, rest: 60, reps: 4, repName: 'Hang', workName: 'Hängen', repLabel: 'Hangs' }, sub: '4 × 7 s · 1 min Pause, Last steigern' },

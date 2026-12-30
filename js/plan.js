@@ -649,6 +649,27 @@
     });
     return out;
   }
+  // Zu dicht beieinander? Nach einer verschobenen oder später gemachten Einheit rutschen die folgenden so weit nach hinten, dass
+  // zwischen zwei Einheiten wieder ein freier Tag liegt – bis der Plan von selbst passt. Gibt nur den Vorschlag zurück, ändert nichts.
+  function catchUp() {
+    const st = Store.s, today = D.today(), dr = st.draft && st.draft.planId ? st.draft : null, list = [], out = [];
+    const dates = st.sessions.filter(x => x.planId && x.kind !== 'mobility' && x.date <= today).map(x => x.date);
+    if (dr) dates.push(dr.date);
+    let prev = dates.sort().pop() || null, back = null;
+    for (let k = -1; k <= 10; k++) {
+      const w = weekAt(D.add(today, 7 * k)); if (!w) continue;
+      w.week.sessions.forEach(s => { if (!s.optional && s.kind !== 'mobility' && !st.skips[s.planId] && !(dr && dr.planId === s.planId) && !Store.sessionForPlan(s.planId) && dateOf(s) >= D.add(today, -4)) list.push(s); });
+    }
+    list.sort((a, b) => dateOf(a) !== dateOf(b) ? (dateOf(a) < dateOf(b) ? -1 : 1) : (a.baseDate < b.baseDate ? -1 : 1));
+    for (const s of list) {
+      const from = dateOf(s), need = prev ? D.add(prev, 2) : from;
+      if (from >= need) { if (out.length) { back = from; break; } if (from >= today) prev = from; continue; }   // passt; verpasste Tage ohne Nachbarn stehen unter „Noch nicht eingetragen“
+      const to = need > today ? need : today;
+      if (D.diff(to, s.baseDate) > 6) return null;            // mehr als 6 Tage Rückstand holt man nicht durch Schieben auf
+      out.push({ s, from, to }); prev = to;
+    }
+    return out.length ? { list: out, back, key: out[0].s.planId + '@' + out[0].from } : null;
+  }
   function findPlan(planId) {
     const list = layout();
     const ph = list.find(p => planId.indexOf(p.id + '-w') === 0); if (!ph) return null;
@@ -687,5 +708,5 @@
     const pl = x && x.planId ? findPlan(x.planId) : null;
     return pl ? pl.blocks.findIndex(b => b.title === title) : -1;
   }
-  window.Plan = { SECOND_HANG, PHASES, KINDS, EX, RT, ROUTINE_GOALS, GOAL_TITLES, titles, logIdx, scale, counts, layout, weekAt, plannedOn, findPlan, dateOf, plannedLoad, plannedWeekLoad, end, reset() { cache = null; weekCache = {}; } };
+  window.Plan = { SECOND_HANG, PHASES, KINDS, EX, RT, ROUTINE_GOALS, GOAL_TITLES, titles, logIdx, scale, counts, layout, weekAt, plannedOn, catchUp, findPlan, dateOf, plannedLoad, plannedWeekLoad, end, reset() { cache = null; weekCache = {}; } };
 })();

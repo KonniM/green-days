@@ -237,6 +237,17 @@
       <button class="btn btn-ghost" data-act="more" data-plan="${s.planId}" aria-label="Verschieben oder auslassen">⋯</button></div></article>`;
   }
 
+  // Folgende Einheiten nachziehen, wenn durch Verschieben zwei zu dicht liegen
+  function shiftHTML(c) {
+    const day = (d) => D.fmt(d, { day: 'numeric', month: 'short' }).replace(/\.$/, ''), wd = (d) => D.DAYS[D.dow(d)], show = c.list.length > 6 ? c.list.slice(0, 5) : c.list;
+    return `<p>„${e(c.list[0].s.title)}“ liegt zu dicht an der Einheit davor. Die nächsten Einheiten rutschen mit, damit immer ein Ruhetag dazwischen ist.</p>
+      ${show.map(x => `<div class="shift-row"><span>${e(x.s.title)}</span><em>${wd(x.from)} → <b>${wd(x.to)}, ${e(day(x.to))}</b></em></div>`).join('')}
+      ${show.length < c.list.length ? `<p class="meta">… und ${c.list.length - show.length} weitere</p>` : ''}
+      ${c.back ? `<p class="hint">Ab ${e(D.fmt(c.back, { weekday: 'long', day: 'numeric', month: 'long' }))} läuft der Plan wieder normal.</p>` : ''}
+      <div class="actions"><button class="btn btn-primary" data-act="shift-save">Mitschieben</button><button class="btn btn-ghost" data-act="shift-off">So lassen</button></div>`;
+  }
+  const shiftOpen = () => { const c = Plan.catchUp(); return c && S().shiftOff !== c.key ? c : null; };
+
   // ---------- Heute ----------
   function acwrProjection(today) {
     const sun = D.add(D.monday(today), 6), extra = {};
@@ -320,18 +331,22 @@
     if (dr) h += dr.date < today
       ? `<article class="card resume"><span class="eyebrow">Noch nicht abgeschlossen</span><h3>${e(dr.title)} · ${e(D.fmt(dr.date, { weekday: 'long' }))}</h3><p class="hint">Diese Session wurde gestartet, aber nie geloggt. Schließ sie ab – sie wird mit dem richtigen Datum eingetragen.</p><div class="actions"><button class="btn btn-primary" data-act="draft-finish">Abschließen & loggen</button><button class="btn btn-ghost" data-act="draft-discard">Verwerfen</button></div></article>`
       : `<article class="card resume"><h3>Laufende Session: ${e(dr.title)}</h3><div class="actions"><button class="btn btn-primary" data-act="resume">Weiter</button><button class="btn btn-ghost" data-act="draft-finish">Loggen</button><button class="btn btn-ghost" data-act="draft-discard">Verwerfen</button></div></article>`;
+    const shift = shiftOpen(), inShift = (s) => !!shift && shift.list.some(x => x.s.planId === s.planId);
+    if (shift) h += `<article class="card"><span class="eyebrow">Termine anpassen</span>${shiftHTML(shift)}</article>`;
     // Einheiten der letzten Tage, die weder geloggt noch ausgelassen sind
     const open = [];
-    for (let i = 1; i <= 4; i++) { const d = D.add(today, -i); Plan.plannedOn(d).forEach(s => { if (!s.optional && s.kind !== 'mobility' && !S().skips[s.planId] && !Store.sessionForPlan(s.planId) && !(dr && dr.planId === s.planId)) open.push({ d, s }); }); }
+    for (let i = 1; i <= 4; i++) { const d = D.add(today, -i); Plan.plannedOn(d).forEach(s => { if (!s.optional && s.kind !== 'mobility' && !S().skips[s.planId] && !Store.sessionForPlan(s.planId) && !(dr && dr.planId === s.planId) && !inShift(s)) open.push({ d, s }); }); }
     if (open.length) h += `<article class="card"><span class="eyebrow">Noch nicht eingetragen</span>${open.map(o => `<div class="open-row"><span><b>${e(o.s.title)}</b><em>${e(D.fmt(o.d, { weekday: 'long', day: 'numeric', month: 'short' }))}</em></span><span class="actions"><button class="btn btn-primary btn-sm" data-act="late-log" data-plan="${o.s.planId}">Nachtragen</button><button class="btn btn-ghost btn-sm" data-act="skip" data-plan="${o.s.planId}">Ausgelassen</button></span></div>`).join('')}
       <p class="hint">Nachgetragene Einheiten zählen mit ihrem Datum in Last und ACWR.</p></article>`;
     h += morningCard(today) + retroCard(today);
-    const planned = Plan.plannedOn(today);
+    // Heute schon trainiert und die zweite Einheit soll mitrutschen: nicht zusätzlich als gekürzte Karte zeigen
+    const trained = Store.sessionsOn(today).some(x => x.planId && x.kind !== 'mobility');
+    const planned = Plan.plannedOn(today).filter(s => !(trained && inShift(s)));
     const main = planned.filter(s => s.kind !== 'mobility' || !s.optional), opt = planned.filter(s => s.kind === 'mobility' && s.optional);
     if (main.length) h += main.map(s => sessionCard(s, today)).join('');
     else if (w) {
       let next = null;
-      for (let d = D.add(today, 1), i = 0; i < 10 && !next; i++, d = D.add(d, 1)) next = Plan.plannedOn(d).find(s => !s.optional && !S().skips[s.planId]) && { d, s: Plan.plannedOn(d).find(s => !s.optional && !S().skips[s.planId]) };
+      for (let d = D.add(today, 1), i = 0; i < 10 && !next; i++, d = D.add(d, 1)) { const s = Plan.plannedOn(d).find(s => !s.optional && !S().skips[s.planId] && !Store.sessionForPlan(s.planId)); if (s) next = { d, s }; }
       h += `<article class="card rest"><span class="eyebrow">Ruhetag</span><h3>Heute passiert die Anpassung.</h3>
         <p>Schlaf, Essen und Trinken machen aus der letzten Session den nächsten Green Day.</p>
         ${next ? `<p class="meta">Nächste Einheit: ${e(D.fmt(next.d, { weekday: 'long' }))} · ${e(next.s.title)}</p>` : ''}</article>`;
@@ -695,7 +710,9 @@
         <button class="btn btn-ghost btn-block" data-act="skip" data-plan="${s.planId}">Diese Einheit auslassen</button>
         ${s.low ? `<p class="hint"><b>Statt auslassen – Low-Energy-Version:</b> ${e(gfill(s.low, Plan.dateOf(s)))}</p>` : ''}</div>`);
     },
-    'move-save': (el) => { const w = el.closest('.sheet-wrap'), f = readForm(w); if (f.to) { S().moves[el.dataset.plan] = f.to; Store.save(); } closeSheet(w); render(); },
+    'move-save': (el) => { const w = el.closest('.sheet-wrap'), f = readForm(w); if (f.to) { S().moves[el.dataset.plan] = f.to; Store.save(); } closeSheet(w); render(); const c = f.to && shiftOpen(); if (c) sheet('Rest mitschieben?', shiftHTML(c)); },
+    'shift-save': () => { const c = Plan.catchUp(); if (c) { c.list.forEach(x => { S().moves[x.s.planId] = x.to; }); Store.save(); } $$('.sheet-wrap').forEach(closeSheet); render(); if (c) toast(c.list.length === 1 ? 'Verschoben.' : `${c.list.length} Einheiten verschoben.`); },
+    'shift-off': () => { const c = Plan.catchUp(); if (c) { S().shiftOff = c.key; Store.save(); } $$('.sheet-wrap').forEach(closeSheet); render(); },
     skip: (el) => { S().skips[el.dataset.plan] = true; Store.save(); $$('.sheet-wrap').forEach(closeSheet); render(); },
     unskip: (el) => { delete S().skips[el.dataset.plan]; Store.save(); render(); },
     'plan-detail': (el) => {

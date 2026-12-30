@@ -203,7 +203,7 @@
       if (a.ratio != null && a.ratio > 1.5 && a.chronic > 0) {
         const allowed = 1.5 * a.chronic - (a.acute - pl * f);
         const k = clamp(allowed / pl, 0.6, f);
-        if (k < f - 0.02) { why('down', `Mit der vollen Einheit läge deine Wochenlast beim ${num(a.ratio)}-Fachen deines 4-Wochen-Schnitts – gekürzt, damit es kein Spike über 1,5 wird.`); f = k; }
+        if (k < f - 0.02) { const dbl = real().find(x => x.date === date && x.planId !== s.planId); why('down', `${dbl ? `Heute schon „${dbl.title}“ trainiert. ` : ''}Mit der vollen Einheit läge deine Wochenlast beim ${num(a.ratio)}-Fachen deines 4-Wochen-Schnitts – gekürzt, damit es kein Spike über 1,5 wird.`); f = k; }
       } else if (a.ratio != null && a.ratio > 1.3 && f > 1) { f = 1; why('down', `Wochenlast beim ${num(a.ratio)}-Fachen deines 4-Wochen-Schnitts – heute Plan-Umfang, keine zusätzliche Steigerung.`, false); }
     }
     out.f = clamp(Math.round(f * 20) / 20, 0.5, 1.2);
