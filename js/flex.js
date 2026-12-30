@@ -75,7 +75,7 @@
       ls.forEach(l => { if (out.length >= n) return; const c = first(cands(goal, l.id, l.score)); if (c) { used[c] = 1; out.push({ id: c, lim: l }); } });
       return out;
     };
-    const tgt = (goal, t, min) => { if (!t) return; items.push({ ex: t.ex, id: t.ex ? t.ex.id : null, step: t.step, name: t.name, role: `Zielposition ${GNAME[goal]} · Stufe ${t.n}/${t.total}`, min, dose: t.dose, crit: t.step.criterion_de, goal: GID[goal] }); };
+    const tgt = (goal, t, min) => { if (!t) return; items.push({ ex: t.ex, id: t.ex ? t.ex.id : null, step: t.step, n: t.n, name: t.name, role: `Zielposition ${GNAME[goal]} · Stufe ${t.n}/${t.total}`, min, dose: t.dose, crit: t.step.criterion_de, goal: GID[goal] }); };
     const eng = (goal, p, min) => push(p.id, `Dein Engpass (${GNAME[goal]})`, min, { why: limOf(p.lim.id).name_de });
     if (light) {
       push('cossack', 'Einstieg', 2); push('frog', 'Mittelspagat locker', 3); push('ppnf', 'Pancake locker', 3); push('lifts', 'Aktiv', 2);
@@ -158,14 +158,14 @@
     return `${ol(stp.cues_de)}${(stp.mistakes_de || []).length ? `<p><span class="tag">Typische Fehler</span> ${e(stp.mistakes_de.join(' · '))}</p>` : ''}`;
   }
   function itemHTML(it, open) {
-    const x = it.ex, t = x && x.timer, src = it.step ? null : x.src;
+    const x = it.ex, t = x ? ExTimer.flex(x, it.lt) : it.step ? ExTimer.goal(it.goal, it.n, it.step) : null, src = it.step ? null : x.src;
     // Eigenes Video der Übung (Stay Flexy) vor dem Video der Ziel-Stufe
     const cl = x && x.clip ? clipHTML(x, 'clip-sm') : it.step ? clipHTML(it.step, 'clip-sm') : clip(src, 'clip-sm');
     return `<div class="drill fx-item"><span class="eyebrow">${e(it.role)} · ${it.min} min</span><b>${e(it.name)}</b>
       ${it.why ? `<p><span class="tag">Engpass</span> ${e(it.why)}</p>` : ''}<p><span class="tag">Dosis</span> ${e(it.dose || '')}</p>
       ${it.crit ? `<p><span class="tag">Nächste Stufe, wenn</span> ${e(it.crit)}</p>` : ''}${it.lt && x && x.kind_de === 'Anspannen-Entspannen' ? '<p class="hint">Heute nur locker halten – die Schritte mit Anspannen lässt du weg.</p>' : ''}${cl}
       <details class="more"${open ? ' open' : ''}><summary>So geht’s</summary>${howHTML(it)}</details>
-      ${t ? `<button class="btn btn-ghost btn-sm" data-act="flex-timer" data-id="${e(x.id)}">⏱ Timer${t.restName ? ' (eine Runde)' : ''}</button>` : ''}
+      ${ExTimer.btn(t)}
       ${it.goal ? `<button class="link-row" data-act="goal-open" data-id="${e(it.goal)}"><span>Wert eintragen · alle Stufen</span><span>›</span></button>` : ''}</div>`;
   }
   // Zeilen für die Block-Übersicht (Plan-Ansicht)
@@ -229,11 +229,7 @@
       <h4 class="sec-h">So geht’s</h4>${ol(x.steps_de)}
       <p><span class="tag">Hier spürst du es</span> ${e(x.feel_de || '')}</p><p><span class="tag">Zurück, wenn</span> ${e(x.stop_de || '')}</p>
       <h4 class="sec-h">Dosis</h4><ul class="points"><li>Nach dem Training: ${e(x.dose_de)}</li><li>Leichte Version (Entlastungswoche): ${e(x.light_de)}</li></ul>
-      ${x.timer ? `<button class="btn btn-ghost btn-block" data-act="flex-timer" data-id="${e(x.id)}">⏱ Timer${x.timer.restName ? ' (eine Runde)' : ''}</button>` : ''}`, { tall: true });
-  };
-  A['flex-timer'] = (el) => {
-    const x = exOf(el.dataset.id), t = x && x.timer; if (!t) return;
-    Timer.open({ label: x.name_de, prep: 10, work: t.work, rest: t.rest || 0, reps: t.reps || 1, workName: t.workName || 'Halten', restName: t.restName, repName: t.restName ? 'Durchgang' : 'Satz' });
+      ${ExTimer.btn(ExTimer.flex(x), null, 'btn-ghost btn-block')}`, { tall: true });
   };
   A['flex-done'] = (el) => {
     const d = st().done, i = d.indexOf(D.today());

@@ -172,20 +172,22 @@
     // Board-Blöcke: den Technik-Fokus auch am Limit anwenden
     if (b.t === 'board' && window.TT) { const bl = TT.boardLine(Plan.weekAt(dt)); if (bl) lines = lines.concat(bl); }
     // Übung aus dem Block heraus öffnen: die Zeilen des Blocks gehen mit, damit oben „Heute laut Plan“ steht
-    const planRef = () => { const k = 'p' + (++planRefN); planRefs[k] = { title: b.title, lines: () => lines.map(l => gfill(l, dt)) }; return k; };   // liest die Zeilen erst beim Öffnen, inkl. Tagesziel in kg
+    const tms = window.ExTimer ? ExTimer.block(b, dt, open || live) : [];
+    // Der Timer des Blocks geht mit – mit den Zahlen von heute statt der allgemeinen der Bibliothek
+    const planRef = (pick) => { const k = 'p' + (++planRefN); planRefs[k] = { title: b.title, lines: () => lines.map(l => gfill(l, dt)), timers: () => { const l = tms.filter(pick || (x => x.main)); return l.length ? ExTimer.blockBtns(b, dt, open || live, live ? i : null, l) : ''; } }; return k; };   // liest die Zeilen erst beim Öffnen, inkl. Tagesziel in kg
     if (ex && !(b.t === 'goal' && window.Goals && Goals.cur(b.goal))) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex)}" data-ref="${planRef()}"><span>${e(ex.item.name_de)}</span><span>Cues & Video ›</span></button>`;
-    (b.phyList || (b.phy ? [b.phy] : [])).forEach(x => { extra += `<button class="link-row" data-act="phy-ex" data-c="${e(x[0])}" data-p="${x[1]}" data-ex="${e(x[2])}"><span>${e(x[3] || 'So geht die Übung')}</span><span>Ablauf & Video ›</span></button>`; });
-    if (b.ex2 && find(b.ex2)) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex2)}" data-ref="${planRef()}"><span>${e(find(b.ex2).item.name_de)}</span><span>Cues & Video ›</span></button>`;
+    (b.phyList || (b.phy ? [b.phy] : [])).forEach(x => { extra += `<button class="link-row" data-act="phy-ex" data-c="${e(x[0])}" data-p="${x[1]}" data-ex="${e(x[2])}" data-ref="${planRef(t => t.only ? t.only.indexOf(x[2]) >= 0 : t.main)}"><span>${e(x[3] || 'So geht die Übung')}</span><span>Ablauf & Video ›</span></button>`; });
+    if (b.ex2 && find(b.ex2)) extra += `<button class="link-row" data-act="lib-open" data-id="${e(b.ex2)}" data-ref="${planRef(t => t.ladder)}"><span>${e(find(b.ex2).item.name_de)}</span><span>Cues & Video ›</span></button>`;
     if (rt) extra += b.t === 'warmup' ? `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>Die Übungen dazu mit Video</span><span>Ansehen ›</span></button>` : `<button class="link-row" data-act="routine-open" data-id="${e(b.routine)}"><span>${e(rt.item.name_de)}</span><span>Routine ›</span></button>`;
     if (b.log === 'hang' && window.Loads) { const wl = Loads.line(b, dt, open); if (wl) lines = [wl].concat(lines); }
     // Ziel-RPE sichtbar machen, wo der Block eins hat und die Zeilen es nicht schon nennen (z. B. Technik-Fokus: 4–6)
     // Technik-Block: auch die Anzahl Boulder gehört in die erste Zeile (steht sonst nur in der Übersicht)
     const cntTxt = b.t === 'tech' && b.count ? `${Array.isArray(b.count.n) ? b.count.n.join('–') : b.count.n} ${b.count.unit} · ` : '';
     if (b.rpeT && !lines.some(l => /RPE/.test(l))) lines = [`${cntTxt}Ziel: RPE ${b.rpeT[0]}–${b.rpeT[1]}${b.t === 'tech' ? ' – flüssig und sauber, kein Boulder am Limit' : ''}`].concat(lines);
-    let ctrl = '';
+    // Timer auch in den Details, nicht nur im laufenden Training – dort ohne Eintrag danach
+    let ctrl = tms.length ? ExTimer.blockBtns(b, dt, open || live, live ? i : null, tms) : '';
+    if (b.rest) ctrl += `<div class="rest-row"><span>${e(b.restName || 'Pause')}</span>${b.rest.map(r => `<button class="chip chip-btn" data-act="rest-timer" data-sec="${r}">${Timer.mmss(r)}</button>`).join('')}</div>`;
     if (live) {
-      if (b.timer) ctrl += `<button class="btn btn-primary" data-act="block-timer" data-i="${i}">⏱ Timer starten</button>`;
-      if (b.rest) ctrl += `<div class="rest-row"><span>Pause</span>${b.rest.map(r => `<button class="chip chip-btn" data-act="rest-timer" data-sec="${r}">${Timer.mmss(r)}</button>`).join('')}</div>`;
       if (b.log === 'hang') {
         const hs = (draft.hangs || []).filter(h => h.block === i);
         if (hs.length) ctrl += `<p class="logged">${hs.map(h => `${h.secs ? `${h.sets} × ${h.secs} s · ` : ''}${h.band ? 'Band' : `${h.kg >= 0 && !b.hang.label ? '+' : ''}${h.kg} kg`} · RPE ${h.rpe}`).join('<br>')}</p>`;
@@ -615,8 +617,8 @@
     'back-run': () => { S().draft.stage = 'run'; Store.save(); renderSession(); },
     'block-check': (el) => { const d = S().draft; d.checks[el.dataset.i] = !d.checks[el.dataset.i]; if (window.Flex) Flex.onCheck(curS().blocks[el.dataset.i], d.checks[el.dataset.i], d.date); Store.save(); renderSession(); },
     'block-timer': (el) => {
-      const d = S().draft, i = +el.dataset.i, b = curS().blocks[i];
-      Timer.open(b.timer, { onDone: (res) => {
+      const d = S().draft, i = +el.dataset.i, b = curS().blocks[i], t = ExTimer.block(b, d.date, true).find(x => x.main); if (!t) return;
+      Timer.open(t.c, { onDone: (res) => {
         if (b.log === 'cap') { d.capSec += res.workSec; d.done = d.done || {}; d.done[i] = (d.done[i] || 0) + (res.reps || 0); d.checks[i] = true; Store.save(); renderSession(); toast(`${res.reps} ${b.count ? b.count.unit : ''} · ${Timer.mmss(res.workSec)} Kletterzeit notiert.`); }
         else if (b.log === 'hang') hangSheet(i, res.reps);
         else { d.checks[i] = true; Store.save(); renderSession(); }

@@ -110,7 +110,8 @@
   function presets() {
     const w = Plan.weekAt(D.today());
     const fromPlan = [];
-    if (w) w.week.sessions.forEach(s => s.blocks.forEach(b => { if (b.timer && !fromPlan.some(x => x.t.label === b.timer.label && x.t.reps === b.timer.reps)) fromPlan.push({ t: b.timer, sub: `${D.DAYS[s.dow]} · ${s.title}` }); }));
+    if (w) w.week.sessions.forEach(s0 => { const s = Adapt.today(s0.planId, Plan.dateOf(s0)) || s0;   // angepasste Zahlen, wie auf der Karte
+      s.blocks.forEach(b => ExTimer.block(b, D.today(), true).forEach(x => { if (!x.minor && !fromPlan.some(y => y.t.label === x.c.label && Timer.describe(y.t) === Timer.describe(x.c))) fromPlan.push({ t: x.c, sub: `${D.DAYS[s.dow]} · ${s.title}` }); })); });
     const std = [
       { t: { label: 'Max Hangs', prep: 10, work: 7, rest: 240, reps: 2, repName: 'Hang', workName: 'Hängen', repLabel: 'Hangs' }, sub: '2 × 7 s · 4 min Pause' },
       { t: { label: 'Aufwärm-Hangs', prep: 5, work: 7, rest: 60, reps: 4, repName: 'Hang', workName: 'Hängen', repLabel: 'Hangs' }, sub: '4 × 7 s · 1 min Pause, Last steigern' },
@@ -124,7 +125,7 @@
   let presetCache = [];
   function viewTimer() {
     const p = presets(); presetCache = p.fromPlan.concat(p.std);
-    const row = (x, i) => `<button class="preset" data-act="preset" data-i="${i}"><span class="preset-ic">⏱</span><span class="preset-main"><b>${e(x.t.label)}${x.t.reps > 1 ? ` · ${x.t.reps} × ${Timer.dur(x.t.work)}` : ''}</b><em>${e(x.sub)}</em></span><span class="preset-t">${Timer.mmss(Timer.total(x.t))}</span></button>`;
+    const row = (x, i) => `<button class="preset" data-act="preset" data-i="${i}"><span class="preset-ic">⏱</span><span class="preset-main"><b>${e(x.t.label)}${x.t.reps > 1 ? ` · ${e(Timer.describe(x.t, true))}` : ''}</b><em>${e(x.sub)}</em></span><span class="preset-t">${Timer.isMan(x.t) ? '' : Timer.mmss(Timer.total(x.t))}</span></button>`;
     return `<div class="date-head"><h1>Timer</h1><span>Ton an, Bildschirm bleibt wach</span></div>
       ${p.fromPlan.length ? `<h3 class="list-h">Aus dieser Woche</h3>${p.fromPlan.map((x, i) => row(x, i)).join('')}` : ''}
       <h3 class="list-h">Pause zwischen Versuchen</h3>
@@ -273,11 +274,11 @@
     } else {
       // Aus einem Plan-Block geöffnet: die Zahlen des Plans gelten, allgemeine Dosierungen nur eingeklappt zur Info
       const ref = el.dataset.ref && UI.planRefs ? UI.planRefs()[el.dataset.ref] : null;
-      h += ref ? `<article class="card plan-now"><span class="eyebrow">Heute laut Plan · ${e(ref.title)}</span><ul class="points">${(typeof ref.lines === 'function' ? ref.lines() : ref.lines).map(l => `<li>${e(l)}</li>`).join('')}</ul><p class="meta">Diese Zahlen gelten. Unten steht, wie die Übung grundsätzlich geht.</p></article>` : '';
+      h += ref ? `<article class="card plan-now"><span class="eyebrow">Heute laut Plan · ${e(ref.title)}</span><ul class="points">${(typeof ref.lines === 'function' ? ref.lines() : ref.lines).map(l => `<li>${e(l)}</li>`).join('')}</ul>${ref.timers ? ref.timers() : ''}<p class="meta">Diese Zahlen gelten. Unten steht, wie die Übung grundsätzlich geht.</p></article>` : '';
       h += `<p class="lead">${e(x.purpose_de || '')}</p>${clipHTML(x)}${x.clip ? '' : videoHTML(x.video)}`;
       const dose = doseHTML(x.dose, f.type === 'mob' ? 'mobility' : 'strength');
       h += ul('So geht’s', x.how_de, 'steps') + (ref && dose ? `<details class="more"><summary>Allgemeine Dosierungen (nicht für heute)</summary>${dose}</details>` : dose) + ul('Cues', x.cues_de, 'cues') + ul('Fehler & Sicherheit', x.mistakes_de, 'points not');
-      if (x.timer && x.timer.work && !ref) h += `<button class="btn btn-primary btn-block" data-act="lib-timer" data-id="${e(x.id)}">⏱ Timer für diese Übung</button>`;
+      if (!ref) h += ExTimer.btn(ExTimer.lib(x, f.type === 'mob' ? 'mobility' : 'strength'), 'Timer für diese Übung', 'btn-primary btn-block');
       if (x.equipment && x.equipment.length) h += `<p class="meta">Material: ${e(x.equipment.join(', '))}</p>`;
       if (x.clip) h += `<h4 class="sec-h">Ganzes Video</h4>${videoHTML(x.video)}`;
     }
@@ -295,7 +296,6 @@
     Store.save(); $$('button', el.parentNode).forEach(b => b.setAttribute('aria-checked', String(b === el)));
     if (v > old && old) toast('Eine Stufe besser – notiert.');
   };
-  A['lib-timer'] = (el) => { const x = find(el.dataset.id).item, t = x.timer; Timer.open({ label: x.name_de, prep: t.prep == null ? 10 : t.prep, work: t.work, rest: t.rest || 0, reps: t.reps || 1, sets: t.sets || 1, setRest: t.setRest || 0, showSets: (t.sets || 1) > 1 }); };
   A['routine-open'] = (el) => {
     const f = find('routine:' + el.dataset.id); if (!f) { toast('Routine nicht gefunden.'); return; }
     const r = f.item, planAttr = el.dataset.plan ? ` data-plan="${e(el.dataset.plan)}"` : '';
@@ -303,8 +303,8 @@
     const goals = flexAfter ? [] : (Plan.ROUTINE_GOALS[r.id] || []).map(id => window.Goals && Goals.cur(id)).filter(Boolean);
     sheet(r.name_de, `<p class="meta">${e(r.when_de || '')} · ca. ${r.duration_min} min${goals.length ? ' + 8–10 min Ziele' : flexAfter ? ' + 10 min Dehnblock' : ''}</p><p class="lead">${e(r.purpose_de || '')}</p>
       <h4 class="sec-h">Ablauf</h4>
-      ${r.items.map((it, i) => { const x = find(it.exercise_id); return `<div class="rt-item"><button class="lib-card" ${x ? `data-act="lib-open" data-id="${e(it.exercise_id)}"` : ''}><span class="num">${i + 1}</span><span class="lib-main"><b>${e(x ? x.item.name_de : it.exercise_id)}</b><em>${e(it.dose_de || '')}</em></span><span class="lib-side"><span class="vid">›</span></span></button>${x ? clipHTML(x.item, 'clip-sm') : ''}</div>`; }).join('')}
-      ${goals.length ? `<h4 class="sec-h">Danach: deine Ziele</h4>${goals.map(c => `<div class="rt-item"><button class="lib-card" data-act="goal-open" data-id="${e(c.goal.id)}"><span class="num">★</span><span class="lib-main"><b>${e(c.goal.name_de)} · Stufe ${c.n}/${c.total}</b><em>${e(c.step.name_de)} – ${e(c.step.dose_de || '')}</em></span><span class="lib-side"><span class="vid">›</span></span></button>${clipHTML(c.step, 'clip-sm')}</div>`).join('')}` : ''}
+      ${r.items.map((it, i) => { const x = find(it.exercise_id); return `<div class="rt-item"><button class="lib-card" ${x ? `data-act="lib-open" data-id="${e(it.exercise_id)}"` : ''}><span class="num">${i + 1}</span><span class="lib-main"><b>${e(x ? x.item.name_de : it.exercise_id)}</b><em>${e(it.dose_de || '')}</em></span><span class="lib-side"><span class="vid">›</span></span></button>${x ? clipHTML(x.item, 'clip-sm') : ''}${ExTimer.btn(ExTimer.routine(it, x && x.item))}</div>`; }).join('')}
+      ${goals.length ? `<h4 class="sec-h">Danach: deine Ziele</h4>${goals.map(c => `<div class="rt-item"><button class="lib-card" data-act="goal-open" data-id="${e(c.goal.id)}"><span class="num">★</span><span class="lib-main"><b>${e(c.goal.name_de)} · Stufe ${c.n}/${c.total}</b><em>${e(c.step.name_de)} – ${e(c.step.dose_de || '')}</em></span><span class="lib-side"><span class="vid">›</span></span></button>${clipHTML(c.step, 'clip-sm')}${ExTimer.btn(ExTimer.goal(c.goal.id, c.n, c.step))}</div>`).join('')}` : ''}
       ${flexAfter ? Flex.routineHTML() : ''}
       ${r.follow_along_video ? `<details class="more"><summary>Video zum Mitmachen (ähnliche Session)</summary>${videoHTML(r.follow_along_video)}</details>` : ''}
       <button class="btn btn-ghost btn-block" data-act="rest-timer" data-sec="60">⏱ 60-s-Timer</button>

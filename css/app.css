@@ -175,6 +175,7 @@ input[type=date] { min-width: 0; display: block; }
 .check[aria-pressed=true] { background: var(--green); border-color: var(--green); }
 .num { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
 .block-ctrl { display: grid; gap: 8px; }
+.btn-timer { height: auto; min-height: 52px; padding: 8px 14px; } .tb { display: grid; gap: 1px; justify-items: center; text-align: center; } .tb b { font-weight: inherit; } .tb small { font-size: 12.5px; font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
 .rest-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
 .logged { font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; }
 .link-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: var(--r-sm); background: var(--surface-2); font-size: 14px; color: var(--text-2); }
@@ -281,18 +282,20 @@ input[type=date] { min-width: 0; display: block; }
 .timer { position: fixed; inset: 0; z-index: 70; background: var(--bg); display: flex; flex-direction: column; padding: calc(var(--safe-t) + 10px) var(--pad) calc(18px + var(--safe-b)); }
 .timer-top { display: grid; grid-template-columns: 40px 1fr 40px 40px; align-items: center; gap: 10px; }
 .timer-title { text-align: center; font: 700 17px var(--display); }
-.timer-body { flex: 1; display: flex; flex-direction: column; min-height: 0; max-width: 520px; width: 100%; margin: 0 auto; }
+.timer-body { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; max-width: 520px; width: 100%; margin: 0 auto; }
 .timer-setup { margin: auto 0; display: grid; gap: 16px; }
 .timer-note { color: var(--text-2); text-align: center; font-size: 14px; }
-.steppers { display: grid; gap: 8px; }
-.stepper { display: grid; grid-template-columns: 1fr 48px 92px 48px; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 8px 8px 16px; }
+.steppers { display: grid; gap: 7px; }
+/* mit .steppers davor: weiter unten gibt es ein zweites .stepper (Formulare) mit anderer Spaltenfolge */
+.steppers .stepper { display: grid; grid-template-columns: minmax(0, 1fr) 46px 86px 46px; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 5px 6px 5px 16px; }
+.steppers .stepper button { width: 46px; height: 44px; }
 .stepper-l { color: var(--text-2); font-weight: 600; }
 .stepper button { width: 48px; height: 48px; border-radius: 14px; background: var(--surface-2); text-align: center; font-size: 22px; font-weight: 600; }
 .stepper button:active { background: var(--surface-3); }
 .stepper output { text-align: center; font: 800 19px var(--display); font-variant-numeric: tabular-nums; }
 .timer-sum { text-align: center; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .timer-setup .btn-xl { justify-self: center; min-width: 200px; }
-.timer-run { flex: 1; display: grid; grid-template-rows: auto 1fr auto auto auto; justify-items: center; align-items: center; gap: 8px; --k: var(--yellow); }
+.timer-run { flex: 1; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto auto; justify-items: center; align-items: center; gap: 8px; --k: var(--yellow); }
 .timer-run[data-k=work] { --k: var(--green); } .timer-run[data-k=rest], .timer-run[data-k=setrest] { --k: var(--series); }
 .timer-phase { font: 800 30px/1.1 var(--display); color: var(--k); letter-spacing: -.01em; margin-top: 10px; text-align: center; }
 .timer-ring { position: relative; width: min(78vw, 46dvh, 380px); aspect-ratio: 1; }
@@ -302,6 +305,17 @@ input[type=date] { min-width: 0; display: block; }
 .timer-time { position: absolute; inset: 0; display: grid; place-items: center; font: 800 clamp(64px, 24vw, 124px)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
 .timer-count { font: 700 19px var(--display); font-variant-numeric: tabular-nums; text-align: center; }
 .timer-next { color: var(--muted); font-size: 14px; }
+.timer-kg { display: flex; flex-wrap: wrap; gap: 4px 8px; justify-content: center; align-items: baseline; font: 800 19px var(--display); font-variant-numeric: tabular-nums; }
+.timer-kg i { font-style: normal; color: var(--muted); font-weight: 500; font-size: 15px; }
+.timer-load { display: flex; gap: 8px; width: 100%; max-width: 400px; }
+.timer-load > div { flex: 1; min-width: 0; display: grid; justify-items: center; align-content: center; gap: 1px; padding: 8px 8px 9px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
+.timer-load span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.timer-load b { font: 800 27px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.timer-load em { font-style: normal; font-size: 13px; color: var(--text-2); }
+.timer-load .tl-now { border-color: var(--k); } .timer-load .tl-next b { color: var(--text-2); font-size: 21px; }
+.tt-man { display: grid; justify-items: center; gap: 4px; } .tt-man b { font: inherit; } .tt-man b.is-long { font-size: .72em; }
+.tt-man small { font: 700 19px/1.2 var(--display); letter-spacing: 0; max-width: 9em; text-align: center; }
+.timer-after { max-width: 320px; font-size: 15px; }
 .timer-ctrl { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
 .timer-ctrl .btn-xl { min-width: 150px; }
 .timer-ctrl .btn-ghost { width: 56px; height: 56px; border-radius: 50%; padding: 0; font-size: 18px; }

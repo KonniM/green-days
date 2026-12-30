@@ -60,27 +60,32 @@
     const easy = Math.max(3, Math.round(M - 3 - 1.5 - dyn - 2 - ladder - pyr));
     const L = [
       `1) 3 min Puls hoch: Seilspringen, Hampelmänner oder Rudern – Arme mitnehmen, bis dir warm ist, aber nicht müde.`,
-      `2) Sehnengleiten 2 × 45 s: Tischplatte, gerade Faust, Hakenfaust, volle Faust – nach jeder Position ganz öffnen.`,
+      `2) Sehnengleiten 2 × 45 s (15 s Pause): Tischplatte, gerade Faust, Hakenfaust, volle Faust – nach jeder Position ganz öffnen.`,
       `3) ${dyn} min dynamisch dehnen: Beinschwünge vor/zurück und seitlich, Ausfallschritt mit Rotation, Hüftkreise, Armkreisen – je 6 pro Seite.`,
       `4) 2 min Schultern: Außenrotation mit Band 1 × 10–12 (1 s halten), dann Scap Pulls 2 × 6 an großen Griffen.`,
       `5) ${easy} min leichte Boulder {g:warm}, langsam steigend. Darin 2 min Wand-Drill: offene Hüfte, High Step, Drop-Knee.`];
     let n = 6;
     if (finger) L.push(`${n++}) ${ladder} min Finger-Leiter am Block (No-Hangs, Füße am Boden): 4 Züge pro Hand à 10 s, Hände abwechseln – links 10 s, rechts 10 s, dann 20 s Pause. So hat jede Hand 30 s Pause zwischen ihren Zügen. Kraft über 2–3 s aufbauen. Anstrengung von Zug zu Zug 3 → 5 → 7 → 8 von 10 (10 = so fest du kannst){k:ladder4}. Die ersten zwei Züge offene Hand, die letzten zwei halbe Leiste.`);
     if (board) L.push(`${n++}) ${pyr} min Boulder-Pyramide: 2 mittlere Boulder ({g:mod}), dann ${hard ? '1 fordernder ({g:flash}) und 2 entschlossene Einzelzüge an guten Griffen' : '1 Boulder auf dem Niveau des Board-Blocks'}. Danach 3 min Pause.`);
+    wb.timers = [{ minor: true, t: { label: 'Sehnengleiten', prep: 5, work: 45, rest: 15, reps: 2, repName: 'Durchgang', workName: 'Gleiten', repLabel: 'Durchgänge' } }].concat(finger ? [{ ladder: 4 }] : []);
+    if (board) { wb.rest = [180]; wb.restName = 'Pause vor dem Board'; }
     if (hang) L.push('Die Finger-Leiter (No-Hangs am Block) machst du direkt vor den Max Hangs – sie steht dort im Block.');
     wb.lines = L.concat((wb.extra || []).filter(l => !/Boulder|Bouldern/.test(l)));   // Bouldern steht schon in Schritt 5 und 7
   }
+  // Übungen, die jede Hand einzeln macht: der Timer läuft erst links, dann rechts, danach die Pause
+  const HANDS = { sides: ['Links', 'Rechts'], sideWord: 'je Hand' };
   const SECOND_HANG = 'Max Hangs – zweite Einheit';
   const hangs = (sets, o) => {
     o = o || {};
     const secs = o.secs || 7, rest = o.rest || 240;
     return {
       t: 'hang', title: o.title || 'Max Hangs', min: Math.round((sets * (secs + rest)) / 60) + (o.title ? 6 : 8), ex: o.ex === null ? undefined : (o.ex || EX.maxHang), phy: o.phy, log: 'hang',
-      hang: { sets, secs, grip: o.grip || 'Half Crimp', edge: o.edge || 20, target: o.target || 8, step: o.step || 1.25, label: o.label, hold: o.hold, test: o.test, sec: o.sec },
-      lines: [`${sets} × ${secs} s · ${o.grip || 'Half Crimp'} · ${o.edge || 20} mm · ${Math.round(rest / 60)} min Pause`]
+      hang: { sets, secs, grip: o.grip || 'Half Crimp', edge: o.edge || 20, target: o.target || 8, step: o.step || 1.25, label: o.label, hold: o.hold, test: o.test, inc: o.inc, sec: o.sec },
+      lines: [`${sets} × ${secs} s${o.perHand ? ' je Hand' : ''} · ${o.grip || 'Half Crimp'} · ${o.edge || 20} mm · ${Math.round(rest / 60)} min Pause`]
         .concat(!o.title ? ['Direkt davor die Finger-Leiter (Zeit ist im Block enthalten): erst am Block ohne Hängen (No-Hangs): 5 Züge pro Hand à 10 s, Hände abwechseln – links 10 s, rechts 10 s, dann 20 s Pause, so hat jede Hand 30 s Pause. Die Anstrengung steigt von Zug zu Zug: 3 → 5 → 7 → 8 → 9 von 10 (10 = so fest du kannst ziehen){k:ladder5}. Dann 1–2 kurze Hänge an der Hang-Kante mit etwa der Hälfte des heutigen Zusatzgewichts und 2–3 min Pause.'] : [])
         .concat(o.lines || []), ex2: !o.title ? EX.warmHang : undefined,
-      timer: { label: o.title || 'Max Hangs', prep: 10, work: secs, rest, reps: sets, repName: 'Hang', workName: 'Hängen', repLabel: 'Hangs' },
+      timers: !o.title ? [{ ladder: 5 }] : undefined, rest: !o.title ? [120, 180] : undefined, restName: !o.title ? 'Pause vor dem ersten Hang' : undefined,
+      timer: Object.assign({ label: o.title || 'Max Hangs', prep: 10, work: secs, rest, reps: sets, repName: o.perHand ? 'Satz' : 'Hang', workName: 'Hängen', repLabel: o.perHand ? 'Sätze' : 'Hangs' }, o.perHand ? HANDS : null),
       // Hangs werden nie hochskaliert – nur bei Warnsignalen reduziert.
       re: (f) => f <= 0.65 ? hangs(1, Object.assign({}, o, { lines: ['Heute nur ein Erhaltungssatz mit der Last der Vorwoche – oder ganz weglassen.'] })) : f <= 0.85 && sets > 1 ? hangs(sets - 1, o) : hangs(sets, o)
     };
@@ -116,16 +121,19 @@
       b.count = { n: o.n, unit: o.unit || 'Boulder' };
       b.re = (f) => { const n2 = scaleN(o.n, f); return board(title, Math.max(8, Math.round(min * mid(n2) / mid(o.n))), lines, Object.assign({}, o, { n: n2 })); };
     }
-    delete b.n; delete b.unit;
+    if (o.tm) b.timer = o.tm(lo(o.n));
+    delete b.n; delete b.unit; delete b.tm;
     return b;
   };
   const tech = (min, lines) => ({ t: 'tech', title: 'Technik-Fokus der Woche', min, rpeT: [4, 6], count: { n: Math.max(3, Math.round(min / 4)), unit: 'Boulder' },
     lines: lines || ['Grad: {g:tech} – zwei bis drei Grade unter deinem Limit, damit Kopf und Körper Kapazität für die Bewegung haben.'],
     re: (f) => tech(Math.max(10, Math.round(min * f)), lines) });
-  const str = (title, min, lines, ex) => ({ t: 'str', title, min, lines, ex });
+  const str = (title, min, lines, ex, timer, rest) => ({ t: 'str', title, min, lines, ex, timer, rest });
   // Kraftübung mit Gewichts-Log und Steigerungsvorschlag (gleiche Mechanik wie bei den Hängern)
-  const lift = (title, min, lines, ex, name, target, step, reps, hold) => Object.assign(str(title, min, lines.concat(['Gewicht und RPE eintragen – die App schlägt daraus die Last für nächstes Mal vor.']), ex), { log: 'hang', hang: { grip: name, lift: true, target: target || 8, step: step || 2.5, label: 'Zusatzgewicht in kg', reps, hold } });
-  const anta = (min) => ({ t: 'acc', title: 'Antagonisten & Schulter', min: min || 10, ex: EX.antagonist, lines: ['2–3 Sätze Push-ups oder Dips, Außenrotation, I-Y-T, Handgelenkstrecker.', 'Locker, 2–3 Wiederholungen in Reserve.'] });
+  const setT = (label, reps, task, rest, o) => Object.assign({ label, prep: 0, work: 0, task, rest, reps, repName: 'Satz', repLabel: 'Sätze' }, o || {});
+  const liftT = (title, line) => { const m = /^(\d+) × (\d+)/.exec(line || ''), p = /(\d+) min Pause/.exec(line || ''); return m && p ? { timer: setT(title, +m[1], m[2] + ' Klimmzüge', p[1] * 60) } : { rest: [180, 240] }; };
+  const lift = (title, min, lines, ex, name, target, step, reps, hold) => Object.assign(str(title, min, lines.concat(['Gewicht und RPE eintragen – die App schlägt daraus die Last für nächstes Mal vor.']), ex), { log: 'hang', hang: { grip: name, lift: true, target: target || 8, step: step || 2.5, label: 'Zusatzgewicht in kg', reps, hold } }, liftT(title, lines[0]));
+  const anta = (min) => ({ t: 'acc', title: 'Antagonisten & Schulter', min: min || 10, ex: EX.antagonist, lines: ['2–3 Sätze Push-ups oder Dips, Außenrotation, I-Y-T, Handgelenkstrecker.', 'Locker, 2–3 Wiederholungen in Reserve. Die Übungen im Wechsel, 30–60 s Pause.'], rest: [30, 60] });
   const cool = (min) => ({ t: 'mob', title: 'Cooldown & Mobility', min: min || 8, routine: RT.cooldown, lines: ['Kurz runterfahren, Unterarme lockern, 2–3 Positionen aus der Mobility-Routine.'] });
   const info = (title, lines, min) => ({ t: 'info', title, min: min || 0, lines });
   // Explosive Fingerbelastung stufenweise zurückholen: schnelle Züge am Griffblock (Hooper's Beta, Ringband Phase 4).
@@ -137,6 +145,7 @@
       'Erst 2–3 langsame Züge, dann das Tempo steigern. Die Hälfte der Sätze offen (3 Finger), die Hälfte in halber Leiste – nie voll aufstellen.',
       'Schmerz höchstens 2/10 und am nächsten Morgen ruhig. Sonst leichter, auch wenn es langsam problemlos ginge.',
       'Eintragen: Mit Band „Band“ anhaken und nur die Anstrengung angeben, mit Gewicht die kg. Die App sagt dir dann, ob stärkeres oder leichteres Band bzw. mehr oder weniger Gewicht.'].concat(note ? [note] : []),
+    timer: setT('Schnelle Block-Züge', sets, '8 Züge', 90), grips: ['offen (3 Finger)', 'halbe Leiste'],
     re: (f) => f <= 0.85 ? info('Schnelle Block-Züge – heute gestrichen', ['Die Finger melden sich oder die Session ist gekürzt: heute keine schnellen Züge.']) : fast(sets, rpe, note, hold) });
   // Lange, ruhige Halte mit offener Hand (Aufbau nach Synovitis: The Climbing Doctor / Vagy)
   const longHold = (sets, secs, note, hold) => ({ t: 'str', title: 'Lange Halte (offene Hand + halbe Leiste)', log: 'hang', hang: { grip: 'Lange Halte', sets, secs, target: 5, step: 2.5, label: 'Gewicht am Block in kg (am Hangboard: negativ = entlastet)', hold: !!hold }, min: Math.round((sets * secs + (sets - 1) * 120) / 60) + 1, phy: ['pip-synovitis', 3, 'open-hand-long-hangs', 'Lange Hänger mit offener Hand'],
@@ -144,28 +153,31 @@
       'Hangboard mit Füßen am Boden oder Block mit Gewicht vom Boden heben. RPE 4–5 – du könntest deutlich länger halten.',
       'Zweck: Sehnen und Ringbänder mit langer, ruhiger Last versorgen, ohne das Mittelgelenk zu reizen.',
       'Kein zunehmender Schmerz, keine Schwellung oder Steifigkeit am nächsten Morgen. Sonst weniger Last.'].concat(note ? [note] : []),
+    grips: ['offene Hand', 'halbe Leiste'],
     timer: { label: 'Lange Halte', prep: 10, work: secs, rest: 120, reps: sets, repName: 'Halt', workName: 'Halten', repLabel: 'Halte' },
     re: (f) => f <= 0.65 ? info('Lange Halte – heute gestrichen', ['Die Session ist stark gekürzt: heute keine zusätzliche Fingerlast.']) : longHold(sets, secs, note, hold) });
   const care = () => ({ t: 'mob', title: 'Finger-Pflege', min: 8, routine: RT.forearm, lines: ['8 min: Sehnengleiten, Mittelgelenke mobilisieren, Fingerstrecker mit Band, Unterarme lockern.', 'An jedem Ruhetag. Hält gereizte Gelenke beweglich – kein Kraftreiz.'] });
   // Zweiter Griff im Kraftblock: Positionen dosiert trainieren, die Ringbänder und Lumbrikales am stärksten fordern
   const GRIP_GATE = 'Nur wenn die schnellen Block-Züge schmerzfrei sind und der Finger am Folgetag ruhig bleibt – sonst diese Woche offene Hand.';
-  const fullCrimp = () => hangs(2, { title: 'Volle Leiste – Block-Züge', ex: null, phy: ['pulley-injury', 4, 'block-pulls', 'Blockzüge (No-Hang) mit Gewicht'], grip: 'volle Leiste (Daumen drauf)', secs: 7, rest: 180, target: 7, label: 'Gewicht am Block in kg',
-    lines: ['Block mit Gewicht vom Boden heben, nicht hängen. RPE 6–7: mit etwa 60–70 % deiner Half-Crimp-Last starten, pro Woche höchstens +2,5 kg.', 'Zweck: Ringbänder an die Position gewöhnen, die sie am stärksten belastet – kontrolliert statt erst am Limit-Boulder.', GRIP_GATE] });
-  const pockets = () => hangs(2, { title: 'Loch-Haltezüge', ex: null, phy: ['lumbrical-strain', 4, 'farmer-pockets', 'Loch-Haltezüge mit Gewicht'], grip: 'Dreifingerloch', secs: 10, rest: 120, target: 7, label: 'Gewicht am Block in kg',
+  const fullCrimp = () => hangs(2, { title: 'Volle Leiste – Block-Züge', ex: null, phy: ['pulley-injury', 4, 'block-pulls', 'Blockzüge (No-Hang) mit Gewicht'], grip: 'volle Leiste (Daumen drauf)', secs: 7, rest: 180, target: 7, perHand: true, label: 'Gewicht am Block in kg',
+    lines: ['Block mit Gewicht vom Boden heben, nicht hängen. RPE 6–7: mit etwa 60–70 % deiner Block-Last in halber Leiste starten, pro Woche höchstens +2,5 kg.', 'Zweck: Ringbänder an die Position gewöhnen, die sie am stärksten belastet – kontrolliert statt erst am Limit-Boulder.', GRIP_GATE] });
+  const pockets = () => hangs(2, { title: 'Loch-Haltezüge', ex: null, phy: ['lumbrical-strain', 4, 'farmer-pockets', 'Loch-Haltezüge mit Gewicht'], grip: 'Dreifingerloch', secs: 10, rest: 120, target: 7, perHand: true, label: 'Gewicht am Block in kg',
     lines: ['Block oder Ring mit Gewicht vom Boden heben. RPE 6–7. Erst drei Finger (ohne kleinen Finger); nach zwei schmerzfreien Einheiten Zweifinger (Mittel + Ring).', 'Grundglieder parallel halten, freie Finger nicht maximal einrollen – das schont die Lumbrikales.', 'Zweck: Löcher dosiert trainieren, bevor du sie am Projekt brauchst.', 'Zieht es in der Handfläche oder schmerzt ein Finger über 2/10: Gewicht runter.'] });
   // Technik-Prinzip der Woche: lenkt die Aufmerksamkeit im Aufwärmen, kostet keine Extra-Zeit
   const prin = () => ({ t: 'prin', title: 'Technik heute', min: 0, lines: ['Wisch durch die Karten: Prinzip der Woche, Skill der Woche und wie du es in den Blöcken dieser Einheit anwendest.', 'Kostet keine Extra-Zeit – probier es in den Aufwärm-Bouldern aus und nimm es in die Blöcke mit.'] });
   // Reha im Capacity-Block: deckt Ringbandreizung, Ringbandverdickung, Sehnenscheide und Mittelgelenk gemeinsam ab
   const fprep = () => ({ t: 'str', title: 'Finger vorbereiten (Reha)', min: 5,
     phyList: [['pulley-thickening', 1, 'finger-rom-three-rows', 'Beweglichkeit in drei Positionen'], ['flexor-tenosynovitis', 1, 'tendon-glides', 'Sehnengleiten'], ['flexor-tenosynovitis', 1, 'wrist-tenodesis', 'Handgelenk-Tenodese'], ['pip-synovitis', 2, 'pip-joint-traction', 'Mittelgelenk mobilisieren'], ['pip-synovitis', 2, 'passive-finger-flexion', 'Passive Beugung mit Nachdruck'], ['pulley-thickening', 4, 'h-tape', 'H-Tape anlegen (freiwillig)']],
-    lines: ['Beweglichkeit in drei Positionen: Fingerkuppen zur unteren, mittleren und oberen Handfläche, dazwischen ganz strecken – 5 Wiederholungen je Position.', 'Sehnengleiten: gestreckt → Hakenfaust → volle Faust → flache Faust – 10 Durchgänge, langsam.', 'Handgelenk-Tenodese: Handgelenk beugen und strecken, die Finger gehen locker mit – 15 Wiederholungen.', 'Mittelgelenk am rechten Ringfinger: sanfter Längszug mit kleinen Schwingungen – 45 s, danach 3 × 8 s passiv ans Ende der Beugung führen.', 'Tape am Mittelfinger ist freiwillig: einmal testen, ob es beim Klettern Schmerz nimmt oder durch den Druck verstärkt.', 'Deckt alle Möglichkeiten ab: Ringband, Ringbandverdickung, Sehnenscheide und Gelenk. Nichts davon soll wehtun.'] });
+    lines: ['Beweglichkeit in drei Positionen: Fingerkuppen zur unteren, mittleren und oberen Handfläche, dazwischen ganz strecken – 5 Wiederholungen je Position.', 'Sehnengleiten: gestreckt → Hakenfaust → volle Faust → flache Faust – 10 Durchgänge, langsam.', 'Handgelenk-Tenodese: Handgelenk beugen und strecken, die Finger gehen locker mit – 15 Wiederholungen.', 'Mittelgelenk am rechten Ringfinger: sanfter Längszug mit kleinen Schwingungen – 45 s, danach 3 × 8 s passiv ans Ende der Beugung führen (5 s Pause).', 'Tape am Mittelfinger ist freiwillig: einmal testen, ob es beim Klettern Schmerz nimmt oder durch den Druck verstärkt.', 'Deckt alle Möglichkeiten ab: Ringband, Ringbandverdickung, Sehnenscheide und Gelenk. Nichts davon soll wehtun.'],
+    timers: [{ minor: true, only: ['pip-joint-traction', 'passive-finger-flexion'], t: { label: 'Mittelgelenk', brief: '45 s + 3 × 8 s', prep: 5, reps: 1, fixed: true, parts: [{ n: 'Längszug', d: 45 }].concat(...[1, 2, 3].map(k => [{ n: k === 1 ? 'Umgreifen' : 'Lösen', d: 5, k: 'rest' }, { n: `Beugung halten ${k} / 3`, d: 8 }])) } }] });
   const recruit = (sets, rpe, note) => ({ t: 'str', title: 'Rekrutierungszüge (Reha)', fl: { t: 'stat', n: sets, rpe: parseInt(String(rpe).split('–').pop(), 10) || 7 }, min: Math.round(sets * 1.4) + 1, phy: ['pulley-thickening', 3, 'recruitment-pulls', 'Rekrutierungszüge'],
-    lines: [`${sets} Sätze × 3 Züge à 5–8 s · 2 min Satzpause · Anstrengung ${rpe} von 10`, 'Kante 20–25 mm, halbe Leiste, Füße am Boden oder Block an einem festen Punkt. Kraft über 3 s aufbauen, dann halten.', 'Der Unterschied zu den Hängern: Du rollst die Finger aktiv in die Kante, statt nur das Aufgehen zu verhindern.', 'Schmerz höchstens 2/10 während und danach – sonst weniger hart ziehen.'].concat(note ? [note] : []),
+    lines: [`${sets} Sätze × 3 Züge à 5–8 s, dazwischen 3 s lösen · 2 min Satzpause · Anstrengung ${rpe} von 10`, 'Kante 20–25 mm, halbe Leiste, Füße am Boden oder Block an einem festen Punkt. Kraft über 3 s aufbauen, dann halten.', 'Der Unterschied zu den Hängern: Du rollst die Finger aktiv in die Kante, statt nur das Aufgehen zu verhindern.', 'Schmerz höchstens 2/10 während und danach – sonst weniger hart ziehen.'].concat(note ? [note] : []),
     timer: { label: 'Rekrutierungszüge', prep: 10, work: 7, rest: 3, reps: 3, sets, setRest: 120, showSets: true, repName: 'Zug', workName: 'Ziehen', repLabel: 'Züge' },
     re: (f) => f <= 0.65 ? info('Rekrutierungszüge – heute gestrichen', ['Die Session ist stark gekürzt: heute keine zusätzliche Fingerlast.']) : recruit(sets, rpe, note) });
   const fpost = () => ({ t: 'acc', title: 'Finger nachbereiten (Reha)', min: 3,
     phyList: [['pulley-thickening', 1, 'finger-self-massage', 'Selbstmassage am Finger'], ['flexor-tenosynovitis', 1, 'compression-wrap', 'Leichte Kompression']],
-    lines: ['3 min Selbstmassage um die schmerzhafte Stelle am Mittelfinger, mit leichtem Druck (höchstens 2/10).', 'Schmerz-Check jetzt und morgen früh: Liegt er über 2/10, war es zu viel – die App kürzt dann die nächste Einheit.', 'Ist ein Finger abends dick oder steif: über Nacht eine leichte Kompression anlegen.', 'Drückt die Klimmzugstange auf die Stelle am Mittelfinger: dickere Stange, Ringe oder Schlaufen nehmen.'] });
+    lines: ['3 min Selbstmassage um die schmerzhafte Stelle am Mittelfinger, mit leichtem Druck (höchstens 2/10).', 'Schmerz-Check jetzt und morgen früh: Liegt er über 2/10, war es zu viel – die App kürzt dann die nächste Einheit.', 'Ist ein Finger abends dick oder steif: über Nacht eine leichte Kompression anlegen.', 'Drückt die Klimmzugstange auf die Stelle am Mittelfinger: dickere Stange, Ringe oder Schlaufen nehmen.'],
+    timers: [{ minor: true, only: ['finger-self-massage'], t: { label: 'Selbstmassage', prep: 0, work: 180, reps: 1, workName: 'Massieren', fixed: true } }] });
   // Reha-Leiter Stufe 1: submaximale Haltezüge (30 s / 30 s) – leicht, lange unter Spannung, Last messbar steigern
   const subHold = (reps, note, hold) => ({ t: 'str', title: 'Submaximale Haltezüge (Reha)', min: reps + 1, phy: ['pulley-thickening', 1, 'submax-holds', 'Submaximale Haltezüge'],
     log: 'hang', hang: { grip: 'Submax-Haltezug', sets: reps, secs: 30, target: 6, step: 2.5, label: 'Gewicht am Block in kg (am Hangboard: negativ = entlastet)', hold: !!hold },
@@ -173,6 +185,7 @@
       'Abwechselnd halbe Leiste und offene Hand. Am Hangboard mit Füßen am Boden oder Block mit Gewicht vom Boden heben.',
       'So leicht, dass du zu Beginn jeder Wiederholung nicht ermüdet bist. Schmerz höchstens 2/10 während und danach.',
       'Gewicht und Anstrengung eintragen – die App schlägt daraus den nächsten Schritt vor.'].concat(note ? [note] : []),
+    grips: ['halbe Leiste', 'offene Hand'],
     timer: { label: 'Haltezüge', prep: 10, work: 30, rest: 30, reps, repName: 'Zug', workName: 'Ziehen', repLabel: 'Züge' },
     re: (f) => f <= 0.65 ? info('Haltezüge – heute gestrichen', ['Die Session ist stark gekürzt: heute keine zusätzliche Fingerlast.']) : subHold(reps, note, hold) });
   // Reha-Leiter Stufe 4: Blockzüge mit Gewicht – die messbare Kraftstufe, je Hand
@@ -182,6 +195,7 @@
       'Griffblock mit Gewicht, halbe Leiste. Durch Strecken der Beine anheben, oben 1–2 s halten, kontrolliert absetzen – nicht mit Rücken oder Arm ziehen.',
       'So schwer wie möglich, solange die halbe Leiste nicht aufgeht und der Schmerz bei höchstens 2/10 bleibt. Vorher 1–2 leichte Aufwärmsätze.',
       'Gewicht und Anstrengung eintragen – die App schlägt daraus den nächsten Schritt vor. Beide Hände notieren: Der Unterschied zeigt, wie weit der Finger ist.'].concat(note ? [note] : []),
+    timer: setT('Blockzüge mit Gewicht', sets, `${reps} Wdh.`, 120, HANDS),
     re: (f) => f <= 0.65 ? info('Blockzüge – heute gestrichen', ['Die Session ist stark gekürzt: heute keine schwere Fingerlast.']) : blockPull(sets, reps, note, hold) });
   const FINGER_RULE = 'Finger-Regel: statisch und kontrolliert greifen – kein Springen, kein Nachschnappen, nicht voll aufstellen. Schmerzt ein Zug über 2/10: anderen Boulder nehmen.';
   // Ziel-Blöcke: Inhalt (aktuelle Stufe, Dosis) kommt zur Laufzeit aus deinem Fortschritt.
@@ -245,7 +259,7 @@
     const light = w.deload || w.test;
     const mo = S(0, 'mo', 'submax', 'Max Hangs + Submax Circuits', 'Wiederholbare submaximale Arbeit – Maxkraft nur erhalten', w.rpe[0], [
       warm(18, ['Vor den Max Hangs einige progressive, kontrollierte Aufwärmhänge.']),
-      w.test ? hangs(3, { target: 9, test: true, lines: ['Test-Woche: Startwert für den Kraftblock. In 3 Versuchen zu einem sauberen 7-s-Hang bei RPE 9 hocharbeiten – erster Versuch mit deiner aktuellen Last, dann je +2,5 kg. Kein Abrutschen, kein Versagen.', 'Testen nur, wenn der Finger heute Morgen bei 0–1/10 ist und die Hänger zuletzt schmerzfrei waren. Sonst statt Test: 2 Sätze mit der Last der Vorwoche, RPE 7.', 'Den besten sauberen Versuch eintragen – damit startet der Kraftblock.'] }) :
+      w.test ? hangs(3, { target: 9, test: true, inc: 2.5, lines: ['Test-Woche: Startwert für den Kraftblock. In 3 Versuchen zu einem sauberen 7-s-Hang bei RPE 9 hocharbeiten – erster Versuch mit deiner aktuellen Last, dann je +2,5 kg. Kein Abrutschen, kein Versagen.', 'Testen nur, wenn der Finger heute Morgen bei 0–1/10 ist und die Hänger zuletzt schmerzfrei waren. Sonst statt Test: 2 Sätze mit der Last der Vorwoche, RPE 7.', 'Den besten sauberen Versuch eintragen – damit startet der Kraftblock.'] }) :
       hangs(2, { target: 7, hold: !!w.deload, lines: ['Ziel RPE 7, nie über 8. Bei RPE 6–7 nächste Woche +1,25 kg, bei RPE 5 oder leichter +2,5 kg, bei RPE 8 Last halten – die App schlägt den Schritt aus deinem letzten Eintrag vor.', 'Finger-Regel: Die Hänger bleiben nur drin, solange sie währenddessen und am nächsten Morgen schmerzfrei sind (höchstens 1–2/10). Halbe Leiste, nicht voll aufstellen.', 'Kein Muskelversagen, kein erzwungenes +2,5 kg pro Woche.'].concat(w.deload ? ['Deload: Last der Vorwoche halten.'] : []) }),
       fast(fq[0], fq[1], w.test ? 'Check: Wie hoch ist der Schmerz bei schnellen Zügen in halber Leiste? 0–1/10 heißt: bereit für dynamische Züge am Board im nächsten Block.' : w.deload ? 'Deload: leicht und locker.' : FAST_NOTE[Math.min(i, FAST_NOTE.length - 1)] + (i > 0 ? ' Nur weitergehen, wenn die letzte Woche bei höchstens 2/10 lag – sonst die Vorwoche wiederholen.' : ''), !!FAST_HOLD[Math.min(i, 7)]),
       oap(light ? 6 : 8, light ? 'Deload: 2 Sätze pro Seite, locker.' : 'Hauptreiz der Woche für dieses Ziel. Technisch sauber, RPE höchstens 7–8 – in dieser Phase kein Maximalversuch.'),
@@ -290,7 +304,7 @@
     lim: [4, 4, 4, 4, 4, 5, 5, 5], limMin: [44, 46, 47, 48, 48, 50, 50, 50], frRpe: [[7, 9], [8, 9], [8, 9], [8, 9], [8, 9], [8, 9], [8, 9], [8, 9]] };
   // Zweiter Griff: Kraftblock I ab Stufe 4 (Woche 5) im Wechsel volle Leiste / offene Hand / Loch, Kraftblock II Pinch / volle Leiste / Loch
   function secondGrip(st, two, o) {
-    const base = hangs(2, { target: 7, title: two ? o.gripTitle : 'Open Hand / 3-Finger-Drag', ex: two ? EX.blockLift : EX.openHang, grip: two ? o.grip : '3-Finger-Drag', secs: 7, rest: 180, lines: ['Grip-Rotation: anderer Gelenkwinkel, damit nicht immer dieselbe Struktur (PIP, A2) die Last trägt.', 'RPE 7 – das ist Ergänzung, kein zweiter Maxreiz.'] });
+    const base = hangs(2, { target: 7, title: two ? o.gripTitle : 'Open Hand / 3-Finger-Drag', ex: two ? EX.blockLift : EX.openHang, grip: two ? o.grip : '3-Finger-Drag', perHand: two, label: two ? 'Gewicht am Block in kg' : undefined, secs: 7, rest: 180, lines: ['Grip-Rotation: anderer Gelenkwinkel, damit nicht immer dieselbe Struktur (PIP, A2) die Last trägt.', 'RPE 7 – das ist Ergänzung, kein zweiter Maxreiz.'] });
     if (two) return [base, fullCrimp(), pockets()][st % 3];
     return st < 3 ? base : [fullCrimp(), base, pockets()][(st - 3) % 3];
   }
@@ -317,7 +331,7 @@
       mo = S(0, 'mo', 'strength', 'Fingerkraft + Zugkraft (Deload)', 'Reiz halten, Umfang runter', [5, 6], [
         warm(20, ['Aufwärm-Leiter an der Leiste: 3–4 Hänge mit steigender Last.']),
         hangs(2, { hold: true, lines: ['Deload: Last der Vorwoche halten, nur 2 Sätze.'] }),
-        lift('Weighted Pull-ups', 12, ['2 × 3 mit der Last der Vorwoche.'], EX.pull, 'Weighted Pull-up', 8, 2.5, 3, true),
+        lift('Weighted Pull-ups', 12, ['2 × 3 mit der Last der Vorwoche · 3 min Pause'], EX.pull, 'Weighted Pull-up', 8, 2.5, 3, true),
         anta(8)
       ], { low: 'Nur Aufwärmen + 2 Hangs.', hi: 2 });
       fr = S(4, 'fr', 'limit', o.board + ' moderat (Deload)', 'Bewegung am Board erhalten – kein Projektieren', [5, 6], [
@@ -373,12 +387,12 @@
       warm(22, ['Aufwärm-Leiter an der Leiste, dann 2–3 dynamische Züge an guten Griffen.']),
       hangs(2, { hold: true, lines: ['Erhaltungsdosis mit aktueller Last – dient hier auch als Aktivierung.'] }),
       test
-        ? str('Power-Check', 20, ['3 Benchmark-Züge oder -Boulder aus Woche 1 wiederholen: höher, kontrollierter, weniger Versuche?', 'Maximal 8 Versuche insgesamt, volle Pausen.'])
+        ? str('Power-Check', 20, ['3 Benchmark-Züge oder -Boulder aus Woche 1 wiederholen: höher, kontrollierter, weniger Versuche?', 'Maximal 8 Versuche insgesamt, volle Pausen (3–5 min).'], undefined, undefined, [180, 300])
         : light
         ? board('Lockere dynamische Boulder', 20, ['{n} dynamische Boulder am Flash-Level ({g:flash}), RPE 6. Schnell, aber entspannt.'], { ex: EX.flash, rest: [120, 180], n: [4, 5] })
         : campusOk
-          ? str('Campus / explosive Züge', 25, [`${pick([4, 5, 6, 6], st - (pe ? 0 : 2))} Sätze Ladders (z. B. 1-3-5) an großen Sprossen, 2–3 min Pause.`, 'Nur wenn Finger am Morgen 0–1/10, kein PIP-Signal in der Vorwoche und dynamische Züge an Leisten schmerzfrei sind – sonst dynamische Board-Boulder an guten Griffen.', 'Jeder Satz maximal schnell. Sobald die Geschwindigkeit fällt: Ende.'], EX.campus)
-          : str('Explosive Pull-ups + dynamische Boulder', 25, ['4 × 3 explosive Pull-ups (so hoch wie möglich), 2 min Pause.', '6–8 Versuche an weiten, dynamischen Board-Zügen mit guten Griffen. Volle Pause.'], EX.explosive),
+          ? str('Campus / explosive Züge', 25, [`${pick([4, 5, 6, 6], st - (pe ? 0 : 2))} Sätze Ladders (z. B. 1-3-5) an großen Sprossen, 2–3 min Pause.`, 'Nur wenn Finger am Morgen 0–1/10, kein PIP-Signal in der Vorwoche und dynamische Züge an Leisten schmerzfrei sind – sonst dynamische Board-Boulder an guten Griffen.', 'Jeder Satz maximal schnell. Sobald die Geschwindigkeit fällt: Ende.'], EX.campus, setT('Campus-Ladders', pick([4, 5, 6, 6], st - (pe ? 0 : 2)), '1 Ladder', 150))
+          : str('Explosive Pull-ups + dynamische Boulder', 25, ['4 × 3 explosive Pull-ups (so hoch wie möglich), 2 min Pause.', '6–8 Versuche an weiten, dynamischen Board-Zügen mit guten Griffen. Volle Pause (3–5 min).'], EX.explosive, setT('Explosive Pull-ups', 4, '3 Klimmzüge', 120), [180, 300]),
       fl(8, '3 Sätze der aktuellen Stufe.'),
       anta(8)
     ], { low: 'Hangs 2 Sätze + 4 dynamische Boulder am Flash-Level ({g:flash}), kein Campus.', hi: light ? 2 : 8 });
@@ -404,7 +418,7 @@
           ? board('Moderate längere Boulder', 25, ['{n} Boulder mit 8–12 Zügen am Flash-Level ({g:flash}).'], { ex: EX.flash, rest: [180], n: 4 })
           : ps < 2
             ? board('Lange Boulder', 45, ['{n} Boulder mit 6–12 Zügen ({g:near}) bei RPE 8, je 2–3 Versuche, 4–5 min Pause.', 'Oder Linkups: Boulder A direkt in Boulder B.'], { ex: EX.long, rest: [240, 300], n: [4, 5] })
-            : board('Boulder Triples', 45, ['{n} Sätze: denselben fordernden Boulder ({g:flash} bis {g:near}) 3 × klettern, 90 s zwischen den Gos, 6–8 min Satzpause.', 'Pump bis 6–7/10 ist hier okay – aber kein Versuch mit schlechter Technik.'], { ex: EX.triples, rest: [90, 360, 480], n: pick([3, 3, 4, 4], ps - 2), unit: 'Sätze' }),
+            : board('Boulder Triples', 45, ['{n} Sätze: denselben fordernden Boulder ({g:flash} bis {g:near}) 3 × klettern, 90 s zwischen den Gos, 6–8 min Satzpause.', 'Pump bis 6–7/10 ist hier okay – aber kein Versuch mit schlechter Technik.'], { ex: EX.triples, tm: (n) => ({ label: 'Boulder Triples', prep: 0, work: 0, task: 'klettern', doneLabel: 'Go fertig', rest: 90, reps: 3, sets: n, setRest: 420, showSets: true, repName: 'Go', repLabel: 'Gos', workName: 'Klettern' }), rest: [90, 360, 480], n: pick([3, 3, 4, 4], ps - 2), unit: 'Sätze' }),
         anta(), cool(6)
       ], { low: '3 längere Boulder am Flash-Level ({g:flash}), lange Pausen.', hi: light ? 0 : 10 })
       : S(4, 'fr', 'limit', 'Limit Boulder: weite Züge & Kontaktkraft', 'Harte Einzelzüge mit vollem Einsatz', light ? [5, 6] : [8, 9], [
@@ -532,9 +546,10 @@
   // Mobility am Ende (warm), zuletzt etwas leichtes Klettern. Deload-, Test- und Performance-Einheiten bleiben kurz.
   const TARGET_MIN = 100;
   const NO_FILL = { mobility: 1, primer: 1, perf: 1, outdoor: 1, test: 1 };
-  const coreB = (min) => ({ t: 'acc', title: 'Rumpf & Körperspannung', min, lines: ['3 Runden: 8–10 × hängendes Bein- oder Knieheben, 20–30 s Hollow Body, 8 × Seitstütz mit Hüftheben pro Seite.', 'Kontrolliert, 2–3 Wiederholungen Reserve. Körperspannung ist an steilen Boards dein Hebel.'] });
+  const coreB = (min) => ({ t: 'acc', title: 'Rumpf & Körperspannung', min, lines: ['3 Runden: 8–10 × hängendes Bein- oder Knieheben, 20–30 s Hollow Body, 8 × Seitstütz mit Hüftheben pro Seite. 60 s Pause nach jeder Runde.', 'Kontrolliert, 2–3 Wiederholungen Reserve. Körperspannung ist an steilen Boards dein Hebel.'],
+    timer: { label: 'Rumpf & Körperspannung', prep: 0, reps: 3, rest: 60, repName: 'Runde', repLabel: 'Runden', parts: [{ n: 'Bein- oder Knieheben', d: 0, task: '8–10 × heben' }, { n: 'Hollow Body', d: 25 }, { n: 'Seitstütz links', d: 0, task: '8 × Hüfte heben' }, { n: 'Seitstütz rechts', d: 0, task: '8 × Hüfte heben' }] } });
   const easyB = (min) => ({ t: 'cap', title: 'Leichtes Klettern zum Schluss', min, count: { n: Math.max(3, Math.round(min / 2.5)), unit: 'Boulder' }, lines: [`Etwa ${Math.max(3, Math.round(min / 2.5))} leichte Boulder, Grad {g:circ}, ohne Pump.`, 'Jeder Boulder mit einer Aufgabe: leise Tritte, Hüfte an die Wand oder der Fokus aus dem Prinzip der Woche.'], re: (f) => easyB(Math.max(6, Math.round(min * Math.min(1, f)))) });
-  const antaShort = () => ({ t: 'acc', title: 'Antagonisten & Schulter', min: 6, ex: EX.antagonist, lines: ['Kurzversion: 2 Sätze Push-ups oder Dips, 2 Sätze Außenrotation mit Band.', 'Locker, 2–3 Wiederholungen in Reserve. Hält Schultern und Ellbogen im Gleichgewicht zum vielen Ziehen.'] });
+  const antaShort = () => ({ t: 'acc', title: 'Antagonisten & Schulter', min: 6, ex: EX.antagonist, lines: ['Kurzversion: 2 Sätze Push-ups oder Dips, 2 Sätze Außenrotation mit Band.', 'Locker, 2–3 Wiederholungen in Reserve, im Wechsel mit 30–60 s Pause. Hält Schultern und Ellbogen im Gleichgewicht zum vielen Ziehen.'], rest: [30, 60] });
   function ensureAnta(sessions) {
     const ok = sessions.filter(s => !s.optional && !NO_FILL[s.kind]);
     const lack = ok.filter(s => !s.blocks.some(b => b.t === 'acc')).sort((a, b) => a.min - b.min);

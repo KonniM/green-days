@@ -51,7 +51,7 @@
     sheet(g.name_de, `<p class="lead">${e(g.why_de || '')}</p>${window.Flex ? Flex.goalNote(g.id) : ''}
       <article class="card goal-now"><span class="eyebrow">Stufe ${c.n} von ${c.total}${c.done ? ' · Ziel erreicht' : ''}</span><h3>${e(st.name_de)}</h3>
         ${clipHTML(st)}
-        <p><b>Dosis:</b> ${e(st.dose_de || '')}</p><p><b>Weiter, wenn:</b> ${e(st.criterion_de || '')}</p>
+        <p><b>Dosis:</b> ${e(st.dose_de || '')}</p><p><b>Weiter, wenn:</b> ${e(st.criterion_de || '')}</p>${ExTimer.btn(ExTimer.goal(g.id, c.n, st), null, 'btn-ghost btn-block')}
         ${(st.cues_de || []).length ? `<ul class="cues">${st.cues_de.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}
         ${(st.mistakes_de || []).length ? `<ul class="points not">${st.mistakes_de.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}
         <div class="form goal-log">${st.log_de ? `<p class="hint">${e(st.log_de)}</p>` : ''}<div class="grid2">${field(`Heute${unit ? ' (' + unit + ')' : ''}`, `<input type="number" name="value" step="0.5" inputmode="decimal" placeholder="${tgt(st) != null ? 'Ziel ' + num(tgt(st), 1) : ''}">`)}

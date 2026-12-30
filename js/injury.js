@@ -34,7 +34,7 @@
     const d = doneToday(i, x.id);
     return `<div class="rx${d ? ' is-done' : ''}"><button class="check" data-act="inj-check" data-inj="${i.id}" data-ex="${e(x.id)}" aria-pressed="${d}" aria-label="Heute gemacht">${d ? '✓' : ''}</button>
       <button class="rx-main" data-act="inj-ex" data-inj="${i.id}" data-ex="${e(x.id)}"><b>${e(x.name_de)}</b><em>${e(x.dose_de || '')}${x.frequency_de ? ' · ' + e(x.frequency_de) : ''}</em></button>
-      ${x.timer && x.timer.work ? `<button class="chip chip-btn" data-act="inj-timer" data-inj="${i.id}" data-ex="${e(x.id)}" aria-label="Timer">⏱</button>` : ''}</div>`;
+      ${ExTimer.phys(x) ? `<button class="chip chip-btn" data-act="inj-timer" data-inj="${i.id}" data-ex="${e(x.id)}" aria-label="Timer">⏱</button>` : ''}</div>`;
   }
   function card(today) {
     if (!S().profile.onboarded) return '';
@@ -161,17 +161,18 @@
   A['inj-check'] = (el) => { const i = byId(el.dataset.inj), t = D.today(); i.done = i.done || {}; i.done[t] = i.done[t] || {}; i.done[t][el.dataset.ex] = !i.done[t][el.dataset.ex]; Store.save(); const on = i.done[t][el.dataset.ex]; el.setAttribute('aria-pressed', String(on)); el.textContent = on ? '✓' : ''; el.parentNode.classList.toggle('is-done', on); };
   const findEx = (i, exId) => { const c = cond(i.cond); let x = null; (c.phases || []).forEach(p => (p.exercises || []).forEach(y => { if (y.id === exId && (!x || p.n === (i.phase || 1))) x = y; })); return x; };
   // timerAttrs: data-Attribute für den Timer-Knopf (mit Eintrag: inj-timer, nur ansehen: phy-timer)
-  function exSheet(x, timerAttrs) {
-    sheet(x.name_de, `${clipHTML(x)}<p><b>Dosis:</b> ${e(x.dose_de || '')}${x.frequency_de ? ' · ' + e(x.frequency_de) : ''}</p>
+  // ref: aus einem Plan-Block geöffnet – dann gelten die Zahlen und der Timer des Plans
+  function exSheet(x, timerAttrs, ref) {
+    const t = ref ? null : ExTimer.phys(x), dose = `${e(x.dose_de || '')}${x.frequency_de ? ' · ' + e(x.frequency_de) : ''}`;
+    sheet(x.name_de, `${ref ? `<article class="card plan-now"><span class="eyebrow">Heute laut Plan · ${e(ref.title)}</span><ul class="points">${ref.lines().map(l => `<li>${e(l)}</li>`).join('')}</ul>${ref.timers()}</article>` : ''}${clipHTML(x)}${ref ? `<details class="more"><summary>Allgemeine Dosis (nicht für heute)</summary><p>${dose}</p></details>` : `<p><b>Dosis:</b> ${dose}</p>`}
       ${x.pain_limit_de ? `<p class="banner tone-yellow"><b>Schmerzgrenze:</b> ${e(x.pain_limit_de)}</p>` : ''}
       <h4 class="sec-h">So geht’s</h4><ul class="steps">${(Array.isArray(x.how_de) ? x.how_de : [x.how_de]).filter(Boolean).map(s => `<li>${e(s)}</li>`).join('')}</ul>
-      ${x.timer && x.timer.work ? `<button class="btn btn-primary btn-block" ${timerAttrs}>⏱ Timer starten</button>` : ''}
+      ${t ? `<button class="btn btn-primary btn-block btn-timer" ${timerAttrs}><span class="tb"><b>⏱ Timer starten</b><small>${e(Timer.describe(t))}</small></span></button>` : ''}
       ${x.video && x.video.url ? `<a class="video-link" href="${e(x.video.url)}" target="_blank" rel="noopener">Ganzes Video: ${e(x.video.title || 'YouTube')} ↗</a>` : ''}`);
   }
-  function runTimer(x, onDone) { const t0 = x.timer, flat = (t0.reps || 1) === 1 && (t0.sets || 1) > 1, t = flat ? { work: t0.work, rest: t0.rest, reps: t0.sets, sets: 1 } : t0; /* 3 × 45 s = drei Durchgänge mit der angegebenen Pause */
-    Timer.open({ label: x.name_de, prep: 5, work: t.work, rest: t.rest || 0, reps: t.reps || 1, sets: t.sets || 1, setRest: t.setRest || 60, showSets: (t.sets || 1) > 1, workName: 'Halten', repName: 'Wdh.' }, { onDone: onDone || (() => {}) }); }
+  function runTimer(x, onDone) { const t = ExTimer.phys(x); if (t) Timer.open(t, { onDone: onDone || (() => {}) }); }
   A['inj-ex'] = (el) => { const i = byId(el.dataset.inj), x = i && findEx(i, el.dataset.ex); if (!x) return; exSheet(x, `data-act="inj-timer" data-inj="${i.id}" data-ex="${e(x.id)}"`); };
-  A['inj-timer'] = (el) => { const i = byId(el.dataset.inj), x = i && findEx(i, el.dataset.ex); if (!x || !x.timer) return; runTimer(x, (res) => { if (res.finished) { const d = D.today(); i.done = i.done || {}; i.done[d] = i.done[d] || {}; i.done[d][x.id] = true; Store.save(); UI.render(); } }); };
+  A['inj-timer'] = (el) => { const i = byId(el.dataset.inj), x = i && findEx(i, el.dataset.ex); if (!x) return; runTimer(x, (res) => { if (res.finished) { const d = D.today(); i.done = i.done || {}; i.done[d] = i.done[d] || {}; i.done[d][x.id] = true; Store.save(); UI.render(); } }); };
   A['inj-plan'] = (el) => { const i = byId(el.dataset.inj); if (!i) return; i.plan = !i.plan; Store.save(); toast(i.plan ? 'Der Plan wird ab jetzt an die Verletzung angepasst.' : 'Der Plan bleibt unverändert.'); refresh(el, i.id); };
   A['inj-phase'] = (el) => { const i = byId(el.dataset.inj), c = cond(i.cond); i.phase = Math.max(1, Math.min(c.phases.length, (i.phase || 1) + (+el.dataset.d))); i.phaseSince = D.today(); Store.save(); toast(+el.dataset.d > 0 ? 'Nächste Phase. Steigere nur eine Sache auf einmal.' : 'Eine Phase zurück – das ist kein Rückschritt, sondern Steuerung.'); refresh(el, i.id); };
   A['inj-close'] = (el) => { const i = byId(el.dataset.inj); i.closed = D.today(); Store.save(); toast('Abgeschlossen. Die Vorbeuge-Punkte bleiben wichtig.'); refresh(el, null); };
@@ -214,7 +215,7 @@
   A['phy-pick'] = (el) => { const k = el.dataset.k, v = el.dataset.v; if (k === 'region') { if (pv.region !== v) { pv.loc = ''; pv.answers = {}; } pv.region = v; } else pv[k] = pv[k] === v ? '' : v; pv.ask = !!(($('#phy-ask') || {}).open); UI.render(); };
   $('#view').addEventListener('change', (ev) => { const n = ev.target && ev.target.name; if (!n || n.indexOf('pq_') !== 0) return; const k = n.slice(3); if (ev.target.value === '') delete pv.answers[k]; else pv.answers[k] = Number(ev.target.value); pv.ask = true; UI.render(); });
   const vRow = (c, n, x) => `<div class="rx rx-view"><button class="rx-main" data-act="phy-ex" data-c="${e(c.id)}" data-p="${n}" data-ex="${e(x.id)}"><b>${e(x.name_de)}</b><em>${e(x.dose_de || '')}${x.frequency_de ? ' · ' + e(x.frequency_de) : ''}</em></button>
-      ${x.timer && x.timer.work ? `<button class="chip chip-btn" data-act="phy-timer" data-c="${e(c.id)}" data-p="${n}" data-ex="${e(x.id)}" aria-label="Timer">⏱</button>` : ''}</div>`;
+      ${ExTimer.phys(x) ? `<button class="chip chip-btn" data-act="phy-timer" data-c="${e(c.id)}" data-p="${n}" data-ex="${e(x.id)}" aria-label="Timer">⏱</button>` : ''}</div>`;
   function viewHTML(c) {
     const n = Math.max(1, Math.min(c.phases.length, pv.phase[c.id] || 1)), ph = c.phases[n - 1], tracked = active().some(i => i.cond === c.id);
     return `<p class="lead">${e(c.what_de || '')}</p>
@@ -233,8 +234,8 @@
   A['phy-open'] = (el) => { const c = cond(el.dataset.c); if (c) sheet(c.name_de, viewHTML(c), { tall: true }); };
   A['phy-phase'] = (el) => { const c = cond(el.dataset.c), b = el.closest('.sheet-body'); if (!c || !b) return; pv.phase[c.id] = +el.dataset.p; b.innerHTML = viewHTML(c); b.scrollTop = 0; };
   const viewEx = (el) => { const c = cond(el.dataset.c), ph = c && c.phases[(+el.dataset.p || 1) - 1]; return ph ? (ph.exercises || []).find(x => x.id === el.dataset.ex) : null; };
-  A['phy-ex'] = (el) => { const x = viewEx(el); if (x) exSheet(x, `data-act="phy-timer" data-c="${e(el.dataset.c)}" data-p="${e(el.dataset.p)}" data-ex="${e(x.id)}"`); };
-  A['phy-timer'] = (el) => { const x = viewEx(el); if (x && x.timer) runTimer(x); };
+  A['phy-ex'] = (el) => { const x = viewEx(el); if (x) exSheet(x, `data-act="phy-timer" data-c="${e(el.dataset.c)}" data-p="${e(el.dataset.p)}" data-ex="${e(x.id)}"`, el.dataset.ref && UI.planRefs ? UI.planRefs()[el.dataset.ref] : null); };
+  A['phy-timer'] = (el) => { const x = viewEx(el); if (x) runTimer(x); };
 
   window.Injury = { card, sessionCard, linkButton, signal, active };
 })();

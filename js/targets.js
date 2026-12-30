@@ -32,14 +32,29 @@
     mod: (L) => fmt(R(L - 3.5), R(L - 2.5)), tech: (L) => fmt(R(L - 3), R(L - 2)), circ: (L) => fmt(R(L - 4.5), R(L - 3.5)),
     warm: (L) => fmt(0, Math.max(1, R(L - 4.5))), easy: (L) => fmt(0, Math.max(0, R(L - 5.5)))
   };
-  // Finger-Leiter am Block (No-Hangs, je Hand): Lasten aus deinem letzten Max-Hang (Half Crimp, RPE 7–8) und dem Körpergewicht.
-  // (Körpergewicht + Zusatzlast) / 2 ist die Last pro Hand bei RPE 7–8 – die Leiter steigt bis knapp darunter.
-  const LADDER = { 4: [0.3, 0.5, 0.65, 0.75], 5: [0.3, 0.5, 0.65, 0.75, 0.85] };
+  // Finger-Leiter am Block (No-Hangs, je Hand). Maßstab ist die Last, die sich am Block nach 9 von 10 anfühlt.
+  // Die Hälfte des beidhändigen Hangs wäre zu viel: Einhändig vom Boden schaffst du deutlich weniger. Geeicht an deiner Angabe
+  // vom 30.12.2026: 37,5 kg = 9 von 10 bei 68 kg Körpergewicht und +35 kg im Hang, also 73 % der halben Hang-Last.
+  // Im Timer verstellbar (profile.ladder); das Verhältnis bleibt, so steigt die Leiter mit deinem Max-Hang mit.
+  const BLOCK9 = 0.73, LADDER = { 4: [0.35, 0.58, 0.76, 0.88], 5: [0.35, 0.58, 0.76, 0.88, 1] };   // 3, 5, 7, 8, 9 von 10
+  const rungs = (n, top) => LADDER[n].map(f => Math.max(2.5, snap(top * f, 2.5)));
+  // Last am Block, die sich nach 9 von 10 anfühlt (eine Hand, halbe Leiste)
+  function block9(date) {
+    const w = bw(); if (!w) return null;
+    const hc = lastLog('Half Crimp') || next({ grip: 'Half Crimp', target: 8, step: 1.25 }, date); if (!hc || hc.band || hc.kg == null) return null;   // was du zuletzt wirklich gehangen hast
+    const half = (w + hc.kg) / 2, own = S().profile.ladder;
+    return { half, top: snap(half * (own && own.k ? own.k : BLOCK9), 2.5) };
+  }
+  function ladderLoad(n, date) {   // { a: kg je Zug, top } – Text und Timer nehmen dieselben Zahlen
+    const l = LADDER[n] && block9(date); return l ? { top: l.top, a: rungs(n, l.top) } : null;
+  }
+  function setLadder(top, date) {   // eigener Wert für 9 von 10, gemerkt als Verhältnis zur halben Hang-Last
+    const l = block9(date); if (l) { S().profile.ladder = { k: top / l.half, kg: top, date: D.today() }; Store.save(); }
+  }
   function ladder(n, date) {
-    const w = bw(); if (!w) return '. Trag dein Körpergewicht im Profil ein, dann rechnet die App hier die kg aus deinem Max-Hang aus';
-    const hc = lastLog('Half Crimp') || next({ grip: 'Half Crimp', target: 8, step: 1.25 }, date); if (!hc || hc.band || hc.kg == null) return '';   // was du zuletzt wirklich gehangen hast
-    const per = (w + hc.kg) / 2, a = LADDER[n].map(f => Math.max(2.5, snap(per * f, 2.5)));
-    return `. Gewicht am Block: ${a.map(kgs).join(' → ')} kg (aus deinem Max-Hang: ${kgs(w)} kg ${hc.kg >= 0 ? '+' : '−'} ${kgs(Math.abs(hc.kg))} kg auf zwei Hände ≈ ${kgs(Math.round(per))} kg pro Hand). Fühlt sich ein Zug deutlich leichter oder schwerer an als die Zahl, nimm 2,5 kg mehr oder weniger`;
+    if (!bw()) return '. Trag dein Körpergewicht im Profil ein, dann rechnet die App hier die kg aus deinem Max-Hang aus';
+    const l = ladderLoad(n, date); if (!l) return '';
+    return `. Gewicht am Block: ${l.a.map(kgs).join(' → ')} kg. Maßstab: ${kgs(l.top)} kg sind bei dir 9 von 10, das steigt mit deinem Max-Hang. Beide Hände nehmen dasselbe Gewicht, die schwächere entscheidet – passt es nicht, stell es im Timer um`;
   }
   const fill = (line, date) => String(line).indexOf('{') < 0 ? line : String(line)
     .replace(/\{g:(\w+)\}/g, (m, k) => TOK[k] ? TOK[k](level(date)) : m)
@@ -115,11 +130,11 @@
   }
   const bw = () => S().profile.bodyweight || null;
   function estimate(h, date) {   // Griffe ohne eigenen Eintrag: Startwert aus der Half-Crimp-Last ableiten
-    const hc = next({ grip: 'Half Crimp', target: 8, step: 1.25 }, date), w = bw();
+    const hc = next({ grip: 'Half Crimp', target: 8, step: 1.25 }, date), b9 = block9(date), t9 = b9 && b9.top;   // t9: einhändig am Block 9 von 10
     if (h.grip === '3-Finger-Drag') return { kg: snap(hc.kg - 10, 1.25), text: 'Startwert geschätzt: etwa 10 kg unter deiner Half-Crimp-Last. Ab dem ersten Eintrag rechnet die App mit deinem Wert.' };
-    if (w && /volle Leiste/.test(h.grip)) return { kg: snap((w + hc.kg) / 2 * 0.65, 2.5), text: 'Startwert geschätzt: 65 % deiner Half-Crimp-Last pro Hand.' };
-    if (w && h.grip === 'Blockzug halbe Leiste') return { kg: snap((w + hc.kg) / 2 * 0.7, 2.5), text: 'Startwert geschätzt: 70 % deiner Half-Crimp-Last pro Hand – lieber etwas leichter beginnen.' };
-    if (w && /loch/i.test(h.grip)) return { kg: snap((w + hc.kg) / 2 * 0.45, 2.5), text: 'Startwert geschätzt: 45 % deiner Half-Crimp-Last pro Hand.' };
+    if (t9 && /volle Leiste/.test(h.grip)) return { kg: snap(t9 * 0.55, 2.5), text: `Startwert geschätzt: gut die Hälfte von dem, was am Block in halber Leiste 9 von 10 ist (${kgs(t9)} kg).` };
+    if (t9 && h.grip === 'Blockzug halbe Leiste') return { kg: snap(t9 * 0.76, 2.5), text: `Startwert geschätzt: das Gewicht der Finger-Leiter bei 7 von 10 (9 von 10 sind ${kgs(t9)} kg).` };
+    if (t9 && /loch/i.test(h.grip)) return { kg: snap(t9 * 0.38, 2.5), text: `Startwert geschätzt: gut ein Drittel von dem, was am Block in halber Leiste 9 von 10 ist (${kgs(t9)} kg).` };
     return null;
   }
   function next(h, date) {
@@ -184,8 +199,19 @@
     }
     return `Geplant: ca. ${sign(proj)} kg, wenn es wie bisher läuft (nächste Einheit ${sign(now.kg)} kg). Der genaue Wert kommt aus deinem letzten Eintrag.${goal == null && (h.grip === 'Half Crimp' || h.grip === 'Weighted Pull-up') && !bw() ? ' Trag dein Körpergewicht in den Einstellungen ein, dann rechnet die App die Leiter bis zum Richtwert für 8A.' : ''}`;
   }
+  // Last für den Timer – dieselbe Zahl wie in „Ziel heute“. null, wenn es für den Tag keine feste Zahl gibt (weit voraus, heute auslassen, Test ohne Vorgabe)
+  function today(b, date, open) {
+    const h = b.hang, t = D.today(); if (!h || !window.Adapt) return null;
+    date = date || t; if (date < t) { if (!open) return null; date = t; }
+    if (D.diff(date, t) > 6 || (h.test && !h.inc)) return null;
+    const r = h.sec ? second(h, date) : next(h, t); if (!r || r.skip) return null;
+    if (r.band) return { band: true };
+    const kg = h.test && r.prev ? r.prev.kg : r.kg; if (kg == null) return null;
+    return { kg, plus: !h.label || /Zusatz/.test(h.label) };
+  }
+  const kgTxt = (kg, plus) => (plus && kg >= 0 ? '+' : '') + kgs(kg).replace('-', '−') + ' kg';
   const hiFromHangs = (hangs) => R((hangs || []).reduce((a, x) => a + (x.grip !== 'Weighted Pull-up' && x.rpe >= 7 ? (x.sets || 1) : 0), 0));
 
   window.Grades = { FONT, GOAL, fmt, fmtLevel, level, set, ref, fill, hiOf, has, learn, summary, collect, formHTML };
-  window.Loads = { next, line, goalKg, hiFromHangs };
+  window.Loads = { next, line, today, kgTxt, ladder: ladderLoad, setLadder, rungs, snap, goalKg, hiFromHangs };
 })();
